@@ -72,7 +72,7 @@
   const homeContainer = document.getElementById("home-match-list");
   const leagueContainer = document.getElementById("league-match-list");
   if (!homeContainer && !leagueContainer) return;
-  fetch(dataUrl, { cache: "no-store" })
+  fetch(dataUrl, { cache: "no-cache" })
     .then((response) => { if (!response.ok) throw new Error("match data unavailable"); return response.json(); })
     .then((payload) => {
       const matches = Array.isArray(payload.matches) ? payload.matches.filter((item) =>
