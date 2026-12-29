@@ -6,6 +6,9 @@
     "serie-a": ["serie a", "セリエ a", "セリエa", "イタリア"],
     bundesliga: ["bundesliga", "ブンデスリーガ", "ドイツ"],
     "ligue-1": ["ligue 1", "リーグ・アン", "リーグアン", "フランス"],
+    championship: ["championship", "チャンピオンシップ", "efl championship"],
+    eredivisie: ["eredivisie", "エールディヴィジ", "オランダ"],
+    "primeira-liga": ["primeira liga", "プリメイラ・リーガ", "ポルトガル"],
     j1: ["j1", "j1 league", "j1リーグ", "jリーグ j1"],
     j2: ["j2", "j2 league", "j2リーグ", "jリーグ j2"],
     j3: ["j3", "j3 league", "j3リーグ", "jリーグ j3"],
@@ -17,6 +20,8 @@
   const labels = {
     premier: "プレミアリーグ", laliga: "ラ・リーガ", "serie-a": "セリエ A",
     bundesliga: "ブンデスリーガ", "ligue-1": "リーグ・アン",
+    championship: "EFLチャンピオンシップ", eredivisie: "エールディヴィジ",
+    "primeira-liga": "プリメイラ・リーガ",
     j1: "J1リーグ", j2: "J2リーグ", j3: "J3リーグ",
     "champions-league": "UEFAチャンピオンズリーグ",
     "europa-league": "UEFAヨーロッパリーグ",
