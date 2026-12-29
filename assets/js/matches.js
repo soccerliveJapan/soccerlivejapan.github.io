@@ -28,8 +28,16 @@
     return (aliases[key] || []).some((name) => league.includes(normalize(name)));
   };
   const formatDate = (value) => {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return String(value || "日時未定");
+    const raw = String(value || "");
+    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)) {
+      const dateOnly = new Date(raw + "T00:00:00+09:00");
+      return new Intl.DateTimeFormat("ja-JP", {
+        timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit",
+        day: "2-digit", weekday: "short"
+      }).format(dateOnly) + "（時間未定）";
+    }
+    const date = new Date(raw);
+    if (Number.isNaN(date.getTime())) return raw || "日時未定";
     return new Intl.DateTimeFormat("ja-JP", {
       timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit",
       day: "2-digit", weekday: "short", hour: "2-digit", minute: "2-digit"
