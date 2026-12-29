@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]
 CONFIG_PATH=ROOT/"config"/"openfootball_sources.json"
 DATA_PATH=ROOT/"data"/"matches.json"
-USER_AGENT="SoccerLiveJapanDataImporter/1.0 (+https://github.com/soccerliveJapan/soccerlivejapan.gitjub.io)"
+USER_AGENT="SoccerLiveJapanDataImporter/1.0 (+https://github.com/soccerliveJapan/soccerlivejapan.github.io)"
 LOG=logging.getLogger("openfootball-importer")
 
 def load_json(path:Path, default:Any)->Any:
@@ -47,7 +47,8 @@ def normalize_match(match:dict[str,Any],source:dict[str,Any])->dict[str,Any]|Non
     datetime.strptime(date_value,"%Y-%m-%d")
     time_value=str(match.get("time") or "").strip()
     kickoff=kickoff_value(date_value,time_value,source["timezone"])
-    full_time=(match.get("score") or {}).get("ft")
+    score_data=match.get("score")
+    full_time=score_data.get("ft") if isinstance(score_data,dict) else None
     finished=(isinstance(full_time,list) and len(full_time)==2
               and all(isinstance(value,int) and value>=0 for value in full_time))
     score=f"{full_time[0]} - {full_time[1]}" if finished else ""
