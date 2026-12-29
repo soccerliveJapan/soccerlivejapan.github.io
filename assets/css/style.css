@@ -132,3 +132,42 @@ a { color: inherit; text-decoration: none; }
   .match-teams strong { font-size: 12px; }
 }
 @media (max-width: 390px) { .league-grid-large { grid-template-columns: 1fr; } .match-card { padding: 12px; } }
+
+
+/* Stage 9: mobile layout and rendering performance */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-width: 320px; }
+img, video, iframe { max-width: 100%; }
+main, section, article, .page-wrap, .league-page-wrap { min-width: 0; }
+.match-card, .match-meta, .match-teams { min-width: 0; }
+.match-meta { flex-wrap: wrap; }
+.match-meta time { overflow-wrap: anywhere; }
+.match-teams { grid-template-columns: minmax(0, 1fr) minmax(48px, auto) minmax(0, 1fr); }
+.match-teams strong { min-width: 0; overflow-wrap: anywhere; }
+.match-teams strong:last-child { text-align: right; }
+.match-score { min-width: 48px; }
+table { width: 100%; border-collapse: collapse; }
+.table-wrap, .table-responsive { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+button, select, input { max-width: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 600px) {
+  .header-inner, .hero-inner, .page-wrap, .footer-inner { width: calc(100% - 28px); }
+  .hero { min-height: 0; }
+  .hero-inner { padding: 40px 0 44px; }
+  .hero h1 { font-size: clamp(27px, 8vw, 36px); }
+  .hero-lead { font-size: 13px; line-height: 1.7; }
+  .content-section { margin-bottom: 32px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .section-heading h2, .watch-panel h2 { font-size: 20px; }
+  .match-card { padding: 12px; }
+  .match-teams { gap: 5px; padding: 11px 0 7px; }
+  .match-teams strong { font-size: 11px; line-height: 1.45; }
+  .match-score { min-width: 42px; font-size: 15px; }
+  .match-meta { font-size: 10px; }
+  .watch-copy { padding: 23px 20px; }
+  .official-links { padding: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
