@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="プレミアリーグ、ラ・リーガ、Jリーグなど国内外のサッカーリーグ別に試合日程と最終結果を確認できます。">
+  <meta name="theme-color" content="#123f78">
+  <title>リーグ別 試合日程・結果｜SOCCER LIVE JAPAN</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="./assets/js/main.js" defer></script>
+  <script src="./assets/js/matches.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="SOCCER LIVE JAPAN ホーム">
+        <span class="brand-mark">SLJ</span>
+        <span class="brand-copy"><strong>SOCCER LIVE JAPAN</strong><small>FOOTBALL INFORMATION PORTAL</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-nav">メニュー</button>
+      <nav class="global-nav" id="global-nav" aria-label="メインナビゲーション">
+        <a href="./">ホーム</a>
+        <a class="active" href="./leagues.html">リーグ・試合結果</a>
+        <a href="./#watch">視聴ガイド</a>
+        <a href="./#about">サイトについて</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="page-wrap">
+        <p class="eyebrow">LEAGUE MATCH CENTER</p>
+        <h1>リーグ別 試合日程・結果</h1>
+        <p>日本時間で試合日程と確定した最終結果を確認できます。</p>
+      </div>
+    </section>
+    <div class="page-wrap league-page-wrap">
+      <section class="content-section">
+        <div class="section-heading">
+          <div><p class="section-kicker">CHOOSE A LEAGUE</p><h2>リーグを選択</h2></div>
+          <span class="section-note">公式サイトへのリンク付き</span>
+        </div>
+        <div class="league-grid league-grid-large" id="league-directory">
+          <a class="league-card" href="#matches" data-league="premier"><span class="league-symbol">🏴</span><span><strong>プレミアリーグ</strong><small>イングランド</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="laliga"><span class="league-symbol">🇪🇸</span><span><strong>ラ・リーガ</strong><small>スペイン</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="serie-a"><span class="league-symbol">🇮🇹</span><span><strong>セリエ A</strong><small>イタリア</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="bundesliga"><span class="league-symbol">🇩🇪</span><span><strong>ブンデスリーガ</strong><small>ドイツ</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="ligue-1"><span class="league-symbol">🇫🇷</span><span><strong>リーグ・アン</strong><small>フランス</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="j1"><span class="league-symbol">🇯🇵</span><span><strong>J1リーグ</strong><small>日本</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="j2"><span class="league-symbol">🇯🇵</span><span><strong>J2リーグ</strong><small>日本</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="j3"><span class="league-symbol">🇯🇵</span><span><strong>J3リーグ</strong><small>日本</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="champions-league"><span class="league-symbol">🏆</span><span><strong>UEFAチャンピオンズリーグ</strong><small>欧州</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="europa-league"><span class="league-symbol">🏆</span><span><strong>UEFAヨーロッパリーグ</strong><small>欧州</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="conference-league"><span class="league-symbol">🏆</span><span><strong>UEFAカンファレンスリーグ</strong><small>欧州</small></span><b>→</b></a>
+          <a class="league-card" href="#matches" data-league="mls"><span class="league-symbol">🇺🇸</span><span><strong>MLS</strong><small>アメリカ・カナダ</small></span><b>→</b></a>
+        </div>
+      </section>
+      <section class="content-section" id="matches">
+        <div class="section-heading">
+          <div><p class="section-kicker">FIXTURES & RESULTS</p><h2 id="match-heading">全リーグの試合</h2></div>
+          <span class="section-note">日程・最終結果のみ</span>
+        </div>
+        <div class="match-toolbar">
+          <label for="match-filter">表示リーグ</label>
+          <select id="match-filter">
+            <option value="all">すべてのリーグ</option>
+            <option value="premier">プレミアリーグ</option>
+            <option value="laliga">ラ・リーガ</option>
+            <option value="serie-a">セリエ A</option>
+            <option value="bundesliga">ブンデスリーガ</option>
+            <option value="ligue-1">リーグ・アン</option>
+            <option value="j1">J1リーグ</option>
+            <option value="j2">J2リーグ</option>
+            <option value="j3">J3リーグ</option>
+            <option value="champions-league">UEFAチャンピオンズリーグ</option>
+            <option value="europa-league">UEFAヨーロッパリーグ</option>
+            <option value="conference-league">UEFAカンファレンスリーグ</option>
+            <option value="mls">MLS</option>
+          </select>
+        </div>
+        <div id="league-match-list" class="match-list" aria-live="polite">
+          <div class="empty-state"><span class="empty-icon" aria-hidden="true">⚽</span><h3>試合情報を読み込んでいます</h3><p>データを確認しています。</p></div>
+        </div>
+      </section>
+      <section class="official-links content-section">
+        <div class="section-heading"><div><p class="section-kicker">OFFICIAL SOURCES</p><h2>各リーグ公式サイト</h2></div></div>
+        <ul>
+          <li><a href="https://www.premierleague.com/" target="_blank" rel="noopener noreferrer">Premier League</a></li>
+          <li><a href="https://www.laliga.com/" target="_blank" rel="noopener noreferrer">LALIGA</a></li>
+          <li><a href="https://www.legaseriea.it/" target="_blank" rel="noopener noreferrer">Lega Serie A</a></li>
+          <li><a href="https://www.bundesliga.com/" target="_blank" rel="noopener noreferrer">Bundesliga</a></li>
+          <li><a href="https://www.ligue1.com/" target="_blank" rel="noopener noreferrer">Ligue 1</a></li>
+          <li><a href="https://www.jleague.jp/" target="_blank" rel="noopener noreferrer">J.LEAGUE</a></li>
+          <li><a href="https://www.uefa.com/" target="_blank" rel="noopener noreferrer">UEFA</a></li>
+          <li><a href="https://www.mlssoccer.com/" target="_blank" rel="noopener noreferrer">MLS</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="./">SOCCER LIVE JAPAN</a><p>試合情報は確認できた日程・最終結果のみ掲載します。</p><small>© <span id="year"></span> SOCCER LIVE JAPAN</small></div></footer>
+</body>
+</html>
