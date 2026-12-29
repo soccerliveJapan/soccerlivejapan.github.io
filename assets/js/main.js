@@ -5,49 +5,50 @@
   const navigation = document.getElementById("global-nav");
 
   if (dateElement) {
-    const now = new Date();
     const japanDate = new Intl.DateTimeFormat("ja-JP", {
       timeZone: "Asia/Tokyo",
       year: "numeric",
       month: "long",
       day: "numeric",
       weekday: "long"
-    }).format(now);
+    }).format(new Date());
     dateElement.textContent = japanDate;
   }
 
   if (yearElement) yearElement.textContent = String(new Date().getFullYear());
+  if (!menuButton || !navigation) return;
 
-  if (menuButton && navigation) {
-    const closeMenu = () => {
-      navigation.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-    };
+  const isMobileMenu = () => window.matchMedia("(max-width: 980px)").matches;
+  const setMenuOpen = (open) => {
+    const shouldOpen = Boolean(open) && isMobileMenu();
+    navigation.classList.toggle("open", shouldOpen);
+    menuButton.setAttribute("aria-expanded", String(shouldOpen));
+  };
 
-    menuButton.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-    });
+  menuButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+  });
 
-    navigation.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
+  navigation.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-        menuButton.focus();
-      }
-    });
+  document.addEventListener("click", (event) => {
+    if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
 
-    document.addEventListener("click", (event) => {
-      if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
-        closeMenu();
-      }
-    });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 980) closeMenu();
-    });
-  }
+  window.addEventListener("resize", () => {
+    if (!isMobileMenu()) setMenuOpen(false);
+  });
 })();
