@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: collect-matches
+  group: match-data-sync
   cancel-in-progress: false
 
 jobs:
