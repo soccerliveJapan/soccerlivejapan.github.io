@@ -52,7 +52,7 @@ def normalize_match(match:dict[str,Any],source:dict[str,Any])->dict[str,Any]|Non
               and all(isinstance(value,int) and value>=0 for value in full_time))
     score=f"{full_time[0]} - {full_time[1]}" if finished else ""
     round_name=str(match.get("round") or "")
-    stable_key="|".join((date_value,time_value,home,away,round_name))
+    stable_key="|".join((round_name,home,away))
     return {
       "id":f"openfootball:{source['id']}:{stable_key}",
       "source_id":source["id"],"source_name":"OpenFootball (CC0)",
