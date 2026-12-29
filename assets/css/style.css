@@ -78,9 +78,11 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 980px) {
   .header-inner { min-height: 66px; }
   .menu-toggle { display: block; flex: 0 0 auto; cursor: pointer; }
-  .global-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 1001; padding: 8px 20px 15px; border-top: 1px solid var(--line); background: #fff; box-shadow: 0 10px 18px #0c28501a; white-space: normal; }
-  .global-nav.open { display: grid; gap: 0; }
-  .global-nav a { display: block; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .site-header { overflow: visible; }
+  .header-inner { overflow: visible; }
+  .global-nav { display: none !important; position: absolute; top: 100%; left: 50%; right: auto; width: 100vw; max-height: calc(100vh - 66px); max-height: calc(100dvh - 66px); overflow-y: auto; overscroll-behavior: contain; transform: translateX(-50%); z-index: 1001; padding: 8px 20px 15px; border-top: 1px solid var(--line); background: #fff; box-shadow: 0 10px 18px #0c28501a; white-space: normal; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .global-nav.open { display: grid !important; gap: 0; }
+  .global-nav a { display: block; width: 100%; min-height: 46px; padding: 12px 4px; border-bottom: 1px solid var(--line); }
   .global-nav a:last-child { border-bottom: 0; }
   .hero { min-height: 315px; }
   .hero-inner { padding: 48px 0; }
