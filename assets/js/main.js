@@ -19,16 +19,35 @@
   if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
   if (menuButton && navigation) {
+    const closeMenu = () => {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    };
+
     menuButton.addEventListener("click", () => {
       const isOpen = navigation.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
     });
 
     navigation.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 980) closeMenu();
     });
   }
 })();
