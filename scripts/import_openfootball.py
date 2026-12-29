@@ -28,6 +28,11 @@ def fetch_json(url:str)->dict[str,Any]:
         raise ValueError("Unexpected OpenFootball JSON structure")
     return payload
 
+def current_european_season()->str:
+    today=datetime.now(ZoneInfo("UTC")).date()
+    start_year=today.year if today.month>=7 else today.year-1
+    return f"{start_year}-{(start_year+1)%100:02d}"
+
 def kickoff_value(date_value:str,time_value:str,timezone_name:str)->str:
     if not time_value: return date_value
     local=datetime.strptime(f"{date_value} {time_value}","%Y-%m-%d %H:%M")
@@ -77,8 +82,10 @@ def main()->int:
     for source in config.get("sources",[]):
         if not source.get("enabled"): continue
         try:
-            source_data=fetch_json(source["url"])
-            records=[normalize_match(item,source) for item in source_data["matches"] if isinstance(item,dict)]
+            source_url=source["url"].format(season=current_european_season())
+            runtime_source={**source,"url":source_url}
+            source_data=fetch_json(source_url)
+            records=[normalize_match(item,runtime_source) for item in source_data["matches"] if isinstance(item,dict)]
             records=[item for item in records if item]
             if not records: raise ValueError("No valid match records in source")
             successful_sources+=1; imported+=len(records)
