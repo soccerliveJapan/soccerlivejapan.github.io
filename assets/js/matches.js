@@ -29,7 +29,7 @@
   };
   const formatDate = (value) => {
     const raw = String(value || "");
-    if (/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
       const dateOnly = new Date(raw + "T00:00:00+09:00");
       return new Intl.DateTimeFormat("ja-JP", {
         timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit",
