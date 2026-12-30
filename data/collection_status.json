@@ -1,12 +1,12 @@
 {
-  "updated_at_jst": "2026-12-31T00:59:14+09:00",
+  "updated_at_jst": "2026-12-31T01:04:19+09:00",
   "timezone": "Asia/Tokyo",
   "sources": [
     {
       "id": "jleague",
       "status": "link_only",
       "records": 0,
-      "message": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
+      "message": "The 2026/27 J1, J2 and J3 2027 match details were officially announced on 2026-12-11. Keep the official schedule announcement linked. Automated extraction and republication remain disabled until reuse permission or an explicit open-data license is verified."
     },
     {
       "id": "premier-league",
