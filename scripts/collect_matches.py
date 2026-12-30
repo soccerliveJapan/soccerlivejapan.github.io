@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect public fixtures/results from official HTML pages; no sports-data API."""
+"""Collect licensed OpenFootball JSON datasets and retain approved official-page links."""
 from __future__ import annotations
 import json
 import re
@@ -18,7 +18,7 @@ CONFIG = ROOT / "config/official_sources.json"
 DATA = ROOT / "data/matches.json"
 STATUS = ROOT / "data/collection_status.json"
 JST = ZoneInfo("Asia/Tokyo")
-UA = "SoccerLiveJapanBot/1.0 (+https://soccerlivejapan.github.io/; official-page indexing)"
+UA = "SoccerLiveJapanBot/1.0 (+https://soccerlivejapan.github.io/; public dataset sync)"
 
 def read_json(path, default):
     try:
@@ -91,7 +91,7 @@ def parse_event(event, source):
             pass
     return record
 
-def fetch_source(source):
+def fetch_official_html(source):
     parsed = urlparse(source["url"])
     robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
     robots = RobotFileParser(robots_url)
@@ -106,7 +106,7 @@ def fetch_source(source):
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status}")
         html = response.read(5_000_000).decode("utf-8", errors="replace")
-    blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>', html, re.I | re.S)
+    blocks = re.findall(r'<script[^>]+type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script\\s*>', html, re.I | re.S)
     events = {}
     for block in blocks:
         try:
@@ -121,6 +121,69 @@ def fetch_source(source):
         raise RuntimeError("No valid official SportsEvent JSON-LD; existing records retained")
     return list(events.values())
 
+def fetch_openfootball(source, now):
+    req = Request(source["url"], headers={"User-Agent": UA, "Accept": "application/json"})
+    with urlopen(req, timeout=30) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status}")
+        payload = json.loads(response.read(12_000_000).decode("utf-8"))
+    matches = payload.get("matches")
+    if not isinstance(matches, list) or not matches:
+        raise RuntimeError("Dataset contains no matches; existing records retained")
+    league_tz = ZoneInfo(source["timezone"])
+    records = []
+    skipped = 0
+    for match in matches:
+        try:
+            date_text = str(match["date"])
+            time_text = str(match.get("time") or "").strip()
+            if not time_text:
+                skipped += 1
+                continue
+            local_dt = datetime.fromisoformat(f"{date_text}T{time_text}").replace(tzinfo=league_tz)
+            kickoff_utc = local_dt.astimezone(timezone.utc)
+            score = match.get("score")
+            ft = score.get("ft") if isinstance(score, dict) else None
+            final = isinstance(ft, list) and len(ft) == 2 and all(isinstance(x, int) and x >= 0 for x in ft)
+            if final:
+                if kickoff_utc > now:
+                    skipped += 1
+                    continue
+                status = "finished"
+            else:
+                if kickoff_utc <= now:
+                    # No final score and kickoff has passed: do not guess whether it is live, delayed or abandoned.
+                    skipped += 1
+                    continue
+                status = "scheduled"
+            home, away = str(match.get("team1") or "").strip(), str(match.get("team2") or "").strip()
+            if not home or not away:
+                skipped += 1
+                continue
+            kickoff_jst = local_dt.astimezone(JST)
+            record = {
+                "id": f'{source["id"]}:{date_text}:{time_text}:{home}:{away}',
+                "source": source["id"],
+                "competition": source["competition"],
+                "home": home,
+                "away": away,
+                "kickoff_jst": kickoff_jst.isoformat(timespec="minutes"),
+                "status": status,
+                "official_url": source["official_url"],
+                "data_provider": source["data_source"],
+                "data_source_url": source["url"],
+                "data_license": source["license"],
+                "last_verified_jst": datetime.now(JST).isoformat(timespec="seconds")
+            }
+            if final:
+                record["home_score"], record["away_score"] = int(ft[0]), int(ft[1])
+            records.append(record)
+        except (KeyError, TypeError, ValueError, OverflowError):
+            skipped += 1
+    if not records:
+        raise RuntimeError("No valid upcoming fixtures or confirmed FT results; existing records retained")
+    return records, skipped
+
 def main():
     config = read_json(CONFIG, {})
     existing = read_json(DATA, {"matches": []})
@@ -131,19 +194,25 @@ def main():
     for item in old:
         if isinstance(item, dict) and item.get("source"):
             by_source.setdefault(item["source"], []).append(item)
+    now = datetime.now(timezone.utc)
     report = {"updated_at_jst": datetime.now(JST).isoformat(timespec="seconds"), "timezone": "Asia/Tokyo", "sources": []}
     changed = False
     for source in config.get("sources", []):
         if not source.get("enabled", True):
-            report["sources"].append({"id": source["id"], "status": "link_only", "records": len(by_source.get(source["id"], [])), "message": source.get("note", "Automated collection is disabled pending reuse authorization.")})
-            print("[LINK ONLY] " + source["id"] + ": automated collection disabled")
+            report["sources"].append({"id": source["id"], "status": "link_only", "records": len(by_source.get(source["id"], [])), "message": source.get("note", "Automated collection is disabled.")})
+            print("[LINK ONLY] " + source["id"])
             continue
         try:
-            time.sleep(2)
-            records = fetch_source(source)
+            time.sleep(1)
+            if source.get("collection_mode") == "openfootball_json":
+                records, skipped = fetch_openfootball(source, now)
+                message = f"OpenFootball JSON parsed; {skipped} live/ambiguous/invalid entries omitted"
+            else:
+                records = fetch_official_html(source)
+                message = "Official page structured data parsed"
             by_source[source["id"]] = records
             changed = True
-            report["sources"].append({"id": source["id"], "status": "updated", "records": len(records), "message": "Official page structured data parsed"})
+            report["sources"].append({"id": source["id"], "status": "updated", "records": len(records), "message": message})
             print(f'[OK] {source["id"]}: {len(records)} records')
         except Exception as exc:
             report["sources"].append({"id": source["id"], "status": "retained", "records": len(by_source.get(source["id"], [])), "message": str(exc)[:240]})
