@@ -25,3 +25,23 @@
 /* Stage 4: automatically collected official match data */
 .match-list{display:flex;flex-direction:column}.data-match{display:grid;grid-template-columns:130px minmax(0,1fr) 80px 90px;gap:10px;align-items:center;padding:13px 16px;border-bottom:1px solid #e7edf5}.data-match-league{font-size:11px;font-weight:800;color:#53627a}.data-match-teams{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;font-size:13px}.data-match-teams strong{flex:1;text-align:center;overflow-wrap:anywhere}.match-vs{font-size:10px;color:#7a8799;font-weight:900}.match-time,.match-score{text-align:center;font-size:14px;font-weight:900;color:#102d5e}.official-source-link{font-size:11px;text-align:right;color:#1559a8;font-weight:800}.data-match:last-child{border-bottom:0}
 @media(max-width:650px){.data-match{grid-template-columns:1fr auto;gap:6px;padding:12px}.data-match-league{grid-column:1/-1}.data-match-teams{grid-column:1/-1;grid-row:2;font-size:12px}.match-time,.match-score{grid-column:1;grid-row:3;text-align:left}.official-source-link{grid-column:2;grid-row:3}}
+
+/* Stage 6: colour-coded league fixture boxes, inspired by livescore-style grouping */
+.league-grid .league-card{position:relative;overflow:hidden;border-top:4px solid var(--league-color,#0b65cb);background:linear-gradient(145deg,#fff 0%,var(--league-tint,#f5f9ff) 100%)}
+.league-grid .league-card:after{content:"";position:absolute;right:-18px;bottom:-25px;width:76px;height:76px;border-radius:50%;background:var(--league-color,#0b65cb);opacity:.08}
+.league-card:focus-visible{outline:3px solid var(--league-color,#0b65cb);outline-offset:2px}
+.league-symbol.premier{background:#eee8ff;color:#5125a8}.league-symbol.laliga{background:#fff0e9;color:#e34d26}.league-symbol.serie{background:#e8f3ff;color:#0871c9}.league-symbol.bundes{background:#ffe9e9;color:#d52d35}.league-symbol.ucl{background:#e8edff;color:#2947b8}.league-symbol.jleague{background:#e9f8ef;color:#18884c}
+.league-match-box{--league-color:#4774ad;--league-tint:#f1f6fc;margin:12px;border:1px solid color-mix(in srgb,var(--league-color) 30%,#dce5f1);border-left:5px solid var(--league-color);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(10,38,83,.05)}
+.league-match-title{display:flex;align-items:center;gap:9px;margin:0;padding:10px 14px;background:var(--league-tint);color:#152747;font-size:14px;font-weight:900;border-bottom:1px solid color-mix(in srgb,var(--league-color) 18%,#e4eaf3)}
+.league-match-title small{margin-left:auto;font-size:10px;font-weight:700;color:#68758c}
+.league-color-dot{width:10px;height:10px;border-radius:3px;background:var(--league-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--league-color) 15%,transparent)}
+.league-match-items .data-match{padding:12px 14px}
+.league-match-items .data-match-league{display:none}
+.league-box-premier{--league-color:#6339a5;--league-tint:#f2edfa}
+.league-box-laliga{--league-color:#e45a32;--league-tint:#fff1eb}
+.league-box-serie{--league-color:#1680c5;--league-tint:#eaf5fc}
+.league-box-bundes{--league-color:#d83d43;--league-tint:#fff0f0}
+.league-box-ligue{--league-color:#268b75;--league-tint:#eaf7f3}
+.league-box-jleague{--league-color:#26985a;--league-tint:#edf8f0}
+.league-box-ucl{--league-color:#354fbd;--league-tint:#eef0ff}
+@media(max-width:650px){.league-match-box{margin:9px}.league-match-title{padding:9px 11px;font-size:13px}.league-match-items .data-match{padding:11px}.league-match-items .data-match-teams{gap:6px}}
