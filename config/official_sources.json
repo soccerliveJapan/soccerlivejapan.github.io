@@ -8,7 +8,10 @@
       "finished"
     ],
     "never_display_live_scores": true,
-    "preserve_existing_on_source_failure": true
+    "preserve_existing_on_source_failure": true,
+    "authorized_reuse_required": true,
+    "unapproved_source_behavior": "link_only",
+    "automated_collection_requires_written_permission_or_explicit_open_data_license": true
   },
   "sources": [
     {
@@ -17,7 +20,9 @@
       "competition": "Jリーグ",
       "url": "https://www.jleague.jp/en/j1/match/",
       "official_url": "https://www.jleague.jp/",
-      "enabled": true
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "premier-league",
@@ -25,7 +30,9 @@
       "competition": "プレミアリーグ",
       "url": "https://www.premierleague.com/en/matches/premier-league/",
       "official_url": "https://www.premierleague.com/",
-      "enabled": true
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "laliga",
@@ -33,7 +40,9 @@
       "competition": "ラ・リーガ",
       "url": "https://www.laliga.com/en-GB/laliga-easports/fixtures",
       "official_url": "https://www.laliga.com/",
-      "enabled": true
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "serie-a",
@@ -41,7 +50,9 @@
       "competition": "セリエA",
       "url": "https://www.legaseriea.it/en/serie-a/fixtures-and-results",
       "official_url": "https://www.legaseriea.it/",
-      "enabled": true
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "bundesliga",
@@ -50,7 +61,8 @@
       "url": "https://www.bundesliga.com/en/bundesliga/matchday",
       "official_url": "https://www.bundesliga.com/",
       "enabled": false,
-      "note": "Temporarily disabled: current structured-data extraction mixed first- and second-division fixtures; re-enable after source-specific competition validation."
+      "note": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors.",
+      "collection_mode": "link_only"
     },
     {
       "id": "ligue-1",
@@ -58,7 +70,9 @@
       "competition": "リーグ・アン",
       "url": "https://ligue1.com/competitions/ligue1",
       "official_url": "https://ligue1.com/",
-      "enabled": true
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "champions-league",
@@ -66,7 +80,9 @@
       "competition": "チャンピオンズリーグ",
       "url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
       "official_url": "https://www.uefa.com/uefachampionsleague/",
-      "enabled": true
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     }
   ]
 }
