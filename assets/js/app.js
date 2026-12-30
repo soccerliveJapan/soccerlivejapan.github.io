@@ -29,6 +29,68 @@
   if (dateInput) dateInput.value = todayJst;
   if (resultDate) resultDate.value = todayJst;
 
+
+  async function loadOfficialMatches() {
+    const matchList = document.getElementById("match-list");
+    const resultList = document.getElementById("result-list");
+    if (!matchList && !resultList) return;
+    const matchDate = document.getElementById("match-date");
+    const resultDate = document.getElementById("result-date");
+    const matchLeague = document.getElementById("league-filter");
+    const resultLeague = document.getElementById("result-league-filter");
+    const updated = document.querySelector("[data-collection-updated]");
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const jstDay = value => {
+      if (!value) return "";
+      return new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
+    };
+    const draw = (target, rows, kind) => {
+      if (!target) return;
+      if (!rows.length) {
+        target.innerHTML = '<div class="match-empty"><span class="empty-ball">'+(kind==="results"?"🏆":"⚽")+'</span><h2>'+(kind==="results"?"この日付の確定結果はありません":"この日付の確認済み日程はありません")+'</h2><p>未確認の試合情報や途中経過は掲載していません。日付を変更するか、大会公式サイトをご確認ください。</p></div>';
+        return;
+      }
+      target.innerHTML = rows.map(item => {
+        const final = item.status === "finished" && Number.isInteger(item.home_score) && Number.isInteger(item.away_score);
+        const time = new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"}).format(new Date(item.kickoff_jst));
+        const score = final ? '<strong class="match-score">'+item.home_score+' - '+item.away_score+'</strong>' : '<span class="match-time">'+time+'</span>';
+        return '<article class="data-match"><div class="data-match-league">'+esc(item.competition)+'</div><div class="data-match-teams"><strong>'+esc(item.home)+'</strong><span class="match-vs">'+(final?"FT":"VS")+'</span><strong>'+esc(item.away)+'</strong></div>'+score+'<a class="official-source-link" href="'+esc(item.official_url)+'" target="_blank" rel="noopener noreferrer">公式情報 ↗</a></article>';
+      }).join("");
+    };
+    try {
+      const response = await fetch("data/matches.json", {cache:"no-store"});
+      if (!response.ok) throw new Error("match data unavailable");
+      const payload = await response.json();
+      const records = Array.isArray(payload.matches) ? payload.matches : [];
+      const sorted = records.filter(item => item && ["scheduled","finished"].includes(item.status) && item.home && item.away && item.kickoff_jst);
+      const updateText = payload.updated_at_jst ? new Date(payload.updated_at_jst).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"}) : "未更新";
+      if (updated) updated.textContent = "最終更新："+updateText+"（日本時間）";
+      const renderMatches = () => {
+        const day = matchDate?.value || todayJst;
+        const league = matchLeague?.value || "";
+        const rows = sorted.filter(item => item.status === "scheduled" && jstDay(item.kickoff_jst) === day && (!league || item.competition === league));
+        draw(matchList, rows, "matches");
+      };
+      const renderResults = () => {
+        const day = resultDate?.value || todayJst;
+        const league = resultLeague?.value || "";
+        const rows = sorted.filter(item => item.status === "finished" && jstDay(item.kickoff_jst) === day && (!league || (league === "Jリーグ" ? item.competition.includes("Jリーグ") : !item.competition.includes("Jリーグ"))));
+        draw(resultList, rows, "results");
+      };
+      matchDate?.addEventListener("change", renderMatches);
+      matchLeague?.addEventListener("change", renderMatches);
+      resultDate?.addEventListener("change", renderResults);
+      resultLeague?.addEventListener("change", renderResults);
+      renderMatches();
+      renderResults();
+    } catch (error) {
+      const message = '<div class="match-empty"><span class="empty-ball">⚠</span><h2>試合データを読み込めませんでした</h2><p>前回確認済みデータを保持する仕組みで更新しています。しばらくしてから再読み込みしてください。</p></div>';
+      if (matchList) matchList.innerHTML = message;
+      if (resultList) resultList.innerHTML = message;
+    }
+  }
+  loadOfficialMatches();
+
   const form = document.querySelector(".search-form");
   const input = document.getElementById("site-search");
   const feedback = document.getElementById("search-feedback");
