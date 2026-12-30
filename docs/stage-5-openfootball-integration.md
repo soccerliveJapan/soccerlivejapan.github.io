@@ -17,6 +17,7 @@ OpenFootball's `football.json` repository declares its data, schema and scripts 
 ## Collector behavior
 - No sports-data API; download the published raw JSON files.
 - Interpret kickoff date/time in each competition's local timezone and convert to Asia/Tokyo.
+- Entries without an exact kickoff time are omitted rather than assigned a fabricated time; this currently reduces the number of upcoming fixtures available for some leagues.
 - Show only future scheduled matches and records with a valid `score.ft` final score.
 - Omit entries whose kickoff has passed but which have no final score; this avoids displaying live or ambiguous states.
 - Do not infer scores from half-time or unqualified score fields.
