@@ -1,0 +1,19 @@
+{
+  "timezone": "Asia/Tokyo",
+  "policy": {
+    "api_usage": false,
+    "only_official_public_pages": true,
+    "display_status": ["scheduled", "finished"],
+    "never_display_live_scores": true,
+    "preserve_existing_on_source_failure": true
+  },
+  "sources": [
+    {"id":"jleague","name":"Jリーグ","competition":"Jリーグ","url":"https://www.jleague.jp/en/j1/match/","official_url":"https://www.jleague.jp/","enabled":true},
+    {"id":"premier-league","name":"プレミアリーグ","competition":"プレミアリーグ","url":"https://www.premierleague.com/en/matches/premier-league/","official_url":"https://www.premierleague.com/","enabled":true},
+    {"id":"laliga","name":"ラ・リーガ","competition":"ラ・リーガ","url":"https://www.laliga.com/en-GB/laliga-easports/fixtures","official_url":"https://www.laliga.com/","enabled":true},
+    {"id":"serie-a","name":"セリエA","competition":"セリエA","url":"https://www.legaseriea.it/en/serie-a/fixtures-and-results","official_url":"https://www.legaseriea.it/","enabled":true},
+    {"id":"bundesliga","name":"ブンデスリーガ","competition":"ブンデスリーガ","url":"https://www.bundesliga.com/en/bundesliga/matchday","official_url":"https://www.bundesliga.com/","enabled":true},
+    {"id":"ligue-1","name":"リーグ・アン","competition":"リーグ・アン","url":"https://ligue1.com/competitions/ligue1","official_url":"https://ligue1.com/","enabled":true},
+    {"id":"champions-league","name":"チャンピオンズリーグ","competition":"チャンピオンズリーグ","url":"https://www.uefa.com/uefachampionsleague/fixtures-results/","official_url":"https://www.uefa.com/uefachampionsleague/","enabled":true}
+  ]
+}
