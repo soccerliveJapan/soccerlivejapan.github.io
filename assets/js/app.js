@@ -23,6 +23,12 @@
     date.textContent = jpDate + " の試合";
   }
 
+  const dateInput = document.getElementById("match-date");
+  const resultDate = document.getElementById("result-date");
+  const todayJst = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  if (dateInput) dateInput.value = todayJst;
+  if (resultDate) resultDate.value = todayJst;
+
   const form = document.querySelector(".search-form");
   const input = document.getElementById("site-search");
   const feedback = document.getElementById("search-feedback");
