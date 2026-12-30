@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-31T00:58:21+09:00",
+  "updated_at_jst": "2026-12-31T00:59:14+09:00",
   "timezone": "Asia/Tokyo",
   "sources": [
     {
@@ -46,33 +46,33 @@
     },
     {
       "id": "openfootball-premier-league",
-      "status": "retained",
-      "records": 0,
-      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+      "status": "updated",
+      "records": 252,
+      "message": "OpenFootball JSON parsed; 128 live/ambiguous/invalid entries omitted"
     },
     {
       "id": "openfootball-bundesliga",
-      "status": "retained",
-      "records": 0,
-      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+      "status": "updated",
+      "records": 42,
+      "message": "OpenFootball JSON parsed; 264 live/ambiguous/invalid entries omitted"
     },
     {
       "id": "openfootball-laliga",
-      "status": "retained",
-      "records": 0,
-      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+      "status": "updated",
+      "records": 64,
+      "message": "OpenFootball JSON parsed; 316 live/ambiguous/invalid entries omitted"
     },
     {
       "id": "openfootball-serie-a",
-      "status": "retained",
-      "records": 0,
-      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+      "status": "updated",
+      "records": 50,
+      "message": "OpenFootball JSON parsed; 330 live/ambiguous/invalid entries omitted"
     },
     {
       "id": "openfootball-ligue-1",
-      "status": "retained",
-      "records": 0,
-      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+      "status": "updated",
+      "records": 46,
+      "message": "OpenFootball JSON parsed; 260 live/ambiguous/invalid entries omitted"
     }
   ]
 }
