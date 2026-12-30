@@ -9,7 +9,7 @@ from __future__ import annotations
 import json, os, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen\nfrom urllib.robotparser import RobotFileParser\nfrom urllib.parse import urlparse\nimport time
 from urllib.error import URLError, HTTPError
 from zoneinfo import ZoneInfo
 
