@@ -106,7 +106,7 @@ def fetch_official_html(source):
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status}")
         html = response.read(5_000_000).decode("utf-8", errors="replace")
-    blocks = re.findall(r"<script[^>]+type=['\\\"]application/ld\\+json['\\\"][^>]*>(.*?)</script\\s*>", html, re.I | re.S)
+    blocks = re.findall(r"""<script[^>]+type=["']application/ld\+json["'][^>]*>(.*?)</script\s*>""", html, re.I | re.S)
     events = {}
     for block in blocks:
         try:
