@@ -9,7 +9,10 @@ from __future__ import annotations
 import json, os, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen\nfrom urllib.robotparser import RobotFileParser\nfrom urllib.parse import urlparse\nimport time
+from urllib.request import Request, urlopen
+from urllib.robotparser import RobotFileParser
+from urllib.parse import urlparse
+import time
 from urllib.error import URLError, HTTPError
 from zoneinfo import ZoneInfo
 
@@ -29,7 +32,8 @@ def read_json(path, default):
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "
+", encoding="utf-8")
     tmp.replace(path)
 
 def walk_json(value):
