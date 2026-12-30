@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
-"""Collect fixtures/results from public official pages; no sports-data API is used.
-
-Only machine-readable SportsEvent data embedded in official HTML is accepted.
-If a source changes markup, returns no valid events, or is unavailable, its
-previous records are retained. Live/in-progress scores are never published.
-"""
+"""Collect public fixtures/results from official HTML pages; no sports-data API."""
 from __future__ import annotations
-import json, os, re, sys
+import json
+import re
+import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
-from urllib.parse import urlparse
-import time
-from urllib.error import URLError, HTTPError
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +18,7 @@ CONFIG = ROOT / "config/official_sources.json"
 DATA = ROOT / "data/matches.json"
 STATUS = ROOT / "data/collection_status.json"
 JST = ZoneInfo("Asia/Tokyo")
-UA = "SoccerLiveJapanBot/1.0 (+https://soccerlivejapan.github.io/; official-page schedule indexing)"
+UA = "SoccerLiveJapanBot/1.0 (+https://soccerlivejapan.github.io/; official-page indexing)"
 
 def read_json(path, default):
     try:
@@ -32,8 +29,7 @@ def read_json(path, default):
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "
-", encoding="utf-8")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
     tmp.replace(path)
 
 def walk_json(value):
@@ -55,7 +51,7 @@ def as_text(value):
 def parse_event(event, source):
     typ = event.get("@type", [])
     types = typ if isinstance(typ, list) else [typ]
-    if not any(str(t).lower() in ("sportsevent", "soccercompetition") for t in types):
+    if not any(str(t).lower() == "sportsevent" for t in types):
         return None
     start = event.get("startDate")
     home = as_text(event.get("homeTeam"))
@@ -96,12 +92,20 @@ def parse_event(event, source):
     return record
 
 def fetch_source(source):
+    parsed = urlparse(source["url"])
+    robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
+    robots = RobotFileParser(robots_url)
+    try:
+        robots.read()
+    except (URLError, OSError) as exc:
+        raise RuntimeError(f"Could not verify robots.txt: {exc}")
+    if not robots.can_fetch("SoccerLiveJapanBot", source["url"]):
+        raise RuntimeError("Blocked by robots.txt; existing records retained")
     req = Request(source["url"], headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml"})
     with urlopen(req, timeout=25) as response:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status}")
         html = response.read(5_000_000).decode("utf-8", errors="replace")
-    # Extract only JSON-LD scripts. No undocumented internal endpoints are called.
     blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>', html, re.I | re.S)
     events = {}
     for block in blocks:
@@ -114,7 +118,7 @@ def fetch_source(source):
             if record:
                 events[record["id"]] = record
     if not events:
-        raise RuntimeError("No valid official SportsEvent structured data found; previous records preserved")
+        raise RuntimeError("No valid official SportsEvent JSON-LD; existing records retained")
     return list(events.values())
 
 def main():
@@ -127,13 +131,13 @@ def main():
     for item in old:
         if isinstance(item, dict) and item.get("source"):
             by_source.setdefault(item["source"], []).append(item)
-
     report = {"updated_at_jst": datetime.now(JST).isoformat(timespec="seconds"), "timezone": "Asia/Tokyo", "sources": []}
     changed = False
     for source in config.get("sources", []):
         if not source.get("enabled", True):
             continue
         try:
+            time.sleep(2)
             records = fetch_source(source)
             by_source[source["id"]] = records
             changed = True
@@ -142,10 +146,8 @@ def main():
         except Exception as exc:
             report["sources"].append({"id": source["id"], "status": "retained", "records": len(by_source.get(source["id"], [])), "message": str(exc)[:240]})
             print(f'[KEEP] {source["id"]}: {exc}')
-
     merged = [item for source_items in by_source.values() for item in source_items]
     merged.sort(key=lambda x: x.get("kickoff_jst", ""))
-    # Preserve the complete prior file if every source fails.
     if changed:
         write_json(DATA, {"updated_at_jst": report["updated_at_jst"], "timezone": "Asia/Tokyo", "matches": merged})
     elif not DATA.exists():
@@ -153,7 +155,6 @@ def main():
     write_json(STATUS, report)
     updated = sum(1 for item in report["sources"] if item["status"] == "updated")
     print(f"Collection complete: {updated}/{len(report['sources'])} sources updated; {len(merged)} total records.")
-    # A failed source is non-fatal because old data was intentionally retained.
     return 0
 
 if __name__ == "__main__":
