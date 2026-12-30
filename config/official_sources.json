@@ -11,7 +11,10 @@
     "preserve_existing_on_source_failure": true,
     "authorized_reuse_required": true,
     "unapproved_source_behavior": "link_only",
-    "automated_collection_requires_written_permission_or_explicit_open_data_license": true
+    "automated_collection_requires_written_permission_or_explicit_open_data_license": true,
+    "dataset_source": "OpenFootball football.json",
+    "dataset_license": "CC0-1.0",
+    "dataset_provenance_note": "OpenFootball declares its football.json data and scripts public domain/CC0; its license disclaims responsibility for third-party rights and data accuracy. Do not infer complete provenance for every underlying record."
   },
   "sources": [
     {
@@ -83,6 +86,76 @@
       "enabled": false,
       "collection_mode": "link_only",
       "note": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
+    },
+    {
+      "id": "openfootball-premier-league",
+      "name": "プレミアリーグ",
+      "competition": "プレミアリーグ",
+      "file": "en.1.json",
+      "tz": "Europe/London",
+      "official": "https://www.premierleague.com/en/matches/premier-league/",
+      "enabled": true,
+      "collection_mode": "openfootball_json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
+      "data_source": "OpenFootball football.json",
+      "license": "CC0-1.0",
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
+    },
+    {
+      "id": "openfootball-bundesliga",
+      "name": "ブンデスリーガ",
+      "competition": "ブンデスリーガ",
+      "file": "de.1.json",
+      "tz": "Europe/Berlin",
+      "official": "https://www.bundesliga.com/en/bundesliga/matchday",
+      "enabled": true,
+      "collection_mode": "openfootball_json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json",
+      "data_source": "OpenFootball football.json",
+      "license": "CC0-1.0",
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
+    },
+    {
+      "id": "openfootball-laliga",
+      "name": "ラ・リーガ",
+      "competition": "ラ・リーガ",
+      "file": "es.1.json",
+      "tz": "Europe/Madrid",
+      "official": "https://www.laliga.com/en-GB/laliga-easports/fixtures",
+      "enabled": true,
+      "collection_mode": "openfootball_json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json",
+      "data_source": "OpenFootball football.json",
+      "license": "CC0-1.0",
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
+    },
+    {
+      "id": "openfootball-serie-a",
+      "name": "セリエA",
+      "competition": "セリエA",
+      "file": "it.1.json",
+      "tz": "Europe/Rome",
+      "official": "https://www.legaseriea.it/en/serie-a/fixtures-and-results",
+      "enabled": true,
+      "collection_mode": "openfootball_json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/it.1.json",
+      "data_source": "OpenFootball football.json",
+      "license": "CC0-1.0",
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
+    },
+    {
+      "id": "openfootball-ligue-1",
+      "name": "リーグ・アン",
+      "competition": "リーグ・アン",
+      "file": "fr.1.json",
+      "tz": "Europe/Paris",
+      "official": "https://ligue1.com/competitions/ligue1",
+      "enabled": true,
+      "collection_mode": "openfootball_json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/fr.1.json",
+      "data_source": "OpenFootball football.json",
+      "license": "CC0-1.0",
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
     }
   ]
 }
