@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-31T00:51:52+09:00",
+  "updated_at_jst": "2026-12-31T00:58:21+09:00",
   "timezone": "Asia/Tokyo",
   "sources": [
     {
@@ -43,6 +43,36 @@
       "status": "link_only",
       "records": 0,
       "message": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
+    },
+    {
+      "id": "openfootball-premier-league",
+      "status": "retained",
+      "records": 0,
+      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+    },
+    {
+      "id": "openfootball-bundesliga",
+      "status": "retained",
+      "records": 0,
+      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+    },
+    {
+      "id": "openfootball-laliga",
+      "status": "retained",
+      "records": 0,
+      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+    },
+    {
+      "id": "openfootball-serie-a",
+      "status": "retained",
+      "records": 0,
+      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+    },
+    {
+      "id": "openfootball-ligue-1",
+      "status": "retained",
+      "records": 0,
+      "message": "No valid official SportsEvent JSON-LD; existing records retained"
     }
   ]
 }
