@@ -92,70 +92,70 @@
       "name": "プレミアリーグ",
       "competition": "プレミアリーグ",
       "file": "en.1.json",
-      "tz": "Europe/London",
-      "official": "https://www.premierleague.com/en/matches/premier-league/",
       "enabled": true,
       "collection_mode": "openfootball_json",
       "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
       "data_source": "OpenFootball football.json",
       "license": "CC0-1.0",
-      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field.",
+      "timezone": "Europe/London",
+      "official_url": "https://www.premierleague.com/en/matches/premier-league/"
     },
     {
       "id": "openfootball-bundesliga",
       "name": "ブンデスリーガ",
       "competition": "ブンデスリーガ",
       "file": "de.1.json",
-      "tz": "Europe/Berlin",
-      "official": "https://www.bundesliga.com/en/bundesliga/matchday",
       "enabled": true,
       "collection_mode": "openfootball_json",
       "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json",
       "data_source": "OpenFootball football.json",
       "license": "CC0-1.0",
-      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field.",
+      "timezone": "Europe/Berlin",
+      "official_url": "https://www.bundesliga.com/en/bundesliga/matchday"
     },
     {
       "id": "openfootball-laliga",
       "name": "ラ・リーガ",
       "competition": "ラ・リーガ",
       "file": "es.1.json",
-      "tz": "Europe/Madrid",
-      "official": "https://www.laliga.com/en-GB/laliga-easports/fixtures",
       "enabled": true,
       "collection_mode": "openfootball_json",
       "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json",
       "data_source": "OpenFootball football.json",
       "license": "CC0-1.0",
-      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field.",
+      "timezone": "Europe/Madrid",
+      "official_url": "https://www.laliga.com/en-GB/laliga-easports/fixtures"
     },
     {
       "id": "openfootball-serie-a",
       "name": "セリエA",
       "competition": "セリエA",
       "file": "it.1.json",
-      "tz": "Europe/Rome",
-      "official": "https://www.legaseriea.it/en/serie-a/fixtures-and-results",
       "enabled": true,
       "collection_mode": "openfootball_json",
       "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/it.1.json",
       "data_source": "OpenFootball football.json",
       "license": "CC0-1.0",
-      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field.",
+      "timezone": "Europe/Rome",
+      "official_url": "https://www.legaseriea.it/en/serie-a/fixtures-and-results"
     },
     {
       "id": "openfootball-ligue-1",
       "name": "リーグ・アン",
       "competition": "リーグ・アン",
       "file": "fr.1.json",
-      "tz": "Europe/Paris",
-      "official": "https://ligue1.com/competitions/ligue1",
       "enabled": true,
       "collection_mode": "openfootball_json",
       "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/fr.1.json",
       "data_source": "OpenFootball football.json",
       "license": "CC0-1.0",
-      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field."
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field.",
+      "timezone": "Europe/Paris",
+      "official_url": "https://ligue1.com/competitions/ligue1"
     }
   ]
 }
