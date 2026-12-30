@@ -1,5 +1,48 @@
 {
+  "updated_at_jst": "2026-12-31T00:03:07+09:00",
   "timezone": "Asia/Tokyo",
-  "sources": [],
-  "message": "Initial state. First scheduled/manual collection will populate this report."
+  "sources": [
+    {
+      "id": "jleague",
+      "status": "retained",
+      "records": 0,
+      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+    },
+    {
+      "id": "premier-league",
+      "status": "retained",
+      "records": 0,
+      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+    },
+    {
+      "id": "laliga",
+      "status": "retained",
+      "records": 0,
+      "message": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "serie-a",
+      "status": "retained",
+      "records": 0,
+      "message": "HTTP Error 307: Temporary Redirect"
+    },
+    {
+      "id": "bundesliga",
+      "status": "updated",
+      "records": 9,
+      "message": "Official page structured data parsed"
+    },
+    {
+      "id": "ligue-1",
+      "status": "retained",
+      "records": 0,
+      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+    },
+    {
+      "id": "champions-league",
+      "status": "retained",
+      "records": 0,
+      "message": "Blocked by robots.txt; existing records retained"
+    }
+  ]
 }

@@ -1,4 +1,105 @@
 {
+  "updated_at_jst": "2026-12-31T00:03:07+09:00",
   "timezone": "Asia/Tokyo",
-  "matches": []
+  "matches": [
+    {
+      "id": "bundesliga:20270109T0430:Borussia Dortmund:1. FSV Mainz 05",
+      "source": "bundesliga",
+      "competition": "ブンデスリーガ",
+      "home": "Borussia Dortmund",
+      "away": "1. FSV Mainz 05",
+      "kickoff_jst": "2027-01-09T04:30+09:00",
+      "status": "scheduled",
+      "official_url": "https://www.bundesliga.com/",
+      "last_verified_jst": "2026-12-31T00:03:21+09:00"
+    },
+    {
+      "id": "bundesliga:20270109T2330:SC Paderborn 07:RB Leipzig",
+      "source": "bundesliga",
+      "competition": "ブンデスリーガ",
+      "home": "SC Paderborn 07",
+      "away": "RB Leipzig",
+      "kickoff_jst": "2027-01-09T23:30+09:00",
+      "status": "scheduled",
+      "official_url": "https://www.bundesliga.com/",
+      "last_verified_jst": "2026-12-31T00:03:21+09:00"
+    },
+    {
+      "id": "bundesliga:20270109T2330:1. FC Köln:Sport-Club Freiburg",
+      "source": "bundesliga",
+      "competition": "ブンデスリーガ",
+      "home": "1. FC Köln",
+      "away": "Sport-Club Freiburg",
+      "kickoff_jst": "2027-01-09T23:30+09:00",
+      "status": "scheduled",
+      "official_url": "https://www.bundesliga.com/",
+      "last_verified_jst": "2026-12-31T00:03:21+09:00"
+    },
+    {
+      "id": "bundesliga:20270109T2330:Eintracht Frankfurt:FC Schalke 04",
+      "source": "bundesliga",
+      "competition": "ブンデスリーガ",
+      "home": "Eintracht Frankfurt",
+      "away": "FC Schalke 04",
+      "kickoff_jst": "2027-01-09T23:30+09:00",
+      "status": "scheduled",
+      "official_url": "https://www.bundesliga.com/",
+      "last_verified_jst": "2026-12-31T00:03:21+09:00"
+    },
+    {
+      "id": "bundesliga:20270109T2330:TSG Hoffenheim:SV Elversberg",
+      "source": "bundesliga",
+      "competition": "ブンデスリーガ",
+      "home": "TSG Hoffenheim",
+      "away": "SV Elversberg",
+      "kickoff_jst": "2027-01-09T23:30+09:00",
+      "status": "scheduled",
+      "official_url": "https://www.bundesliga.com/",
+      "last_verified_jst": "2026-12-31T00:03:21+09:00"
+    },
+    {
+      "id": "bundesliga:20270109T2330:VfB Stuttgart:FC Augsburg",
+      "source": "bundesliga",
+      "competition": "ブンデスリーガ",
+      "home": "VfB Stuttgart",
+      "away": "FC Augsburg",
+      "kickoff_jst": "2027-01-09T23:30+09:00",
+      "status": "scheduled",
+      "official_url": "https://www.bundesliga.com/",
+      "last_verified_jst": "2026-12-31T00:03:21+09:00"
+    },
+    {
+      "id": "bundesliga:20270110T0230:Borussia Mönchengladbach:FC Bayern München",
+      "source": "bundesliga",
+      "competition": "ブンデスリーガ",
+      "home": "Borussia Mönchengladbach",
+      "away": "FC Bayern München",
+      "kickoff_jst": "2027-01-10T02:30+09:00",
+      "status": "scheduled",
+      "official_url": "https://www.bundesliga.com/",
+      "last_verified_jst": "2026-12-31T00:03:21+09:00"
+    },
+    {
+      "id": "bundesliga:20270110T2330:SV Werder Bremen:1. FC Union Berlin",
+      "source": "bundesliga",
+      "competition": "ブンデスリーガ",
+      "home": "SV Werder Bremen",
+      "away": "1. FC Union Berlin",
+      "kickoff_jst": "2027-01-10T23:30+09:00",
+      "status": "scheduled",
+      "official_url": "https://www.bundesliga.com/",
+      "last_verified_jst": "2026-12-31T00:03:21+09:00"
+    },
+    {
+      "id": "bundesliga:20270111T0130:Hamburger SV:Bayer 04 Leverkusen",
+      "source": "bundesliga",
+      "competition": "ブンデスリーガ",
+      "home": "Hamburger SV",
+      "away": "Bayer 04 Leverkusen",
+      "kickoff_jst": "2027-01-11T01:30+09:00",
+      "status": "scheduled",
+      "official_url": "https://www.bundesliga.com/",
+      "last_verified_jst": "2026-12-31T00:03:21+09:00"
+    }
+  ]
 }
