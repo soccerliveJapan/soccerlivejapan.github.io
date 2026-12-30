@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://soccerlivejapan.github.io/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://soccerlivejapan.github.io/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/matches.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/results.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/leagues.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/premier-league.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/laliga.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/serie-a.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/bundesliga.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/ligue-1.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/champions-league.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/j1.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/j2.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/j3.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://soccerlivejapan.github.io/japan-cup.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
