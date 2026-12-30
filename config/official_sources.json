@@ -21,11 +21,11 @@
       "id": "jleague",
       "name": "Jリーグ",
       "competition": "Jリーグ",
-      "url": "https://www.jleague.jp/en/j1/match/",
-      "official_url": "https://www.jleague.jp/",
+      "url": "https://www.jleague.jp/news/article/35576/",
+      "official_url": "https://www.jleague.jp/news/article/35576/",
       "enabled": false,
       "collection_mode": "link_only",
-      "note": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
+      "note": "The 2026/27 J1, J2 and J3 2027 match details were officially announced on 2026-12-11. Keep the official schedule announcement linked. Automated extraction and republication remain disabled until reuse permission or an explicit open-data license is verified."
     },
     {
       "id": "premier-league",
