@@ -135,6 +135,8 @@ def main():
     changed = False
     for source in config.get("sources", []):
         if not source.get("enabled", True):
+            report["sources"].append({"id": source["id"], "status": "link_only", "records": len(by_source.get(source["id"], [])), "message": source.get("note", "Automated collection is disabled pending reuse authorization.")})
+            print("[LINK ONLY] " + source["id"] + ": automated collection disabled")
             continue
         try:
             time.sleep(2)
