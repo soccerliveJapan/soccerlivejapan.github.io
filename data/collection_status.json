@@ -1,48 +1,48 @@
 {
-  "updated_at_jst": "2026-12-30T15:07:45.873Z",
+  "updated_at_jst": "2026-12-31T00:51:52+09:00",
   "timezone": "Asia/Tokyo",
   "sources": [
     {
       "id": "jleague",
-      "status": "retained",
+      "status": "link_only",
       "records": 0,
-      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+      "message": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "premier-league",
-      "status": "retained",
+      "status": "link_only",
       "records": 0,
-      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+      "message": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "laliga",
-      "status": "retained",
+      "status": "link_only",
       "records": 0,
-      "message": "HTTP Error 404: Not Found"
+      "message": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "serie-a",
-      "status": "retained",
+      "status": "link_only",
       "records": 0,
-      "message": "HTTP Error 307: Temporary Redirect"
+      "message": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "bundesliga",
-      "status": "disabled",
+      "status": "link_only",
       "records": 0,
-      "message": "Temporarily paused pending verified first-division-only source"
+      "message": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "ligue-1",
-      "status": "retained",
+      "status": "link_only",
       "records": 0,
-      "message": "No valid official SportsEvent JSON-LD; existing records retained"
+      "message": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     },
     {
       "id": "champions-league",
-      "status": "retained",
+      "status": "link_only",
       "records": 0,
-      "message": "Blocked by robots.txt; existing records retained"
+      "message": "Automated republication is paused until written permission or an explicit open-data licence authorizing redistribution is verified. Keep the official link available to visitors."
     }
   ]
 }
