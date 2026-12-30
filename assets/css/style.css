@@ -45,3 +45,24 @@
 .league-box-jleague{--league-color:#26985a;--league-tint:#edf8f0}
 .league-box-ucl{--league-color:#354fbd;--league-tint:#eef0ff}
 @media(max-width:650px){.league-match-box{margin:9px}.league-match-title{padding:9px 11px;font-size:13px}.league-match-items .data-match{padding:11px}.league-match-items .data-match-teams{gap:6px}}
+
+
+/* User-confirmed league colour palette */
+.league-box-premier{--league-color:#dc2626;--league-tint:#fff0f0}
+.league-box-laliga{--league-color:#8b5a2b;--league-tint:#f8f0e8}
+.league-box-serie{--league-color:#38a9e8;--league-tint:#eaf7ff}
+.league-box-bundes{--league-color:#96704d;--league-tint:#f6f0e9}
+.league-box-ligue{--league-color:#2563eb;--league-tint:#edf3ff}
+.league-box-jleague{--league-color:#26985a;--league-tint:#edf8f0}
+.league-grid .league-card:has(.league-symbol.premier){--league-color:#dc2626;--league-tint:#fff0f0}
+.league-grid .league-card:has(.league-symbol.laliga){--league-color:#8b5a2b;--league-tint:#f8f0e8}
+.league-grid .league-card:has(.league-symbol.serie){--league-color:#38a9e8;--league-tint:#eaf7ff}
+.league-grid .league-card:has(.league-symbol.bundes){--league-color:#96704d;--league-tint:#f6f0e9}
+.league-grid .league-card:has(.league-symbol.ucl){--league-color:#2563eb;--league-tint:#edf3ff}
+.league-grid .league-card:has(.league-symbol.jleague){--league-color:#26985a;--league-tint:#edf8f0}
+.league-symbol.premier{background:#ffe5e5;color:#c51f2b}
+.league-symbol.laliga{background:#f3e5d5;color:#805020}
+.league-symbol.serie{background:#dff3ff;color:#1684c4}
+.league-symbol.bundes{background:#eee1d2;color:#795638}
+.league-symbol.ucl{background:#e1eaff;color:#2458c7}
+.league-symbol.jleague{background:#e1f5e8;color:#18884c}
