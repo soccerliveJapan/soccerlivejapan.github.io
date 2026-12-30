@@ -50,17 +50,6 @@
         target.innerHTML = '<div class="match-empty"><span class="empty-ball">'+(kind==="results"?"🏆":"⚽")+'</span><h2>'+(kind==="results"?"この日付の確定結果はありません":"この日付の確認済み日程はありません")+'</h2><p>未確認の試合情報や途中経過は掲載していません。日付を変更するか、大会公式サイトをご確認ください。</p></div>';
         return;
       }
-      const leagueClass = name => {
-        const value = String(name || "").toLowerCase();
-        if (value.includes("プレミア")) return "premier";
-        if (value.includes("ラ・リーガ") || value.includes("laliga")) return "laliga";
-        if (value.includes("セリエ")) return "serie";
-        if (value.includes("ブンデス")) return "bundes";
-        if (value.includes("リーグ・アン") || value.includes("ligue")) return "ligue";
-        if (value.includes("jリーグ")) return "jleague";
-        if (value.includes("チャンピオンズ")) return "ucl";
-        return "other";
-      };
       const groups = new Map();
       rows.forEach(item => {
         const name = item.competition || "大会名未確認";
@@ -68,14 +57,13 @@
         groups.get(name).push(item);
       });
       target.innerHTML = [...groups.entries()].map(([name, games]) => {
-        const cls = leagueClass(name);
         const cards = games.map(item => {
           const final = item.status === "finished" && Number.isInteger(item.home_score) && Number.isInteger(item.away_score);
           const time = new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"}).format(new Date(item.kickoff_jst));
           const score = final ? '<strong class="match-score">'+item.home_score+' - '+item.away_score+'</strong>' : '<span class="match-time">'+time+'</span>';
           return '<article class="data-match"><div class="data-match-league">'+esc(name)+'</div><div class="data-match-teams"><strong>'+esc(item.home)+'</strong><span class="match-vs">'+(final?"FT":"VS")+'</span><strong>'+esc(item.away)+'</strong></div>'+score+'<a class="official-source-link" href="'+esc(item.official_url)+'" target="_blank" rel="noopener noreferrer">公式情報 ↗</a></article>';
         }).join("");
-        return '<section class="league-match-box league-box-'+cls+'"><h3 class="league-match-title"><span class="league-color-dot"></span>'+esc(name)+'<small>'+games.length+' 試合</small></h3><div class="league-match-items">'+cards+'</div></section>';
+        return '<section class="league-match-box"><h3 class="league-match-title">'+esc(name)+'<small>'+games.length+' 試合</small></h3><div class="league-match-items">'+cards+'</div></section>';
       }).join("");
     };
     try {
