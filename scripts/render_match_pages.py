@@ -261,7 +261,7 @@ def main():
     fixtures = sorted(
         (item for item in valid if item["status"] == "scheduled" and now <= item["kickoff"] <= now + timedelta(days=SCHEDULE_DAYS)),
         key=lambda item: item["kickoff"],
-    )[:60]
+    )[:200]
     results = sorted(
         (item for item in valid if item["status"] == "finished"),
         key=lambda item: item["kickoff"],
