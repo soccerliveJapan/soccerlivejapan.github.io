@@ -299,7 +299,7 @@ def main():
             sorted(source_records, key=lambda item: item["kickoff"]), competition, official_url
         ) + marker_end
         page_updated, page_count = re.subn(
-            re.escape(marker_start) + r"[\\s\\S]*?" + re.escape(marker_end),
+            re.escape(marker_start) + r"[\s\S]*?" + re.escape(marker_end),
             lambda _: page_section, page_content, count=1
         )
         if page_count != 1:
