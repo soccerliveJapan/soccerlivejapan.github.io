@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
-  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC, San Diego FC's April 11 match vs Portland Timbers, D.C. United's March 7 away match at CF Montréal, and CF Montréal's March 7 match vs D.C. United remain excluded because kickoff times are TBD. Vancouver Whitecaps FC schedule has been reconciled against the club's official 2027 schedule graphic. All kickoff times are converted to Japan Standard Time (JST); confirm official schedule changes before matchday.",
+  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC, San Diego FC's April 11 match vs Portland Timbers, D.C. United's March 7 away match at CF Montréal, and CF Montréal's March 7 match vs D.C. United remain excluded because kickoff times are TBD. Vancouver Whitecaps FC schedule has been reconciled against the club's official 2027 schedule graphic. All kickoff times are converted to Japan Standard Time (JST); confirm official schedule changes before matchday. Colorado Rapids and Real Salt Lake schedules have been reconciled against their official club announcements; the March 6 Rocky Mountain Cup fixture is included at 2027-03-07 06:00 JST.",
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
@@ -117,33 +117,43 @@
     {
       "club": "Vancouver Whitecaps FC",
       "url": "https://www.whitecapsfc.com/news/vwfc-2027-mls-sprint-schedule"
+    },
+    {
+      "club": "Colorado Rapids",
+      "url": "https://www.coloradorapids.com/news/colorado-rapids-announce-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Real Salt Lake",
+      "url": "https://www.rsl.com/news/real-salt-lake-unveils-2027-sprint-season-schedule"
     }
   ],
   "team_coverage": {
     "complete_14_match_schedules": [
-      "Austin FC",
-      "Inter Miami CF",
       "Atlanta United",
-      "Nashville SC",
-      "Seattle Sounders FC",
-      "Philadelphia Union",
+      "Austin FC",
+      "Charlotte FC",
       "Chicago Fire FC",
+      "Colorado Rapids",
+      "Columbus Crew",
+      "FC Cincinnati",
+      "FC Dallas",
+      "Houston Dynamo FC",
+      "Inter Miami CF",
+      "LA Galaxy",
+      "LAFC",
+      "Minnesota United FC",
+      "Nashville SC",
       "New England Revolution",
       "New York City FC",
       "Orlando City SC",
-      "FC Cincinnati",
-      "Charlotte FC",
-      "Toronto FC",
-      "Columbus Crew",
+      "Philadelphia Union",
+      "Real Salt Lake",
       "Red Bull New York",
       "San Jose Earthquakes",
-      "LAFC",
-      "FC Dallas",
-      "Houston Dynamo FC",
-      "LA Galaxy",
-      "Minnesota United FC",
+      "Seattle Sounders FC",
       "Sporting Kansas City",
       "St. Louis CITY SC",
+      "Toronto FC",
       "Vancouver Whitecaps FC"
     ],
     "partial_schedule": {
@@ -1821,6 +1831,14 @@
       "time": "10:00",
       "home": "San Jose Earthquakes",
       "away": "Vancouver Whitecaps FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-07",
+      "time": "06:00",
+      "home": "Colorado Rapids",
+      "away": "Real Salt Lake"
     }
   ]
 }
