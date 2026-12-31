@@ -126,7 +126,7 @@
       if (matches.length) {
         matches.forEach(item => item.classList.add("search-match"));
         feedback.textContent = matches.length + " 件の関連情報が見つかりました。";
-        matches[0].scrollIntoView({behavior:"smooth", block:"center"});
+        matches[0].scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"center"});
       } else {
         feedback.textContent = "該当する項目はまだありません。別のキーワードで検索してください。";
       }
