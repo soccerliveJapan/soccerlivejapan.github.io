@@ -102,29 +102,34 @@ def time_label(value):
 
 
 def render_itemlist_jsonld(records, kind, list_name):
-    """Expose verified fixture/result records as a generic Schema.org ItemList."""
+    """Expose match summaries as a generic ItemList, not Event rich-result markup."""
     if not records:
         return ""
     items = []
     for position, record in enumerate(records, start=1):
         home = team_name_ja(record["home"])
         away = team_name_ja(record["away"])
-        event = {
-            "@type": "SportsEvent",
-            "name": f'{record["competition"]}: {home} vs {away}',
-            "sport": "Soccer",
-            "startDate": record["kickoff"].isoformat(timespec="minutes"),
-            "eventStatus": "https://schema.org/EventCompleted" if kind == "results" else "https://schema.org/EventScheduled",
-            "homeTeam": {"@type": "SportsTeam", "name": home},
-            "awayTeam": {"@type": "SportsTeam", "name": away},
-            "description": f'{record["competition"]}の{home}対{away}。開催日時は日本時間（JST）です。',
-        }
-        if record.get("id"):
-            event["identifier"] = record["id"]
+        name = f'{record["competition"]}: {home} vs {away}'
+        description = f'{record["competition"]}の{home}対{away}。開催日時は日本時間（JST）です。'
         if kind == "results":
-            event["additionalProperty"] = {"@type": "PropertyValue", "name": "最終スコア", "value": f'{record["home_score"]} - {record["away_score"]}'}
-        items.append({"@type": "ListItem", "position": position, "item": event})
-    payload = {"@context": "https://schema.org", "@type": "ItemList", "name": list_name, "description": "確認済みの試合情報一覧です。", "numberOfItems": len(items), "itemListOrder": "https://schema.org/ItemListOrderAscending", "itemListElement": items}
+            description += f' 最終スコア：{record["home_score"]} - {record["away_score"]}。'
+        item = {
+            "@type": "ListItem",
+            "position": position,
+            "name": name,
+            "description": description,
+            "url": record["official_url"],
+        }
+        items.append(item)
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": list_name,
+        "description": "確認済みの試合情報一覧です。各試合の詳細と最新情報は大会公式ページをご確認ください。",
+        "numberOfItems": len(items),
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": items,
+    }
     encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     encoded = encoded.replace(chr(60) + chr(47), chr(60) + chr(92) + chr(47))
     return '<script type="application/ld+json">' + encoded + '<' + '/script>'
