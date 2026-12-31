@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "independent_factual_compilation",
-  "notice": "Only fixtures with confirmed date and kickoff time are included. One J1 fixture with a date window (Feb 13 or 14) is omitted until its exact date is confirmed. This file is manually maintained; it is not an API feed or a copied page template.",
+  "notice": "Confirmed dates, kickoff times and pairings from the official J.League 2026/27 schedule PDFs are independently structured here. Fixtures with unresolved date/time are excluded until confirmed. Check official sources for later changes.",
   "official_announcement": "https://www.jleague.jp/news/article/35576/",
   "sources": {
     "j1-2027": "https://www.jleague.jp/img/pdf/2026_1211_j1.pdf",
@@ -124,6 +124,38 @@
       "away": "アルビレックス新潟"
     },
     {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-20",
+      "time": "14:00",
+      "home": "FC大阪",
+      "away": "ギラヴァンツ北九州"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-20",
+      "time": "14:00",
+      "home": "奈良クラブ",
+      "away": "カマタマーレ讃岐"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-20",
+      "time": "14:00",
+      "home": "ロアッソ熊本",
+      "away": "FC琉球"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-20",
+      "time": "15:00",
+      "home": "ザスパ群馬",
+      "away": "AC長野パルセイロ"
+    },
+    {
       "source": "j2-2027",
       "competition": "J2リーグ",
       "date": "2027-02-21",
@@ -162,38 +194,6 @@
       "time": "14:00",
       "home": "大分トリニータ",
       "away": "ベガルタ仙台"
-    },
-    {
-      "source": "j3-2027",
-      "competition": "J3リーグ",
-      "date": "2027-02-20",
-      "time": "14:00",
-      "home": "FC大阪",
-      "away": "ギラヴァンツ北九州"
-    },
-    {
-      "source": "j3-2027",
-      "competition": "J3リーグ",
-      "date": "2027-02-20",
-      "time": "14:00",
-      "home": "奈良クラブ",
-      "away": "カマタマーレ讃岐"
-    },
-    {
-      "source": "j3-2027",
-      "competition": "J3リーグ",
-      "date": "2027-02-20",
-      "time": "14:00",
-      "home": "ロアッソ熊本",
-      "away": "FC琉球"
-    },
-    {
-      "source": "j3-2027",
-      "competition": "J3リーグ",
-      "date": "2027-02-20",
-      "time": "15:00",
-      "home": "ザスパ群馬",
-      "away": "AC長野パルセイロ"
     },
     {
       "source": "j3-2027",
@@ -242,6 +242,406 @@
       "time": "15:30",
       "home": "SC相模原",
       "away": "松本山雅FC"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-27",
+      "time": "13:55",
+      "home": "川崎フロンターレ",
+      "away": "FC町田ゼルビア"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "ジェフユナイテッド千葉",
+      "away": "FC東京"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "北海道コンサドーレ札幌",
+      "away": "ヴァンラーレ八戸"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "RB大宮アルディージャ",
+      "away": "ジュビロ磐田"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "横浜FC",
+      "away": "モンテディオ山形"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "ヴァンフォーレ甲府",
+      "away": "湘南ベルマーレ"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "藤枝MYFC",
+      "away": "大分トリニータ"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "ザスパ群馬",
+      "away": "奈良クラブ"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "SC相模原",
+      "away": "ガイナーレ鳥取"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "FC岐阜",
+      "away": "AC長野パルセイロ"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "高知ユナイテッドSC",
+      "away": "レイラック滋賀FC"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-27",
+      "time": "14:00",
+      "home": "ギラヴァンツ北九州",
+      "away": "ロアッソ熊本"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-27",
+      "time": "14:30",
+      "home": "清水エスパルス",
+      "away": "サンフレッチェ広島"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-27",
+      "time": "15:00",
+      "home": "横浜F・マリノス",
+      "away": "セレッソ大阪"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-27",
+      "time": "15:00",
+      "home": "FC琉球",
+      "away": "鹿児島ユナイテッドFC"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-27",
+      "time": "15:05",
+      "home": "名古屋グランパス",
+      "away": "浦和レッズ"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-27",
+      "time": "16:00",
+      "home": "V・ファーレン長崎",
+      "away": "柏レイソル"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-28",
+      "time": "13:00",
+      "home": "テゲバジャーロ宮崎",
+      "away": "アルビレックス新潟"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-28",
+      "time": "13:30",
+      "home": "愛媛FC",
+      "away": "栃木SC"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-28",
+      "time": "14:00",
+      "home": "ファジアーノ岡山",
+      "away": "鹿島アントラーズ"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-28",
+      "time": "14:00",
+      "home": "ベガルタ仙台",
+      "away": "いわきFC"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-28",
+      "time": "14:00",
+      "home": "栃木シティ",
+      "away": "サガン鳥栖"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-28",
+      "time": "14:00",
+      "home": "徳島ヴォルティス",
+      "away": "ブラウブリッツ秋田"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-02-28",
+      "time": "14:00",
+      "home": "FC今治",
+      "away": "カターレ富山"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-28",
+      "time": "14:00",
+      "home": "レノファ山口FC",
+      "away": "松本山雅FC"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-28",
+      "time": "14:00",
+      "home": "カマタマーレ讃岐",
+      "away": "FC大阪"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-28",
+      "time": "15:00",
+      "home": "水戸ホーリーホック",
+      "away": "ヴィッセル神戸"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-28",
+      "time": "15:00",
+      "home": "京都サンガF.C.",
+      "away": "東京ヴェルディ"
+    },
+    {
+      "source": "j1-2027",
+      "competition": "J1リーグ",
+      "date": "2027-02-28",
+      "time": "15:00",
+      "home": "ガンバ大阪",
+      "away": "アビスパ福岡"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-02-28",
+      "time": "18:30",
+      "home": "福島ユナイテッドFC",
+      "away": "ツエーゲン金沢"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-06",
+      "time": "13:30",
+      "home": "ロアッソ熊本",
+      "away": "SC相模原"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-06",
+      "time": "14:00",
+      "home": "RB大宮アルディージャ",
+      "away": "北海道コンサドーレ札幌"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-06",
+      "time": "14:00",
+      "home": "湘南ベルマーレ",
+      "away": "徳島ヴォルティス"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-06",
+      "time": "14:00",
+      "home": "アルビレックス新潟",
+      "away": "栃木シティ"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-06",
+      "time": "14:00",
+      "home": "サガン鳥栖",
+      "away": "モンテディオ山形"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-06",
+      "time": "14:00",
+      "home": "栃木SC",
+      "away": "FC琉球"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-06",
+      "time": "14:00",
+      "home": "FC大阪",
+      "away": "レノファ山口FC"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-06",
+      "time": "14:00",
+      "home": "奈良クラブ",
+      "away": "福島ユナイテッドFC"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-06",
+      "time": "14:00",
+      "home": "鹿児島ユナイテッドFC",
+      "away": "AC長野パルセイロ"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-06",
+      "time": "14:30",
+      "home": "ジュビロ磐田",
+      "away": "藤枝MYFC"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-06",
+      "time": "16:00",
+      "home": "高知ユナイテッドSC",
+      "away": "ザスパ群馬"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-07",
+      "time": "13:00",
+      "home": "ヴァンラーレ八戸",
+      "away": "FC今治"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-07",
+      "time": "13:00",
+      "home": "ヴァンフォーレ甲府",
+      "away": "大分トリニータ"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-07",
+      "time": "14:00",
+      "home": "ベガルタ仙台",
+      "away": "横浜FC"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-07",
+      "time": "14:00",
+      "home": "カターレ富山",
+      "away": "ブラウブリッツ秋田"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-07",
+      "time": "14:00",
+      "home": "ツエーゲン金沢",
+      "away": "カマタマーレ讃岐"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-07",
+      "time": "14:00",
+      "home": "FC岐阜",
+      "away": "愛媛FC"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-07",
+      "time": "14:00",
+      "home": "レイラック滋賀FC",
+      "away": "松本山雅FC"
+    },
+    {
+      "source": "j3-2027",
+      "competition": "J3リーグ",
+      "date": "2027-03-07",
+      "time": "14:00",
+      "home": "ガイナーレ鳥取",
+      "away": "ギラヴァンツ北九州"
+    },
+    {
+      "source": "j2-2027",
+      "competition": "J2リーグ",
+      "date": "2027-03-07",
+      "time": "15:00",
+      "home": "いわきFC",
+      "away": "テゲバジャーロ宮崎"
     }
   ]
 }
