@@ -244,10 +244,15 @@ def replace_marked_section(path: Path, section: str):
     return False
 
 
-def update_sitemap(today):
+def update_sitemap(today, changed_pages):
+    """Update lastmod only for pages whose rendered HTML actually changed."""
     path = ROOT / "sitemap.xml"
-    content = path.read_text(encoding="utf-8")
-    for page in ("matches.html", "results.html", "j1.html", "j2.html", "j3.html", "mls.html"):
+    old = path.read_text(encoding="utf-8")
+    content = old
+    allowed_pages = {"matches.html", "results.html", "j1.html", "j2.html", "j3.html", "mls.html"}
+    for page in sorted(set(changed_pages)):
+        if page not in allowed_pages:
+            raise RuntimeError(f"Unexpected sitemap page: {page}")
         url = f"https://soccerlivejapan.github.io/{page}"
         pattern = re.compile(r"(<url>\s*<loc>" + re.escape(url) + r"</loc>)([\s\S]*?)(</url>)")
         match = pattern.search(content)
@@ -259,12 +264,10 @@ def update_sitemap(today):
         else:
             middle = f"<lastmod>{today}</lastmod>" + middle
         content = content[:match.start()] + match.group(1) + middle + match.group(3) + content[match.end():]
-    old = path.read_text(encoding="utf-8")
     if content != old:
         path.write_text(content, encoding="utf-8")
         return True
     return False
-
 
 def main():
     now = datetime.now(JST)
@@ -322,7 +325,9 @@ def main():
         and (source.get("status") == "stale" or source.get("results_stale") is True)
         and source.get("records", 0) > 0
     ]
-    changed = replace_marked_section(matches_path, render_section(fixtures, "fixtures", updated_at, stale_sources))
+    changed_pages = set()
+    if replace_marked_section(matches_path, render_section(fixtures, "fixtures", updated_at, stale_sources)):
+        changed_pages.add("matches.html")
     league_pages = {
         "j1.html": ("J1リーグ", "j1-2027", "https://www.jleague.jp/news/article/35576/"),
         "j2.html": ("J2リーグ", "j2-2027", "https://www.jleague.jp/news/article/35576/"),
@@ -353,9 +358,11 @@ def main():
             raise RuntimeError(f"Could not update league fixtures in {page_name}")
         if page_updated != page_content:
             page_path.write_text(page_updated, encoding="utf-8")
-            changed = True
-    changed = replace_marked_section(results_path, render_section(results, "results", updated_at, stale_sources)) or changed
-    changed = update_sitemap(now.date().isoformat()) or changed
+            changed_pages.add(page_name)
+    if replace_marked_section(results_path, render_section(results, "results", updated_at, stale_sources)):
+        changed_pages.add("results.html")
+    sitemap_changed = update_sitemap(now.date().isoformat(), changed_pages)
+    changed = bool(changed_pages) or sitemap_changed
 
     print(
         f"Pre-render complete: {len(fixtures)} upcoming fixtures, "
