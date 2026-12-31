@@ -141,7 +141,8 @@ def render_section(records, kind, updated_at):
         ident = "prerendered-fixtures"
     else:
         title = "掲載データ内の直近確定試合結果"
-        intro = "以下は保存済みデータから抽出した直近20件以内の確定結果です。ライブスコアや未確定の途中経過は含みません。"
+        latest_result_date = date_label(max(item["kickoff"].date() for item in records)) if records else "該当なし"
+        intro = f"保存済みデータ内の直近20件以内の確定結果です。収録されている最新結果の日付は{latest_result_date}です。この日付以降の結果を網羅するものではありません。ライブスコアや未確定の途中経過は含みません。"
         empty = "現在、掲載できる確定結果はありません。未確認のスコアは表示しません。"
         ident = "prerendered-results"
     update_note = ""
