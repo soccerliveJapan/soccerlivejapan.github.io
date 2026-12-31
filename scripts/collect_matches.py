@@ -351,7 +351,7 @@ def main():
         "updated_at_jst": collected_at,
         "collected_at_jst": collected_at,
         "timezone": "Asia/Tokyo",
-        "freshness_policy": "A successful HTTP/JSON parse is not proof of current data. OpenFootball sources with no confirmed final result in the last 30 days are marked stale.",
+        "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
         "sources": [],
     }
     changed = False
@@ -381,13 +381,30 @@ def main():
                     stale_days = (now.astimezone(JST).date() - datetime.fromisoformat(latest_finished).date()).days
                 if stale_days is None or stale_days > 30:
                     previous = by_source.get(source["id"], [])
+                    incoming_schedule = [item for item in records if item.get("status") == "scheduled"]
                     reason = "No confirmed final result in source" if stale_days is None else f"Latest confirmed result is {stale_days} days old"
+                    if incoming_schedule:
+                        # Fixture freshness and final-result freshness are independent.
+                        # Keep the previous verified finals, but still publish future fixtures
+                        # from the current feed; an old last-final date must not hide the schedule.
+                        by_source[source["id"]] = merge_openfootball_records(previous, incoming_schedule)
+                        report["sources"].append({
+                            "id": source["id"], "competition": source.get("competition", source["id"]),
+                            "status": "schedule_updated", "results_stale": True,
+                            "records": len(by_source[source["id"]]), "incoming_records": len(records),
+                            "incoming_schedule_records": len(incoming_schedule),
+                            **metadata,
+                            "message": f"Upcoming fixtures refreshed; previous confirmed results retained because {reason.lower()}."
+                        })
+                        changed = True
+                        print(f'[SCHEDULE] {source["id"]}: {len(incoming_schedule)} upcoming fixtures; previous results retained ({reason})')
+                        continue
                     report["sources"].append({
                         "id": source["id"], "competition": source.get("competition", source["id"]), "status": "stale",
-                        "records": len(previous), "incoming_records": len(records),
-                        **metadata, "message": f"{reason}; existing records retained and pages will not be refreshed from this source."
+                        "results_stale": True, "records": len(previous), "incoming_records": len(records),
+                        **metadata, "message": f"{reason}; existing records retained because no future fixtures were available."
                     })
-                    print(f'[STALE] {source["id"]}: {reason}')
+                    print(f'[STALE] {source["id"]}: {reason}; no upcoming fixtures')
                     continue
                 by_source[source["id"]] = merge_openfootball_records(by_source.get(source["id"], []), records)
                 message = f"Fresh public dataset parsed; {skipped} ambiguous/untimed/invalid entries omitted; prior confirmed results preserved"
