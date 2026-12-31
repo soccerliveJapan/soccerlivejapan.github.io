@@ -1,14 +1,44 @@
 {
-  "updated_at_jst": "2026-12-31T17:07:39+09:00",
-  "collected_at_jst": "2026-12-31T17:07:39+09:00",
+  "updated_at_jst": "2026-12-31T17:15:33+09:00",
+  "collected_at_jst": "2026-12-31T17:15:33+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
     {
-      "id": "jleague",
-      "status": "link_only",
-      "records": 0,
-      "message": "The 2026/27 J1, J2 and J3 2027 match details were officially announced on 2026-12-11. Keep the official schedule announcement linked. Automated extraction and republication remain disabled until reuse permission or an explicit open-data license is verified."
+      "id": "j1-2027",
+      "competition": "J1リーグ",
+      "status": "updated",
+      "records": 9,
+      "verified_at": "2026-12-31",
+      "source_document_url": "https://www.jleague.jp/img/pdf/2026_1211_j1.pdf",
+      "records_count": 9,
+      "skipped_count": 0,
+      "upcoming_45d_count": 9,
+      "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
+    },
+    {
+      "id": "j2-2027",
+      "competition": "J2リーグ",
+      "status": "updated",
+      "records": 10,
+      "verified_at": "2026-12-31",
+      "source_document_url": "https://www.jleague.jp/img/pdf/2026_1211_j2.pdf",
+      "records_count": 10,
+      "skipped_count": 0,
+      "upcoming_45d_count": 0,
+      "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
+    },
+    {
+      "id": "j3-2027",
+      "competition": "J3リーグ",
+      "status": "updated",
+      "records": 10,
+      "verified_at": "2026-12-31",
+      "source_document_url": "https://www.jleague.jp/img/pdf/2026_1211_j3.pdf",
+      "records_count": 10,
+      "skipped_count": 0,
+      "upcoming_45d_count": 0,
+      "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
     },
     {
       "id": "premier-league",
@@ -208,7 +238,7 @@
       "id": "mls",
       "status": "link_only",
       "records": 0,
-      "message": "Season-format and redistribution coverage must be verified before automated collection."
+      "message": "2027 Sprint Season dates and format announced: opening weekend 2027-02-19 to 2027-02-21, regular season through 2027-05-08, 14 conference matches per club (7 home, 7 away). Full opponent-by-opponent fixture list and kickoff times have not yet been released; do not create speculative fixtures. Recheck the official schedule and add independently structured factual fixtures after publication."
     },
     {
       "id": "brasileirao",
