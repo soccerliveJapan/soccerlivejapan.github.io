@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
-  "notice": "Only fixtures verified from the nine official club schedules listed below are included. Portland Timbers' April 11 away match at San Diego FC and D.C. United's March 7 away match at CF Montréal are omitted because kickoff times were listed as TBD. Other clubs are pending import. Confirm schedule changes with the official sources before matchday.",
+  "notice": "Only fixtures verified from the official club schedules listed below are included. Portland Timbers' April 11 away match at San Diego FC and D.C. United's March 7 away match at CF Montréal are omitted because kickoff times were listed as TBD. Other clubs are pending import. Confirm schedule changes with the official sources before matchday.",
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
@@ -42,6 +42,15 @@
     {
       "club": "Chicago Fire FC",
       "url": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "New England Revolution",
+      "url": "https://www.revolutionsoccer.net/news/revolution-announce-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "New York City FC",
+      "url": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-2027-mls-sprint-season-schedule",
+      "schedule_image": "https://images.mlssoccer.com/image/private/t_editorial_landscape_8_desktop_mobile/f_auto/mls-nyc/n5fsiekufuvjosdjoz77.jpg"
     }
   ],
   "team_coverage": {
@@ -52,7 +61,9 @@
       "Nashville SC",
       "Seattle Sounders FC",
       "Philadelphia Union",
-      "Chicago Fire FC"
+      "Chicago Fire FC",
+      "New England Revolution",
+      "New York City FC"
     ],
     "partial_schedule": {
       "Portland Timbers": {
@@ -110,6 +121,14 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-02-21",
+      "time": "09:00",
+      "home": "Orlando City SC",
+      "away": "New England Revolution"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-21",
       "time": "10:00",
       "home": "Austin FC",
       "away": "FC Dallas"
@@ -161,6 +180,14 @@
       "time": "05:00",
       "home": "Chicago Fire FC",
       "away": "Orlando City SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-28",
+      "time": "05:00",
+      "home": "FC Cincinnati",
+      "away": "New York City FC"
     },
     {
       "source": "mls",
@@ -238,6 +265,14 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-07",
+      "time": "04:00",
+      "home": "New England Revolution",
+      "away": "Charlotte FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-07",
       "time": "05:00",
       "home": "New York City FC",
       "away": "Philadelphia Union"
@@ -305,6 +340,14 @@
       "time": "09:00",
       "home": "Inter Miami CF",
       "away": "Red Bull New York"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-14",
+      "time": "09:00",
+      "home": "New York City FC",
+      "away": "Toronto FC"
     },
     {
       "source": "mls",
@@ -409,6 +452,14 @@
       "time": "11:00",
       "home": "Vancouver Whitecaps FC",
       "away": "Seattle Sounders FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-22",
+      "time": "05:00",
+      "home": "New England Revolution",
+      "away": "CF Montréal"
     },
     {
       "source": "mls",
@@ -526,6 +577,14 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-04-04",
+      "time": "08:00",
+      "home": "New York City FC",
+      "away": "Columbus Crew"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-04",
       "time": "09:00",
       "home": "Chicago Fire FC",
       "away": "New England Revolution"
@@ -598,6 +657,14 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-04-11",
+      "time": "04:00",
+      "home": "CF Montréal",
+      "away": "New York City FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-11",
       "time": "08:00",
       "home": "Atlanta United",
       "away": "Orlando City SC"
@@ -609,6 +676,14 @@
       "time": "08:00",
       "home": "D.C. United",
       "away": "Philadelphia Union"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-11",
+      "time": "08:00",
+      "home": "FC Cincinnati",
+      "away": "New England Revolution"
     },
     {
       "source": "mls",
@@ -681,6 +756,14 @@
       "time": "08:00",
       "home": "D.C. United",
       "away": "Toronto FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-18",
+      "time": "08:00",
+      "home": "New England Revolution",
+      "away": "New York City FC"
     },
     {
       "source": "mls",
@@ -774,9 +857,25 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-04-25",
+      "time": "04:00",
+      "home": "Toronto FC",
+      "away": "New England Revolution"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
       "time": "08:00",
       "home": "Inter Miami CF",
       "away": "Philadelphia Union"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
+      "time": "08:00",
+      "home": "New York City FC",
+      "away": "Charlotte FC"
     },
     {
       "source": "mls",
@@ -831,8 +930,24 @@
       "competition": "MLS",
       "date": "2027-05-02",
       "time": "08:00",
+      "home": "Orlando City SC",
+      "away": "New York City FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "08:00",
       "home": "Philadelphia Union",
       "away": "Nashville SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "08:00",
+      "home": "Red Bull New York",
+      "away": "New England Revolution"
     },
     {
       "source": "mls",
@@ -881,6 +996,22 @@
       "time": "06:00",
       "home": "Nashville SC",
       "away": "Chicago Fire FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "06:00",
+      "home": "New England Revolution",
+      "away": "Columbus Crew"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "06:00",
+      "home": "New York City FC",
+      "away": "Red Bull New York"
     },
     {
       "source": "mls",
