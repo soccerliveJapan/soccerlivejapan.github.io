@@ -154,8 +154,8 @@ def render_section(records, kind, updated_at, stale_sources=None):
         names = "、".join(html.escape(name) for name in stale_sources)
         stale_note = (
             '<p class="panel-footnote" role="status">'
-            f'データ更新の遅れを検出したリーグ：{names}。'
-            '該当リーグは古いデータを最新情報として扱わず、前回の保存内容を維持しています。'
+            f'確定結果の更新遅れを検出したリーグ：{names}。'
+            '該当リーグの確定結果は前回の確認済みデータを維持しています。今後の試合日程は別途更新できる場合があります。'
             '最新の日程・結果は各大会の公式情報をご確認ください。</p>'
         )
     body = render_rows(records, kind) if records else f'<p>{empty}</p>'
@@ -209,11 +209,13 @@ def main():
     status_payload = read_json(STATUS_PATH) if STATUS_PATH.exists() else {}
     sources = status_payload.get("sources", []) if isinstance(status_payload, dict) else []
     has_successful_collection = any(
-        isinstance(source, dict) and source.get("status") == "updated"
+        isinstance(source, dict) and source.get("status") in ("updated", "schedule_updated")
         for source in sources
     )
     has_stale_source = any(
-        isinstance(source, dict) and source.get("status") == "stale"
+        isinstance(source, dict) and (
+            source.get("status") == "stale" or source.get("results_stale") is True
+        )
         for source in sources
     )
     matches_path = ROOT / "matches.html"
@@ -255,7 +257,7 @@ def main():
         source.get("competition") or source.get("id", "")
         for source in sources
         if isinstance(source, dict)
-        and source.get("status") == "stale"
+        and (source.get("status") == "stale" or source.get("results_stale") is True)
         and source.get("records", 0) > 0
     ]
     changed = replace_marked_section(matches_path, render_section(fixtures, "fixtures", updated_at, stale_sources))
