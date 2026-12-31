@@ -7,41 +7,69 @@
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
-      "club": "Austin FC",
-      "url": "https://www.austinfc.com/news/austin-fc-announces-2027-mls-sprint-season-schedule"
-    },
-    {
-      "club": "Inter Miami CF",
-      "url": "https://www.intermiamicf.com/news/inter-miami-cf-s-2027-mls-sprint-season-schedule-unveiled"
-    },
-    {
       "club": "Atlanta United",
       "url": "https://www.atlutd.com/news/atlanta-united-reveals-14-match-2027-mls-sprint-season-schedule"
     },
     {
-      "club": "Nashville SC",
-      "url": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-mls-sprint-season-schedule"
+      "club": "Austin FC",
+      "url": "https://www.austinfc.com/news/austin-fc-announces-2027-mls-sprint-season-schedule"
     },
     {
-      "club": "Portland Timbers",
-      "url": "https://www.timbers.com/news/timbers-unveil-2027-mls-sprint-season-schedule"
+      "club": "CF Montréal",
+      "url": "https://en.cfmontreal.com/news/cf-montreal-unveils-its-2027-mls-sprint-season-schedule",
+      "schedule_image": "https://images.mlssoccer.com/image/private/t_editorial_landscape_8_desktop_mobile/f_png/mls-mtl/u5b4ueolcz8rgofcqkgb.png"
     },
     {
-      "club": "Seattle Sounders FC",
-      "url": "https://www.soundersfc.com/2027-sprint-season-schedule-release/",
-      "schedule_image": "https://images.mlssoccer.com/image/upload/v1793259332/assets/sea/web/2027_Wallpaper_Desktop_Full_Schedule_2560x1440_chbmll"
+      "club": "Charlotte FC",
+      "url": "https://www.charlottefootballclub.com/news/breaking-down-charlotte-fc-s-2027-sprint-season-schedule"
+    },
+    {
+      "club": "Chicago Fire FC",
+      "url": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Colorado Rapids",
+      "url": "https://www.coloradorapids.com/news/colorado-rapids-announce-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Columbus Crew",
+      "url": "https://www.columbuscrew.com/news/columbus-crew-announce-2027-mls-sprint-season-schedule"
     },
     {
       "club": "D.C. United",
       "url": "https://www.dcunited.com/news/major-league-soccer-and-d-c-united-announce-2027-sprint-season-schedule"
     },
     {
-      "club": "Philadelphia Union",
-      "url": "https://www.philadelphiaunion.com/news/philadelphia-union-unveil-2027-mls-sprint-season-schedule"
+      "club": "FC Cincinnati",
+      "url": "https://www.fccincinnati.com/news/fc-cincinnati-s-2027-mls-sprint-season-schedule-announced"
     },
     {
-      "club": "Chicago Fire FC",
-      "url": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2027-mls-sprint-season-schedule"
+      "club": "FC Dallas",
+      "url": "https://www.fcdallas.com/news/fc-dallas-announces-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Houston Dynamo FC",
+      "url": "https://www.houstondynamofc.com/news/houston-dynamo-fc-announce-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Inter Miami CF",
+      "url": "https://www.intermiamicf.com/news/inter-miami-cf-s-2027-mls-sprint-season-schedule-unveiled"
+    },
+    {
+      "club": "LA Galaxy",
+      "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule"
+    },
+    {
+      "club": "LAFC",
+      "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Minnesota United FC",
+      "url": "https://www.mnufc.com/news/minnesota-united-announces-2027-major-league-soccer-sprint-season-schedule"
+    },
+    {
+      "club": "Nashville SC",
+      "url": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-mls-sprint-season-schedule"
     },
     {
       "club": "New England Revolution",
@@ -57,50 +85,33 @@
       "url": "https://www.orlandocitysc.com/news/orlando-city-announces-2027-mls-sprint-season-schedule-presented-by-orlando-health"
     },
     {
-      "club": "FC Cincinnati",
-      "url": "https://www.fccincinnati.com/news/fc-cincinnati-s-2027-mls-sprint-season-schedule-announced"
+      "club": "Philadelphia Union",
+      "url": "https://www.philadelphiaunion.com/news/philadelphia-union-unveil-2027-mls-sprint-season-schedule"
     },
     {
-      "club": "Charlotte FC",
-      "url": "https://www.charlottefootballclub.com/news/breaking-down-charlotte-fc-s-2027-sprint-season-schedule"
+      "club": "Portland Timbers",
+      "url": "https://www.timbers.com/news/timbers-unveil-2027-mls-sprint-season-schedule"
     },
     {
-      "club": "Columbus Crew",
-      "url": "https://www.columbuscrew.com/news/columbus-crew-announce-2027-mls-sprint-season-schedule"
+      "club": "Real Salt Lake",
+      "url": "https://www.rsl.com/news/real-salt-lake-unveils-2027-sprint-season-schedule"
     },
     {
-      "club": "CF Montréal",
-      "url": "https://en.cfmontreal.com/news/cf-montreal-unveils-its-2027-mls-sprint-season-schedule",
-      "schedule_image": "https://images.mlssoccer.com/image/private/t_editorial_landscape_8_desktop_mobile/f_png/mls-mtl/u5b4ueolcz8rgofcqkgb.png"
+      "club": "Red Bull New York",
+      "url": "https://www.newyorkredbulls.com/news/red-bull-new-york-announce-2027-mls-sprint-season-schedule"
     },
     {
-      "club": "Toronto FC",
-      "url": "https://www.torontofc.ca/news/toronto-fc-announce-2027-mls-sprint-season-schedule",
-      "schedule_image": "https://images.mlssoccer.com/image/private/t_editorial_landscape_8_desktop_mobile/f_auto/mls-tor/nplzmyoajyhct0krhgh9.jpg"
+      "club": "San Diego FC",
+      "url": "https://www.sandiegofc.com/news/2027-schedule"
     },
     {
       "club": "San Jose Earthquakes",
       "url": "https://www.sjearthquakes.com/news/san-jose-earthquakes-announce-2027-major-league-soccer-sprint-season-schedule-presented-by-habbas-law"
     },
     {
-      "club": "LAFC",
-      "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
-    },
-    {
-      "club": "FC Dallas",
-      "url": "https://www.fcdallas.com/news/fc-dallas-announces-2027-mls-sprint-season-schedule"
-    },
-    {
-      "club": "Houston Dynamo FC",
-      "url": "https://www.houstondynamofc.com/news/houston-dynamo-fc-announce-2027-mls-sprint-season-schedule"
-    },
-    {
-      "club": "LA Galaxy",
-      "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule"
-    },
-    {
-      "club": "Minnesota United FC",
-      "url": "https://www.mnufc.com/news/minnesota-united-announces-2027-major-league-soccer-sprint-season-schedule"
+      "club": "Seattle Sounders FC",
+      "url": "https://www.soundersfc.com/2027-sprint-season-schedule-release/",
+      "schedule_image": "https://images.mlssoccer.com/image/upload/v1793259332/assets/sea/web/2027_Wallpaper_Desktop_Full_Schedule_2560x1440_chbmll"
     },
     {
       "club": "Sporting Kansas City",
@@ -111,20 +122,13 @@
       "url": "https://www.stlcitysc.com/news/city-sc-2027-sprint-season-schedule-unveiled"
     },
     {
-      "club": "San Diego FC",
-      "url": "https://www.sandiegofc.com/news/2027-schedule"
+      "club": "Toronto FC",
+      "url": "https://www.torontofc.ca/news/toronto-fc-announce-2027-mls-sprint-season-schedule",
+      "schedule_image": "https://images.mlssoccer.com/image/private/t_editorial_landscape_8_desktop_mobile/f_auto/mls-tor/nplzmyoajyhct0krhgh9.jpg"
     },
     {
       "club": "Vancouver Whitecaps FC",
       "url": "https://www.whitecapsfc.com/news/vwfc-2027-mls-sprint-schedule"
-    },
-    {
-      "club": "Colorado Rapids",
-      "url": "https://www.coloradorapids.com/news/colorado-rapids-announce-2027-mls-sprint-season-schedule"
-    },
-    {
-      "club": "Real Salt Lake",
-      "url": "https://www.rsl.com/news/real-salt-lake-unveils-2027-sprint-season-schedule"
     }
   ],
   "team_coverage": {
