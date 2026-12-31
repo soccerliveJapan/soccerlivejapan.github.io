@@ -1,0 +1,45 @@
+{
+  "reviewed_at": "2026-12-31",
+  "scope": [
+    "J.League 2026/27",
+    "MLS 2026",
+    "potential multi-league 2026/27 public datasets"
+  ],
+  "decisions": [
+    {
+      "source": "OpenFootball World",
+      "url": "https://github.com/openfootball/world",
+      "license": "CC0 public domain (project declaration)",
+      "japan": "Repository tree currently contains no 2026/27 J.League season file; do not ingest for current fixtures.",
+      "mls": "Repository tree contains MLS seasons through 2025 only; no 2026 MLS file found.",
+      "decision": "Not usable for current 2026/27 J.League or 2026 MLS fixtures. Historical seasons remain potential historical reference only."
+    },
+    {
+      "source": "Open-Matchday (oladeeayo/open-matchday)",
+      "url": "https://github.com/oladeeayo/open-matchday",
+      "coverage_claim": "README advertises daily 2026/27 data and J1 League and MLS folders, including fixtures_2627.csv and results_2627.csv.",
+      "license": "No LICENSE file found in repository root through GitHub Contents API.",
+      "provenance": "README describes a merge of OpenLigaDB, fixturedownload, ESPN site API, football-data.co.uk and Soccerway, with enrichment from FotMob and Flashscore.",
+      "decision": "Do not ingest or republish. Daily update and broad coverage claims do not establish redistribution rights for the dataset or each upstream source. Reconsider only after explicit dataset license and upstream redistribution rights are documented."
+    },
+    {
+      "source": "J.League Data Site / community mirror k-addtimes/jleague_open_data",
+      "official_url": "https://data.j-league.or.jp/SFMS01/",
+      "mirror_url": "https://github.com/k-addtimes/jleague_open_data",
+      "mirror_license": "MIT applies to repository software; it does not by itself establish rights to republish underlying J.League match data collected from the official site.",
+      "official_schedule": "J.League announced 2027 match dates and kickoff times for J1/J2/J3 on 2026-12-11.",
+      "decision": "Keep official J.League schedule links only. No automated extraction or republication until the league or data rights holder explicitly permits it."
+    },
+    {
+      "source": "MLS official schedule",
+      "url": "https://www.mlssoccer.com/schedule/",
+      "decision": "Keep official link only. No suitable current-season CC0/open licensed dataset confirmed in this review."
+    }
+  ],
+  "implementation": {
+    "no_new_automated_sources_enabled": true,
+    "reason": "No new source in this review met both current-season coverage and explicit redistribution permission.",
+    "current_automated_sources_unchanged": true,
+    "policy": "No API use; no unauthorized scraping; no guessed kickoff times or results; preserve last verified data when source fails or becomes stale."
+  }
+}
