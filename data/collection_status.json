@@ -1,8 +1,8 @@
 {
-  "updated_at_jst": "2026-12-31T17:04:24+09:00",
-  "collected_at_jst": "2026-12-31T17:04:24+09:00",
+  "updated_at_jst": "2026-12-31T17:07:39+09:00",
+  "collected_at_jst": "2026-12-31T17:07:39+09:00",
   "timezone": "Asia/Tokyo",
-  "freshness_policy": "A successful HTTP/JSON parse is not proof of current data. OpenFootball sources with no confirmed final result in the last 30 days are marked stale.",
+  "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
     {
       "id": "jleague",
@@ -49,9 +49,11 @@
     {
       "id": "openfootball-premier-league",
       "competition": "プレミアリーグ",
-      "status": "stale",
+      "status": "schedule_updated",
+      "results_stale": true,
       "records": 245,
       "incoming_records": 245,
+      "incoming_schedule_records": 200,
       "source_last_modified": null,
       "source_revision": null,
       "source_revision_at": null,
@@ -60,14 +62,16 @@
       "upcoming_45d_count": 70,
       "records_count": 245,
       "skipped_count": 135,
-      "message": "Latest confirmed result is 101 days old; existing records retained and pages will not be refreshed from this source."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 101 days old."
     },
     {
       "id": "openfootball-bundesliga",
       "competition": "ブンデスリーガ",
-      "status": "stale",
+      "status": "schedule_updated",
+      "results_stale": true,
       "records": 42,
       "incoming_records": 42,
+      "incoming_schedule_records": 9,
       "source_last_modified": null,
       "source_revision": null,
       "source_revision_at": null,
@@ -76,12 +80,13 @@
       "upcoming_45d_count": 0,
       "records_count": 42,
       "skipped_count": 264,
-      "message": "Latest confirmed result is 101 days old; existing records retained and pages will not be refreshed from this source."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 101 days old."
     },
     {
       "id": "openfootball-laliga",
       "competition": "ラ・リーガ",
       "status": "stale",
+      "results_stale": true,
       "records": 64,
       "incoming_records": 64,
       "source_last_modified": null,
@@ -92,12 +97,13 @@
       "upcoming_45d_count": 0,
       "records_count": 64,
       "skipped_count": 316,
-      "message": "Latest confirmed result is 101 days old; existing records retained and pages will not be refreshed from this source."
+      "message": "Latest confirmed result is 101 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "openfootball-serie-a",
       "competition": "セリエA",
       "status": "stale",
+      "results_stale": true,
       "records": 50,
       "incoming_records": 50,
       "source_last_modified": null,
@@ -108,14 +114,16 @@
       "upcoming_45d_count": 0,
       "records_count": 50,
       "skipped_count": 330,
-      "message": "Latest confirmed result is 101 days old; existing records retained and pages will not be refreshed from this source."
+      "message": "Latest confirmed result is 101 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "openfootball-ligue-1",
       "competition": "リーグ・アン",
-      "status": "stale",
+      "status": "schedule_updated",
+      "results_stale": true,
       "records": 46,
       "incoming_records": 46,
+      "incoming_schedule_records": 5,
       "source_last_modified": null,
       "source_revision": null,
       "source_revision_at": null,
@@ -124,14 +132,16 @@
       "upcoming_45d_count": 2,
       "records_count": 46,
       "skipped_count": 260,
-      "message": "Latest confirmed result is 101 days old; existing records retained and pages will not be refreshed from this source."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 101 days old."
     },
     {
       "id": "openfootball-eredivisie",
       "competition": "エールディヴィジ",
-      "status": "stale",
+      "status": "schedule_updated",
+      "results_stale": true,
       "records": 116,
       "incoming_records": 116,
+      "incoming_schedule_records": 54,
       "source_last_modified": null,
       "source_revision": null,
       "source_revision_at": null,
@@ -140,12 +150,13 @@
       "upcoming_45d_count": 36,
       "records_count": 116,
       "skipped_count": 190,
-      "message": "Latest confirmed result is 102 days old; existing records retained and pages will not be refreshed from this source."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 102 days old."
     },
     {
       "id": "openfootball-primeira-liga",
       "competition": "プリメイラ・リーガ",
       "status": "stale",
+      "results_stale": true,
       "records": 58,
       "incoming_records": 58,
       "source_last_modified": null,
@@ -156,12 +167,13 @@
       "upcoming_45d_count": 0,
       "records_count": 58,
       "skipped_count": 248,
-      "message": "Latest confirmed result is 101 days old; existing records retained and pages will not be refreshed from this source."
+      "message": "Latest confirmed result is 101 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "turkiye-super-lig",
       "competition": "トルコ・スーパーリーグ",
       "status": "stale",
+      "results_stale": true,
       "records": 0,
       "incoming_records": 26,
       "source_last_modified": null,
@@ -172,14 +184,16 @@
       "upcoming_45d_count": 0,
       "records_count": 26,
       "skipped_count": 12,
-      "message": "Latest confirmed result is 114 days old; existing records retained and pages will not be refreshed from this source."
+      "message": "Latest confirmed result is 114 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "scottish-premiership",
       "competition": "スコティッシュ・プレミアシップ",
-      "status": "stale",
-      "records": 0,
+      "status": "schedule_updated",
+      "results_stale": true,
+      "records": 17,
       "incoming_records": 43,
+      "incoming_schedule_records": 17,
       "source_last_modified": null,
       "source_revision": "6461b7b60a8d515bd60dd9323ca67c271b011ad3",
       "source_revision_at": "2026-10-01T15:06:12Z",
@@ -188,7 +202,7 @@
       "upcoming_45d_count": 11,
       "records_count": 43,
       "skipped_count": 36,
-      "message": "Latest confirmed result is 102 days old; existing records retained and pages will not be refreshed from this source."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 102 days old."
     },
     {
       "id": "mls",
