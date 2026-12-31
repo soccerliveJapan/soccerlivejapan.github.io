@@ -248,7 +248,7 @@ def main():
 
     updated_at = status_payload.get("collected_at_jst") or status_payload.get("updated_at_jst", "")
     stale_sources = [
-        source.get("id", "")
+        source.get("competition") or source.get("id", "")
         for source in sources
         if isinstance(source, dict) and source.get("status") == "stale"
     ]
