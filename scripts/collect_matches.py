@@ -81,7 +81,7 @@ def parse_event(event, source):
         "kickoff_jst": dt.isoformat(timespec="minutes"),
         "status": status,
         "official_url": source.get("official_url", source["url"]),
-        "last_verified_jst": datetime.now(JST).isoformat(timespec="seconds")
+        "source_fetched_at_jst": datetime.now(JST).isoformat(timespec="seconds")
     }
     hs, aws = event.get("homeTeamScore"), event.get("awayTeamScore")
     if status == "finished" and hs is not None and aws is not None:
@@ -174,7 +174,7 @@ def fetch_openfootball(source, now):
                 "data_provider": source["data_source"],
                 "data_source_url": source["url"],
                 "data_license": source["license"],
-                "last_verified_jst": datetime.now(JST).isoformat(timespec="seconds")
+                "source_fetched_at_jst": datetime.now(JST).isoformat(timespec="seconds")
             }
             if final:
                 record["home_score"], record["away_score"] = int(ft[0]), int(ft[1])
