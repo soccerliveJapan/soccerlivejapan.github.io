@@ -61,7 +61,7 @@
           const final = item.status === "finished" && Number.isInteger(item.home_score) && Number.isInteger(item.away_score);
           const time = new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit"}).format(new Date(item.kickoff_jst));
           const score = final ? '<strong class="match-score">'+item.home_score+' - '+item.away_score+'</strong>' : '<span class="match-time">'+time+'</span>';
-          return '<article class="data-match"><div class="data-match-league">'+esc(name)+'</div><div class="data-match-teams"><strong>'+esc(item.home)+'</strong><span class="match-vs">'+(final?"FT":"VS")+'</span><strong>'+esc(item.away)+'</strong></div>'+score+'<a class="official-source-link" href="'+esc(item.official_url)+'" target="_blank" rel="noopener noreferrer">公式情報 ↗</a></article>';
+          return '<article class="data-match"><div class="data-match-league">'+esc(name)+'</div><div class="data-match-teams"><strong>'+esc(teamLabel(item.home))+'</strong><span class="match-vs">'+(final?"FT":"VS")+'</span><strong>'+esc(teamLabel(item.away))+'</strong></div>'+score+'<a class="official-source-link" href="'+esc(item.official_url)+'" target="_blank" rel="noopener noreferrer">公式情報 ↗</a></article>';
         }).join("");
         return '<section class="league-match-box"><h3 class="league-match-title">'+esc(name)+'<small>'+games.length+' 試合</small></h3><div class="league-match-items">'+cards+'</div></section>';
       }).join("");
@@ -71,6 +71,14 @@
       if (!response.ok) throw new Error("match data unavailable");
       const payload = await response.json();
       const records = Array.isArray(payload.matches) ? payload.matches : [];
+      let teamNamesJa = {};
+      try {
+        const namesResponse = await fetch("data/team_names_ja.json", {cache:"no-store"});
+        if (namesResponse.ok) teamNamesJa = await namesResponse.json();
+      } catch (_) {
+        // Use source-language names if the optional Japanese dictionary is unavailable.
+      }
+      const teamLabel = name => teamNamesJa[name] || name;
       const sorted = records.filter(item => item && ["scheduled","finished"].includes(item.status) && item.home && item.away && item.kickoff_jst);
       const updateText = payload.updated_at_jst ? new Date(payload.updated_at_jst).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"}) : "未更新";
       if (updated) updated.textContent = "最終更新："+updateText+"（日本時間）";

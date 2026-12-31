@@ -16,6 +16,15 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data/matches.json"
 STATUS_PATH = ROOT / "data/collection_status.json"
 JST = ZoneInfo("Asia/Tokyo")
+TEAM_NAMES_PATH = ROOT / "data/team_names_ja.json"
+try:
+    TEAM_NAMES_JA = json.loads(TEAM_NAMES_PATH.read_text(encoding="utf-8"))
+except (OSError, json.JSONDecodeError):
+    TEAM_NAMES_JA = {}
+
+def team_name_ja(value: str) -> str:
+    return TEAM_NAMES_JA.get(value, value)
+
 START = "<!-- PRERENDERED_MATCH_DATA_START -->"
 END = "<!-- PRERENDERED_MATCH_DATA_END -->"
 SCHEDULE_DAYS = 14
@@ -104,8 +113,8 @@ def render_rows(records, kind):
             games = sorted(by_day[day][competition], key=lambda x: x["kickoff"])
             rows = []
             for game in games:
-                home = html.escape(game["home"], quote=True)
-                away = html.escape(game["away"], quote=True)
+                home = html.escape(team_name_ja(game["home"]), quote=True)
+                away = html.escape(team_name_ja(game["away"]), quote=True)
                 league = html.escape(game["competition"], quote=True)
                 url = html.escape(game["official_url"], quote=True)
                 if kind == "results":
