@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Pre-render verified fixture and final-result summaries into the static HTML pages."""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from collections import defaultdict
+from datetime import datetime, timedelta
+from pathlib import Path
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_PATH = ROOT / "data/matches.json"
+STATUS_PATH = ROOT / "data/collection_status.json"
+JST = ZoneInfo("Asia/Tokyo")
+START = "<!-- PRERENDERED_MATCH_DATA_START -->"
+END = "<!-- PRERENDERED_MATCH_DATA_END -->"
+SCHEDULE_DAYS = 14
+RESULT_LIMIT = 20
+
+
+def read_json(path: Path):
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def safe_text(value, limit=120):
+    if not isinstance(value, str):
+        return ""
+    value = value.strip()
+    if not value or len(value) > limit:
+        return ""
+    return value
+
+
+def parse_jst(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            return None
+        return parsed.astimezone(JST)
+    except ValueError:
+        return None
+
+
+def valid_record(item, now):
+    if not isinstance(item, dict):
+        return None
+    status = item.get("status")
+    if status not in ("scheduled", "finished"):
+        return None
+    home = safe_text(item.get("home"))
+    away = safe_text(item.get("away"))
+    competition = safe_text(item.get("competition"), 80)
+    kickoff = parse_jst(item.get("kickoff_jst"))
+    official_url = item.get("official_url")
+    parsed_url = urlparse(official_url) if isinstance(official_url, str) else None
+    if not home or not away or not competition or not kickoff:
+        return None
+    if not parsed_url or parsed_url.scheme != "https" or not parsed_url.netloc:
+        return None
+    if status == "finished":
+        hs, aws = item.get("home_score"), item.get("away_score")
+        if type(hs) is not int or type(aws) is not int or not (0 <= hs <= 30 and 0 <= aws <= 30):
+            return None
+        if kickoff > now:
+            return None
+    return {
+        "id": safe_text(item.get("id"), 300),
+        "competition": competition,
+        "home": home,
+        "away": away,
+        "kickoff": kickoff,
+        "status": status,
+        "official_url": official_url,
+        "home_score": item.get("home_score"),
+        "away_score": item.get("away_score"),
+    }
+
+
+def date_label(value):
+    weekdays = ["月", "火", "水", "木", "金", "土", "日"]
+    return f"{value.year}年{value.month}月{value.day}日（{weekdays[value.weekday()]}）"
+
+
+def time_label(value):
+    return value.strftime("%H:%M")
+
+
+def render_rows(records, kind):
+    by_day = defaultdict(lambda: defaultdict(list))
+    for item in records:
+        by_day[item["kickoff"].date()][item["competition"]].append(item)
+
+    chunks = []
+    for day in sorted(by_day):
+        chunks.append(f'<h3 class="pre-rendered-date">{date_label(day)}</h3>')
+        for competition in sorted(by_day[day]):
+            games = sorted(by_day[day][competition], key=lambda x: x["kickoff"])
+            rows = []
+            for game in games:
+                home = html.escape(game["home"], quote=True)
+                away = html.escape(game["away"], quote=True)
+                league = html.escape(game["competition"], quote=True)
+                url = html.escape(game["official_url"], quote=True)
+                if kind == "results":
+                    value = f'<strong class="match-score">{game["home_score"]} - {game["away_score"]}</strong>'
+                    vs = "FT"
+                else:
+                    value = f'<span class="match-time">{time_label(game["kickoff"])}</span>'
+                    vs = "VS"
+                rows.append(
+                    '<article class="data-match">'
+                    f'<div class="data-match-league">{league}</div>'
+                    f'<div class="data-match-teams"><strong>{home}</strong>'
+                    f'<span class="match-vs">{vs}</span><strong>{away}</strong></div>'
+                    f'{value}<a class="official-source-link" href="{url}" '
+                    'target="_blank" rel="noopener noreferrer">公式情報 ↗</a>'
+                    '</article>'
+                )
+            chunks.append(
+                '<section class="league-match-box">'
+                f'<h4 class="league-match-title">{html.escape(competition)}'
+                f'<small>{len(games)} 試合</small></h4>'
+                f'<div class="league-match-items">{"".join(rows)}</div>'
+                '</section>'
+            )
+    return "".join(chunks)
+
+
+def render_section(records, kind, updated_at):
+    if kind == "fixtures":
+        title = "今後14日間の確認済み試合日程"
+        intro = "以下は公開データで確認できた今後14日間の予定です。キックオフ時刻は日本時間（JST）。変更の可能性があるため、観戦前に大会公式情報もご確認ください。"
+        empty = "現在、今後14日間に掲載できる確認済み日程はありません。大会公式サイトで最新情報をご確認ください。"
+        ident = "prerendered-fixtures"
+    else:
+        title = "掲載データ内の直近確定試合結果"
+        intro = "以下は保存済みデータから抽出した直近20件以内の確定結果です。ライブスコアや未確定の途中経過は含みません。"
+        empty = "現在、掲載できる確定結果はありません。未確認のスコアは表示しません。"
+        ident = "prerendered-results"
+    update_note = ""
+    if updated_at:
+        update_note = f'<p class="panel-footnote">データ更新：{html.escape(updated_at)}（日本時間）</p>'
+    body = render_rows(records, kind) if records else f'<p>{empty}</p>'
+    return (
+        f'<section class="info-card prerendered-match-data" id="{ident}" '
+        f'aria-labelledby="{ident}-title">'
+        f'<h2 id="{ident}-title">{title}</h2><p>{intro}</p>'
+        f'{update_note}{body}</section>'
+    )
+
+
+def replace_marked_section(path: Path, section: str):
+    content = path.read_text(encoding="utf-8")
+    if START not in content or END not in content:
+        raise RuntimeError(f"Missing prerender marker in {path.name}")
+    pattern = re.compile(re.escape(START) + r"[\s\S]*?" + re.escape(END))
+    replacement = START + section + END
+    updated, count = pattern.subn(lambda _: replacement, content, count=1)
+    if count != 1:
+        raise RuntimeError(f"Could not replace prerender block in {path.name}")
+    if updated != content:
+        path.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
+def update_sitemap(today):
+    path = ROOT / "sitemap.xml"
+    content = path.read_text(encoding="utf-8")
+    for page in ("matches.html", "results.html"):
+        url = f"https://soccerlivejapan.github.io/{page}"
+        pattern = re.compile(r"(<url>\s*<loc>" + re.escape(url) + r"</loc>)([\s\S]*?)(</url>)")
+        match = pattern.search(content)
+        if not match:
+            raise RuntimeError(f"Missing {page} in sitemap.xml")
+        middle = match.group(2)
+        if re.search(r"<lastmod>.*?</lastmod>", middle):
+            middle = re.sub(r"<lastmod>.*?</lastmod>", f"<lastmod>{today}</lastmod>", middle)
+        else:
+            middle = f"<lastmod>{today}</lastmod>" + middle
+        content = content[:match.start()] + match.group(1) + middle + match.group(3) + content[match.end():]
+    old = path.read_text(encoding="utf-8")
+    if content != old:
+        path.write_text(content, encoding="utf-8")
+        return True
+    return False
+
+
+def main():
+    now = datetime.now(JST)
+    status_payload = read_json(STATUS_PATH) if STATUS_PATH.exists() else {}
+    sources = status_payload.get("sources", []) if isinstance(status_payload, dict) else []
+    has_successful_collection = any(
+        isinstance(source, dict) and source.get("status") == "updated"
+        for source in sources
+    )
+    matches_path = ROOT / "matches.html"
+    results_path = ROOT / "results.html"
+    first_render = START not in matches_path.read_text(encoding="utf-8") or START not in results_path.read_text(encoding="utf-8")
+    if not has_successful_collection and not first_render:
+        print("No source updated successfully; existing HTML and sitemap retained.")
+        return 0
+
+    payload = read_json(DATA_PATH)
+    raw_records = payload.get("matches") if isinstance(payload, dict) else None
+    if not isinstance(raw_records, list):
+        raise RuntimeError("matches.json has no valid matches array")
+
+    valid = []
+    seen = set()
+    for item in raw_records:
+        record = valid_record(item, now)
+        if not record:
+            continue
+        if record["id"] and record["id"] in seen:
+            continue
+        if record["id"]:
+            seen.add(record["id"])
+        valid.append(record)
+
+    fixtures = sorted(
+        (item for item in valid if item["status"] == "scheduled" and now <= item["kickoff"] <= now + timedelta(days=SCHEDULE_DAYS)),
+        key=lambda item: item["kickoff"],
+    )[:60]
+    results = sorted(
+        (item for item in valid if item["status"] == "finished"),
+        key=lambda item: item["kickoff"],
+        reverse=True,
+    )[:RESULT_LIMIT]
+
+    updated_at = payload.get("updated_at_jst", "") if isinstance(payload, dict) else ""
+    changed = replace_marked_section(matches_path, render_section(fixtures, "fixtures", updated_at))
+    changed = replace_marked_section(results_path, render_section(results, "results", updated_at)) or changed
+    changed = update_sitemap(now.date().isoformat()) or changed
+
+    print(
+        f"Pre-render complete: {len(fixtures)} upcoming fixtures, "
+        f"{len(results)} confirmed results; files_changed={changed}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        print(f"Pre-render failed: {exc}", file=sys.stderr)
+        sys.exit(1)
