@@ -202,6 +202,121 @@ def fetch_openfootball(source, now):
     }
     return records, skipped, metadata
 
+def fetch_openfootball_text(source, now):
+    req = Request(source["url"], headers={"User-Agent": UA, "Accept": "text/plain"})
+    with urlopen(req, timeout=30) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status}")
+        source_last_modified = response.headers.get("Last-Modified")
+        content = response.read(5_000_000).decode("utf-8-sig", errors="replace")
+
+    league_tz = ZoneInfo(source["timezone"])
+    date_context = None
+    records = []
+    skipped = 0
+    date_pattern = re.compile(r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+[A-Za-z]{3}\s+\d{1,2}(?:\s+\d{4})?$")
+    fixture_pattern = re.compile(r"^(.+?)\s+v\s+(.+?)$", re.I)
+    result_pattern = re.compile(r"^(.+?)\s+(\d{1,2})-(\d{1,2})(?:\s+\([^)]*\))?\s+(.+?)$")
+
+    for raw_line in content.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith(("#", "=", "▪", "(")):
+            continue
+        if date_pattern.match(line):
+            try:
+                if re.search(r"\s\d{4}$", line):
+                    parsed_date = datetime.strptime(line, "%a %b %d %Y").date()
+                else:
+                    year = date_context.year if date_context else now.astimezone(league_tz).year
+                    parsed_date = datetime.strptime(f"{line} {year}", "%a %b %d %Y").date()
+                    if date_context and parsed_date.month < date_context.month and date_context.month - parsed_date.month > 6:
+                        parsed_date = parsed_date.replace(year=year + 1)
+                date_context = parsed_date
+            except ValueError:
+                date_context = None
+            continue
+        if date_context is None:
+            continue
+
+        timed = re.match(r"^(\d{1,2}:\d{2})\s+(.+)$", line)
+        if not timed:
+            # The source has some matches without a kickoff time; do not invent one.
+            continue
+        time_text, detail = timed.group(1), timed.group(2).strip()
+        fixture = fixture_pattern.match(detail)
+        result = result_pattern.match(detail)
+        if fixture:
+            home, away = fixture.group(1).strip(), fixture.group(2).strip()
+            score = None
+        elif result:
+            home, hs, aws, away = result.groups()
+            home, away = home.strip(), away.strip()
+            score = (int(hs), int(aws))
+        else:
+            skipped += 1
+            continue
+        try:
+            local_dt = datetime.combine(
+                date_context, datetime.strptime(time_text, "%H:%M").time()
+            ).replace(tzinfo=league_tz)
+        except ValueError:
+            skipped += 1
+            continue
+        kickoff_utc = local_dt.astimezone(timezone.utc)
+        if score is not None:
+            if kickoff_utc > now:
+                skipped += 1
+                continue
+            status = "finished"
+        else:
+            if kickoff_utc <= now:
+                skipped += 1
+                continue
+            status = "scheduled"
+        if not home or not away or len(home) > 90 or len(away) > 90:
+            skipped += 1
+            continue
+        kickoff_jst = local_dt.astimezone(JST)
+        record = {
+            "id": f'{source["id"]}:{date_context.isoformat()}:{time_text}:{home}:{away}',
+            "source": source["id"],
+            "competition": source["competition"],
+            "home": home,
+            "away": away,
+            "kickoff_jst": kickoff_jst.isoformat(timespec="minutes"),
+            "status": status,
+            "official_url": source["official_url"],
+            "data_provider": source["data_source"],
+            "data_source_url": source["url"],
+            "data_license": source["license"],
+            "source_fetched_at_jst": datetime.now(JST).isoformat(timespec="seconds"),
+        }
+        if score is not None:
+            record["home_score"], record["away_score"] = score
+        records.append(record)
+
+    if not records:
+        raise RuntimeError("No valid timed fixtures or confirmed results in Football.TXT; existing records retained")
+    dates = [item["kickoff_jst"][:10] for item in records]
+    finished_dates = [item["kickoff_jst"][:10] for item in records if item["status"] == "finished"]
+    today_jst = now.astimezone(JST).date()
+    from datetime import timedelta
+    upcoming_45d = sum(
+        1 for item in records
+        if item["status"] == "scheduled"
+        and today_jst <= datetime.fromisoformat(item["kickoff_jst"]).date()
+        <= today_jst + timedelta(days=45)
+    )
+    metadata = {
+        "source_last_modified": source_last_modified,
+        "dataset_latest_match_date": max(dates) if dates else None,
+        "dataset_latest_finished_date": max(finished_dates) if finished_dates else None,
+        "upcoming_45d_count": upcoming_45d,
+        "records_count": len(records),
+        "skipped_count": skipped,
+    }
+    return records, skipped, metadata
+
 def merge_openfootball_records(previous, incoming):
     """Replace the current schedule, but never discard previously confirmed final results."""
     finals = {}
@@ -244,8 +359,18 @@ def main():
         try:
             time.sleep(1)
             metadata = {}
-            if source.get("collection_mode") == "openfootball_json":
+            collection_mode = source.get("collection_mode")
+            if collection_mode == "openfootball_json":
                 records, skipped, metadata = fetch_openfootball(source, now)
+            elif collection_mode == "openfootball_txt":
+                records, skipped, metadata = fetch_openfootball_text(source, now)
+            else:
+                records = fetch_official_html(source)
+                metadata = {}
+                by_source[source["id"]] = records
+                message = "Official page structured data parsed"
+
+            if collection_mode in ("openfootball_json", "openfootball_txt"):
                 latest_finished = metadata.get("dataset_latest_finished_date")
                 stale_days = None
                 if latest_finished:
@@ -261,11 +386,7 @@ def main():
                     print(f'[STALE] {source["id"]}: {reason}')
                     continue
                 by_source[source["id"]] = merge_openfootball_records(by_source.get(source["id"], []), records)
-                message = f"Fresh dataset parsed; {skipped} ambiguous/invalid entries omitted; prior confirmed results preserved"
-            else:
-                records = fetch_official_html(source)
-                by_source[source["id"]] = records
-                message = "Official page structured data parsed"
+                message = f"Fresh public dataset parsed; {skipped} ambiguous/untimed/invalid entries omitted; prior confirmed results preserved"
             changed = True
             report["sources"].append({
                 "id": source["id"], "competition": source.get("competition", source["id"]), "status": "updated",
