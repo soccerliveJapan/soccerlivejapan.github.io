@@ -156,6 +156,84 @@
       "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field.",
       "timezone": "Europe/Paris",
       "official_url": "https://ligue1.com/competitions/ligue1"
+    },
+    {
+      "id": "openfootball-eredivisie",
+      "name": "エールディヴィジ",
+      "competition": "エールディヴィジ",
+      "file": "nl.1.json",
+      "enabled": true,
+      "collection_mode": "openfootball_json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/nl.1.json",
+      "data_source": "OpenFootball football.json",
+      "license": "CC0-1.0",
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field.",
+      "timezone": "Europe/Amsterdam",
+      "official_url": "https://eredivisie.com/competition/"
+    },
+    {
+      "id": "openfootball-primeira-liga",
+      "name": "プリメイラ・リーガ",
+      "competition": "プリメイラ・リーガ",
+      "file": "pt.1.json",
+      "enabled": true,
+      "collection_mode": "openfootball_json",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/pt.1.json",
+      "data_source": "OpenFootball football.json",
+      "license": "CC0-1.0",
+      "note": "Public-domain dataset as declared by OpenFootball. Source provenance and accuracy are not independently guaranteed; final scores require an FT field.",
+      "timezone": "Europe/Lisbon",
+      "official_url": "https://www.ligaportugal.pt/calendario/"
+    },
+    {
+      "id": "turkiye-super-lig",
+      "name": "トルコ・スーパーリーグ",
+      "competition": "トルコ・スーパーリーグ",
+      "url": "https://www.tff.org/Default.aspx?ftxtId=50956&pageId=200",
+      "official_url": "https://www.tff.org/Default.aspx?ftxtId=50956&pageId=200",
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
+    },
+    {
+      "id": "scottish-premiership",
+      "name": "スコティッシュ・プレミアシップ",
+      "competition": "スコティッシュ・プレミアシップ",
+      "url": "https://spfl.co.uk/league/premiership/fixtures",
+      "official_url": "https://spfl.co.uk/league/premiership/fixtures",
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
+    },
+    {
+      "id": "mls",
+      "name": "MLS",
+      "competition": "MLS",
+      "url": "https://www.mlssoccer.com/schedule/",
+      "official_url": "https://www.mlssoccer.com/schedule/",
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Season-format and redistribution coverage must be verified before automated collection."
+    },
+    {
+      "id": "brasileirao",
+      "name": "ブラジル・セリエA",
+      "competition": "ブラジル・セリエA",
+      "url": "https://www.cbf.com.br/futebol-brasileiro/calendario/serie-a",
+      "official_url": "https://www.cbf.com.br/futebol-brasileiro/calendario/serie-a",
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
+    },
+    {
+      "id": "saudi-pro-league",
+      "name": "サウジ・プロリーグ",
+      "competition": "サウジ・プロリーグ",
+      "url": "https://www.spl.com.sa/en/fixtures-results",
+      "official_url": "https://www.spl.com.sa/en/fixtures-results",
+      "enabled": false,
+      "collection_mode": "link_only",
+      "note": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
     }
   ]
 }
