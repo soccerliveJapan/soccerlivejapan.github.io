@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
-  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC, San Diego FC's April 11 match vs Portland Timbers, D.C. United's March 7 away match at CF Montréal, and CF Montréal's March 7 match vs D.C. United remain excluded because kickoff times are TBD. St. Louis CITY SC and San Diego FC schedules have been reconciled against official club schedule graphics. All kickoff times are converted to Japan Standard Time (JST); confirm official schedule changes before matchday.",
+  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC, San Diego FC's April 11 match vs Portland Timbers, D.C. United's March 7 away match at CF Montréal, and CF Montréal's March 7 match vs D.C. United remain excluded because kickoff times are TBD. Vancouver Whitecaps FC schedule has been reconciled against the club's official 2027 schedule graphic. All kickoff times are converted to Japan Standard Time (JST); confirm official schedule changes before matchday.",
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
@@ -113,6 +113,10 @@
     {
       "club": "San Diego FC",
       "url": "https://www.sandiegofc.com/news/2027-schedule"
+    },
+    {
+      "club": "Vancouver Whitecaps FC",
+      "url": "https://www.whitecapsfc.com/news/vwfc-2027-mls-sprint-schedule"
     }
   ],
   "team_coverage": {
@@ -139,7 +143,8 @@
       "LA Galaxy",
       "Minnesota United FC",
       "Sporting Kansas City",
-      "St. Louis CITY SC"
+      "St. Louis CITY SC",
+      "Vancouver Whitecaps FC"
     ],
     "partial_schedule": {
       "Portland Timbers": {
@@ -224,6 +229,14 @@
       "time": "10:00",
       "home": "Houston Dynamo FC",
       "away": "Sporting Kansas City"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-21",
+      "time": "10:00",
+      "home": "Vancouver Whitecaps FC",
+      "away": "Colorado Rapids"
     },
     {
       "source": "mls",
@@ -326,16 +339,16 @@
       "competition": "MLS",
       "date": "2027-02-28",
       "time": "06:00",
-      "home": "Sporting Kansas City",
-      "away": "Vancouver Whitecaps FC"
+      "home": "St. Louis CITY SC",
+      "away": "Austin FC"
     },
     {
       "source": "mls",
       "competition": "MLS",
       "date": "2027-02-28",
-      "time": "06:00",
-      "home": "St. Louis CITY SC",
-      "away": "Austin FC"
+      "time": "07:00",
+      "home": "Sporting Kansas City",
+      "away": "Vancouver Whitecaps FC"
     },
     {
       "source": "mls",
@@ -430,16 +443,16 @@
       "competition": "MLS",
       "date": "2027-03-04",
       "time": "10:00",
-      "home": "Houston Dynamo FC",
-      "away": "Vancouver Whitecaps FC"
+      "home": "Nashville SC",
+      "away": "New England Revolution"
     },
     {
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-04",
-      "time": "10:00",
-      "home": "Nashville SC",
-      "away": "New England Revolution"
+      "time": "12:00",
+      "home": "Houston Dynamo FC",
+      "away": "Vancouver Whitecaps FC"
     },
     {
       "source": "mls",
@@ -517,17 +530,17 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-07",
-      "time": "12:00",
-      "home": "LA Galaxy",
-      "away": "San Jose Earthquakes"
+      "time": "11:00",
+      "home": "LAFC",
+      "away": "Vancouver Whitecaps FC"
     },
     {
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-07",
       "time": "12:00",
-      "home": "LAFC",
-      "away": "Vancouver Whitecaps FC"
+      "home": "LA Galaxy",
+      "away": "San Jose Earthquakes"
     },
     {
       "source": "mls",
@@ -645,7 +658,7 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-14",
-      "time": "10:00",
+      "time": "11:00",
       "home": "Vancouver Whitecaps FC",
       "away": "San Diego FC"
     },
@@ -949,7 +962,7 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-04-01",
-      "time": "09:00",
+      "time": "12:00",
       "home": "St. Louis CITY SC",
       "away": "Vancouver Whitecaps FC"
     },
@@ -992,6 +1005,14 @@
       "time": "08:00",
       "home": "New York City FC",
       "away": "Columbus Crew"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-04",
+      "time": "08:00",
+      "home": "Vancouver Whitecaps FC",
+      "away": "Real Salt Lake"
     },
     {
       "source": "mls",
@@ -1790,16 +1811,16 @@
       "competition": "MLS",
       "date": "2027-05-09",
       "time": "09:00",
-      "home": "San Jose Earthquakes",
-      "away": "Vancouver Whitecaps FC"
+      "home": "St. Louis CITY SC",
+      "away": "Seattle Sounders FC"
     },
     {
       "source": "mls",
       "competition": "MLS",
       "date": "2027-05-09",
-      "time": "09:00",
-      "home": "St. Louis CITY SC",
-      "away": "Seattle Sounders FC"
+      "time": "10:00",
+      "home": "San Jose Earthquakes",
+      "away": "Vancouver Whitecaps FC"
     }
   ]
 }
