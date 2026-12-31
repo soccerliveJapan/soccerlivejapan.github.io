@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2026-12-31T17:00:23+09:00",
-  "collected_at_jst": "2026-12-31T17:00:23+09:00",
+  "updated_at_jst": "2026-12-31T17:01:22+09:00",
+  "collected_at_jst": "2026-12-31T17:01:22+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "A successful HTTP/JSON parse is not proof of current data. OpenFootball sources with no confirmed final result in the last 30 days are marked stale.",
   "sources": [
@@ -146,15 +146,31 @@
     },
     {
       "id": "turkiye-super-lig",
-      "status": "link_only",
+      "competition": "トルコ・スーパーリーグ",
+      "status": "stale",
       "records": 0,
-      "message": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
+      "incoming_records": 26,
+      "source_last_modified": null,
+      "dataset_latest_match_date": "2026-09-08",
+      "dataset_latest_finished_date": "2026-09-08",
+      "upcoming_45d_count": 0,
+      "records_count": 26,
+      "skipped_count": 12,
+      "message": "Latest confirmed result is 114 days old; existing records retained and pages will not be refreshed from this source."
     },
     {
       "id": "scottish-premiership",
-      "status": "link_only",
+      "competition": "スコティッシュ・プレミアシップ",
+      "status": "stale",
       "records": 0,
-      "message": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
+      "incoming_records": 43,
+      "source_last_modified": null,
+      "dataset_latest_match_date": "2027-04-10",
+      "dataset_latest_finished_date": "2026-09-20",
+      "upcoming_45d_count": 11,
+      "records_count": 43,
+      "skipped_count": 36,
+      "message": "Latest confirmed result is 102 days old; existing records retained and pages will not be refreshed from this source."
     },
     {
       "id": "mls",
