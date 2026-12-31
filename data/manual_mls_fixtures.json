@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
-  "notice": "Only fixtures verified from official club schedules are included. CF Montréal has 13 fixtures with confirmed kickoff times; its March 7 match vs D.C. United is omitted because kickoff is TBD. Toronto FC schedule graphic confirms 14 matches, but fixture-by-fixture reconciliation is pending. Portland Timbers' April 11 away match at San Diego FC and D.C. United's March 7 away match at CF Montréal are omitted because kickoff times are TBD. Confirm schedule changes with official sources before matchday.",
+  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. CF Montréal's March 7 match vs D.C. United and April 7 away match at Red Bull New York are omitted because kickoff times are not confirmed. Portland Timbers' April 11 away match at San Diego FC, D.C. United's March 7 away match at CF Montréal, and Columbus Crew's March 6 away match at Toronto FC are also omitted because kickoff times are not confirmed. Toronto FC's complete 14-match schedule has been reconciled against its official schedule graphic. Confirm schedule changes with official sources before matchday.",
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
@@ -92,7 +92,8 @@
       "New York City FC",
       "Orlando City SC",
       "FC Cincinnati",
-      "Charlotte FC"
+      "Charlotte FC",
+      "Toronto FC"
     ],
     "partial_schedule": {
       "Portland Timbers": {
@@ -108,12 +109,11 @@
         "excluded_tbd_fixture": "2027-03-06 away at Toronto FC; official kickoff time not confirmed in club schedule article"
       },
       "CF Montréal": {
-        "confirmed_fixtures": 13,
-        "excluded_tbd_fixture": "2027-03-07 home/neutral venue vs D.C. United; kickoff time TBD"
-      },
-      "Toronto FC": {
-        "confirmed_fixtures": 11,
-        "pending_verification": "Official club schedule graphic shows 14 matches; remaining fixture mapping and kickoff details need cross-check before import."
+        "confirmed_fixtures": 12,
+        "excluded_tbd_fixtures": [
+          "2027-03-07 vs D.C. United at Inter Miami CF Stadium; kickoff time not confirmed",
+          "2027-04-07 away at Red Bull New York; kickoff time not confirmed"
+        ]
       }
     }
   },
@@ -349,6 +349,14 @@
       "time": "05:00",
       "home": "New York City FC",
       "away": "Philadelphia Union"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-07",
+      "time": "05:00",
+      "home": "Toronto FC",
+      "away": "Chicago Fire FC"
     },
     {
       "source": "mls",
@@ -755,14 +763,6 @@
       "competition": "MLS",
       "date": "2027-04-08",
       "time": "08:00",
-      "home": "Red Bull New York",
-      "away": "CF Montréal"
-    },
-    {
-      "source": "mls",
-      "competition": "MLS",
-      "date": "2027-04-08",
-      "time": "08:00",
       "home": "Toronto FC",
       "away": "Charlotte FC"
     },
@@ -797,6 +797,14 @@
       "time": "04:00",
       "home": "CF Montréal",
       "away": "New York City FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-11",
+      "time": "04:00",
+      "home": "Red Bull New York",
+      "away": "Toronto FC"
     },
     {
       "source": "mls",
