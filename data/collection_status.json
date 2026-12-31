@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2026-12-31T18:27:09+09:00",
-  "collected_at_jst": "2026-12-31T18:27:09+09:00",
+  "updated_at_jst": "2026-12-31T18:29:10+09:00",
+  "collected_at_jst": "2026-12-31T18:29:10+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
@@ -8,10 +8,10 @@
       "id": "j1-2027",
       "competition": "J1リーグ",
       "status": "updated",
-      "records": 71,
+      "records": 163,
       "verified_at": "2026-12-31",
       "source_document_url": "https://www.jleague.jp/img/pdf/2026_1211_j1.pdf",
-      "records_count": 71,
+      "records_count": 163,
       "skipped_count": 0,
       "upcoming_45d_count": 9,
       "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
@@ -20,10 +20,10 @@
       "id": "j2-2027",
       "competition": "J2リーグ",
       "status": "updated",
-      "records": 80,
+      "records": 160,
       "verified_at": "2026-12-31",
       "source_document_url": "https://www.jleague.jp/img/pdf/2026_1211_j2.pdf",
-      "records_count": 80,
+      "records_count": 160,
       "skipped_count": 0,
       "upcoming_45d_count": 0,
       "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
@@ -32,10 +32,10 @@
       "id": "j3-2027",
       "competition": "J3リーグ",
       "status": "updated",
-      "records": 80,
+      "records": 156,
       "verified_at": "2026-12-31",
       "source_document_url": "https://www.jleague.jp/img/pdf/2026_1211_j3.pdf",
-      "records_count": 80,
+      "records_count": 156,
       "skipped_count": 0,
       "upcoming_45d_count": 0,
       "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
