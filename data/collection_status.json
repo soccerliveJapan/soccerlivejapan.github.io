@@ -1,5 +1,5 @@
 {
-  "updated_at_jst": "2026-12-31T15:34:12+09:00",
+  "updated_at_jst": "2026-12-31T15:45:52+09:00",
   "timezone": "Asia/Tokyo",
   "sources": [
     {
@@ -73,6 +73,48 @@
       "status": "updated",
       "records": 46,
       "message": "OpenFootball JSON parsed; 260 live/ambiguous/invalid entries omitted"
+    },
+    {
+      "id": "openfootball-eredivisie",
+      "status": "updated",
+      "records": 116,
+      "message": "OpenFootball JSON parsed; 190 live/ambiguous/invalid entries omitted"
+    },
+    {
+      "id": "openfootball-primeira-liga",
+      "status": "updated",
+      "records": 58,
+      "message": "OpenFootball JSON parsed; 248 live/ambiguous/invalid entries omitted"
+    },
+    {
+      "id": "turkiye-super-lig",
+      "status": "link_only",
+      "records": 0,
+      "message": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
+    },
+    {
+      "id": "scottish-premiership",
+      "status": "link_only",
+      "records": 0,
+      "message": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
+    },
+    {
+      "id": "mls",
+      "status": "link_only",
+      "records": 0,
+      "message": "Season-format and redistribution coverage must be verified before automated collection."
+    },
+    {
+      "id": "brasileirao",
+      "status": "link_only",
+      "records": 0,
+      "message": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
+    },
+    {
+      "id": "saudi-pro-league",
+      "status": "link_only",
+      "records": 0,
+      "message": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
     }
   ]
 }
