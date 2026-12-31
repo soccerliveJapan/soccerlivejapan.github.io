@@ -101,6 +101,34 @@ def time_label(value):
     return value.strftime("%H:%M")
 
 
+def render_itemlist_jsonld(records, kind, list_name):
+    """Expose verified fixture/result records as a generic Schema.org ItemList."""
+    if not records:
+        return ""
+    items = []
+    for position, record in enumerate(records, start=1):
+        home = team_name_ja(record["home"])
+        away = team_name_ja(record["away"])
+        event = {
+            "@type": "SportsEvent",
+            "name": f'{record["competition"]}: {home} vs {away}',
+            "sport": "Soccer",
+            "startDate": record["kickoff"].isoformat(timespec="minutes"),
+            "eventStatus": "https://schema.org/EventCompleted" if kind == "results" else "https://schema.org/EventScheduled",
+            "homeTeam": {"@type": "SportsTeam", "name": home},
+            "awayTeam": {"@type": "SportsTeam", "name": away},
+            "description": f'{record["competition"]}の{home}対{away}。開催日時は日本時間（JST）です。',
+        }
+        if record.get("id"):
+            event["identifier"] = record["id"]
+        if kind == "results":
+            event["additionalProperty"] = {"@type": "PropertyValue", "name": "最終スコア", "value": f'{record["home_score"]} - {record["away_score"]}'}
+        items.append({"@type": "ListItem", "position": position, "item": event})
+    payload = {"@context": "https://schema.org", "@type": "ItemList", "name": list_name, "description": "確認済みの試合情報一覧です。", "numberOfItems": len(items), "itemListOrder": "https://schema.org/ItemListOrderAscending", "itemListElement": items}
+    encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    encoded = encoded.replace(chr(60) + chr(47), chr(60) + chr(92) + chr(47))
+    return '<script type="application/ld+json">' + encoded + '<' + '/script>'
+
 def render_rows(records, kind):
     by_day = defaultdict(lambda: defaultdict(list))
     for item in records:
@@ -168,7 +196,9 @@ def render_section(records, kind, updated_at, stale_sources=None):
             '最新の日程・結果は各大会の公式情報をご確認ください。</p>'
         )
     body = render_rows(records, kind) if records else f'<p>{empty}</p>'
+    structured_data = render_itemlist_jsonld(records, kind, title)
     return (
+        structured_data +
         f'<section class="info-card prerendered-match-data" id="{ident}" '
         f'aria-labelledby="{ident}-title">'
         f'<h2 id="{ident}-title">{title}</h2><p>{intro}</p>'
@@ -183,7 +213,9 @@ def render_league_fixtures(records, competition, official_url):
         "時刻は日本時間（JST）。日程変更や未確定の試合は公式発表をご確認ください。"
     )
     body = render_rows(records, "fixtures") if records else "<p>現在掲載できる確定済みの今後の試合日程はありません。</p>"
+    structured_data = render_itemlist_jsonld(records, "fixtures", title)
     return (
+        structured_data +
         '<section class="info-card prerendered-match-data league-fixture-data" '
         f'aria-label="{html.escape(title, quote=True)}">'
         f'<h2>{html.escape(title)}</h2><p>{intro}</p>'
