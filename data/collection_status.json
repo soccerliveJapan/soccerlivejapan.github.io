@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2026-12-31T19:46:28+09:00",
-  "collected_at_jst": "2026-12-31T19:46:28+09:00",
+  "updated_at_jst": "2026-12-31T20:06:38+09:00",
+  "collected_at_jst": "2026-12-31T20:06:38+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
