@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">サッカー中継ナビ</title><desc id="desc">今日のサッカー試合日程、試合結果、公式中継情報を案内するサイトのイメージ</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07172d"/><stop offset=".62" stop-color="#0d3150"/><stop offset="1" stop-color="#087b68"/></linearGradient>
+ <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b9b69"/><stop offset="1" stop-color="#064d43"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#e9ffff" stop-opacity=".95"/><stop offset="1" stop-color="#8de8ff" stop-opacity="0"/></radialGradient>
+ <pattern id="grass" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M0 0h45v90H0z" fill="#fff" opacity=".035"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="980" cy="110" r="250" fill="#2ac6c0" opacity=".09" filter="url(#shadow)"/>
+<path d="M0 260Q600 110 1200 260V470H0Z" fill="#0a2039" opacity=".88"/>
+<path d="M0 295Q600 150 1200 295" fill="none" stroke="#8cc9df" stroke-opacity=".22" stroke-width="8"/>
+<path d="M0 330Q600 190 1200 330" fill="none" stroke="#b9e9f6" stroke-opacity=".15" stroke-width="5"/>
+<g fill="#d9f7ff" opacity=".9"><circle cx="105" cy="242" r="7"/><circle cx="190" cy="218" r="6"/><circle cx="285" cy="197" r="6"/><circle cx="390" cy="180" r="6"/><circle cx="510" cy="168" r="6"/><circle cx="650" cy="168" r="6"/><circle cx="780" cy="180" r="6"/><circle cx="900" cy="198" r="6"/><circle cx="1010" cy="220" r="6"/><circle cx="1100" cy="244" r="7"/></g>
+<g fill="url(#glow)"><circle cx="105" cy="242" r="58"/><circle cx="285" cy="197" r="48"/><circle cx="510" cy="168" r="48"/><circle cx="780" cy="180" r="48"/><circle cx="1010" cy="220" r="58"/></g>
+<path d="M0 390Q600 335 1200 390V630H0Z" fill="url(#field)"/><path d="M0 390Q600 335 1200 390V630H0Z" fill="url(#grass)"/>
+<path d="M0 475Q600 420 1200 475" fill="none" stroke="#d5fff0" stroke-opacity=".45" stroke-width="3"/>
+<path d="M600 420v210M380 438v192M820 438v192" fill="none" stroke="#d5fff0" stroke-opacity=".18" stroke-width="2"/>
+<path d="M0 565Q600 515 1200 565" fill="none" stroke="#d5fff0" stroke-opacity=".24" stroke-width="2"/>
+<g transform="translate(925 448)"><circle r="112" fill="#021525" opacity=".3" filter="url(#shadow)"/><circle r="94" fill="#f7fbff" stroke="#d6e4eb" stroke-width="5"/><path d="M0-39 37-12 23 31-23 31-37-12Z" fill="#101d2b"/><path d="M0-39 37-12 74-36 58-78 18-91Z" fill="#101d2b"/><path d="M37-12 74-36 91 10 58 42 23 31Z" fill="#101d2b"/><path d="M23 31 58 42 37 83-7 93-23 31Z" fill="#101d2b"/><path d="M-23 31-58 42-75 10-37-12Z" fill="#101d2b"/><path d="M-37-12-74-36-58-78-18-91Z" fill="#101d2b"/><path d="M-58 42-37 83-7 93" fill="none" stroke="#d5e0e8" stroke-width="3"/></g>
+<rect x="70" y="72" width="9" height="84" rx="4" fill="#43e0ae"/>
+<text x="110" y="112" fill="#8ee9d0" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="5">SOCCER LIVE JAPAN</text>
+<text x="105" y="220" fill="#fff" font-family="'Noto Sans JP',Arial,sans-serif" font-size="64" font-weight="800">サッカー中継ナビ</text>
+<text x="110" y="278" fill="#d6edf5" font-family="'Noto Sans JP',Arial,sans-serif" font-size="29" font-weight="500">今日の試合日程・結果・公式中継情報</text>
+<rect x="110" y="318" width="350" height="4" rx="2" fill="#43e0ae"/>
+</svg>
