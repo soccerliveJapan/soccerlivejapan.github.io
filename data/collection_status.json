@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2026-12-31T18:29:10+09:00",
-  "collected_at_jst": "2026-12-31T18:29:10+09:00",
+  "updated_at_jst": "2026-12-31T18:34:41+09:00",
+  "collected_at_jst": "2026-12-31T18:34:41+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
@@ -236,9 +236,15 @@
     },
     {
       "id": "mls",
-      "status": "link_only",
-      "records": 0,
-      "message": "Official 2027 Sprint Season club schedules are published for all 30 clubs. Automated collection remains disabled; independently compile factual fixtures from the official club schedule pages and normalize confirmed kickoff times to JST."
+      "competition": "MLS",
+      "status": "updated",
+      "records": 65,
+      "verified_at": "2026-12-31",
+      "source_document_url": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
+      "records_count": 65,
+      "skipped_count": 0,
+      "upcoming_45d_count": 0,
+      "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
     },
     {
       "id": "brasileirao",
