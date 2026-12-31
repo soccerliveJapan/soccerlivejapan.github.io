@@ -201,7 +201,7 @@ def replace_marked_section(path: Path, section: str):
 def update_sitemap(today):
     path = ROOT / "sitemap.xml"
     content = path.read_text(encoding="utf-8")
-    for page in ("matches.html", "results.html", "j1.html", "j2.html", "j3.html"):
+    for page in ("matches.html", "results.html", "j1.html", "j2.html", "j3.html", "mls.html"):
         url = f"https://soccerlivejapan.github.io/{page}"
         pattern = re.compile(r"(<url>\s*<loc>" + re.escape(url) + r"</loc>)([\s\S]*?)(</url>)")
         match = pattern.search(content)
@@ -281,6 +281,7 @@ def main():
         "j1.html": ("J1リーグ", "j1-2027", "https://www.jleague.jp/news/article/35576/"),
         "j2.html": ("J2リーグ", "j2-2027", "https://www.jleague.jp/news/article/35576/"),
         "j3.html": ("J3リーグ", "j3-2027", "https://www.jleague.jp/news/article/35576/"),
+        "mls.html": ("MLS", "mls", "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled"),
     }
     for page_name, (competition, source_id, official_url) in league_pages.items():
         page_path = ROOT / page_name
