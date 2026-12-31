@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
-  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC, San Diego FC's April 11 match vs Portland Timbers, D.C. United's March 7 away match at CF Montréal, and CF Montréal's March 7 match vs D.C. United remain excluded because kickoff times are TBD. Vancouver Whitecaps FC schedule has been reconciled against the club's official 2027 schedule graphic. All kickoff times are converted to Japan Standard Time (JST), applying U.S. daylight saving time changes by the local kickoff date; confirm official schedule changes before matchday. Colorado Rapids and Real Salt Lake schedules have been reconciled against their official club announcements; the March 6 Rocky Mountain Cup fixture is included at 2027-03-07 06:00 JST. May 8 Decision Day kickoff conversions for San Jose Earthquakes and Colorado Rapids were rechecked against the clubs' official Pacific and Mountain time announcements and corrected to 09:00 JST on May 9.",
+  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC, San Diego FC's April 11 match vs Portland Timbers, D.C. United's March 7 away match at CF Montréal, and CF Montréal's March 7 match vs D.C. United remain excluded because kickoff times are TBD. Vancouver Whitecaps FC schedule has been reconciled against the club's official 2027 schedule graphic. All kickoff times are converted to Japan Standard Time (JST), applying U.S. daylight saving time changes by the local kickoff date; confirm official schedule changes before matchday. Colorado Rapids and Real Salt Lake schedules have been reconciled against their official club announcements; the March 6 Rocky Mountain Cup fixture is included at 2027-03-07 06:00 JST. May 8 Decision Day kickoff conversions for San Jose Earthquakes and Colorado Rapids were rechecked against the clubs' official Pacific and Mountain time announcements and corrected to 09:00 JST on May 9. Austin FC's March 27 LAFC kickoff and Sporting Kansas City's February 27 Vancouver kickoff were rechecked against club-published Central Time schedules and corrected for the applicable U.S. daylight saving offset.",
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
@@ -360,7 +360,7 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-02-28",
-      "time": "07:00",
+      "time": "06:00",
       "home": "Sporting Kansas City",
       "away": "Vancouver Whitecaps FC"
     },
@@ -864,7 +864,7 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-28",
-      "time": "08:00",
+      "time": "09:00",
       "home": "Austin FC",
       "away": "LAFC"
     },
