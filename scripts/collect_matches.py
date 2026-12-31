@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect licensed OpenFootball JSON datasets and retain approved official-page links."""
+"""Collect licensed OpenFootball JSON datasets, normalize kickoff times to JST, and retain approved official-page links."""
 from __future__ import annotations
 import json
 import re
