@@ -83,7 +83,7 @@
       const renderResults = () => {
         const day = resultDate?.value || todayJst;
         const league = resultLeague?.value || "";
-        const rows = sorted.filter(item => item.status === "finished" && Number.isInteger(item.home_score) && Number.isInteger(item.away_score) && jstDay(item.kickoff_jst) === day && (!league || (league === "Jリーグ" ? item.competition.includes("Jリーグ") : !item.competition.includes("Jリーグ"))));
+        const rows = sorted.filter(item => item.status === "finished" && Number.isInteger(item.home_score) && Number.isInteger(item.away_score) && jstDay(item.kickoff_jst) === day && (!league || (league === "Jリーグ" ? item.competition.includes("Jリーグ") : league === "海外" ? !item.competition.includes("Jリーグ") : item.competition === league)));
         draw(resultList, rows, "results");
       };
       matchDate?.addEventListener("change", renderMatches);
