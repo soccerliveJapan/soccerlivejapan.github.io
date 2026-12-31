@@ -212,11 +212,15 @@ def main():
         isinstance(source, dict) and source.get("status") == "updated"
         for source in sources
     )
+    has_stale_source = any(
+        isinstance(source, dict) and source.get("status") == "stale"
+        for source in sources
+    )
     matches_path = ROOT / "matches.html"
     results_path = ROOT / "results.html"
     first_render = START not in matches_path.read_text(encoding="utf-8") or START not in results_path.read_text(encoding="utf-8")
-    if not has_successful_collection and not first_render:
-        print("No source updated successfully; existing HTML and sitemap retained.")
+    if not has_successful_collection and not has_stale_source and not first_render:
+        print("No source updated successfully and no freshness warning changed; existing HTML and sitemap retained.")
         return 0
 
     payload = read_json(DATA_PATH)
