@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
-  "notice": "Only fixtures verified from the official club schedules listed below are included. Portland Timbers' April 11 away match at San Diego FC and D.C. United's March 7 away match at CF Montréal are omitted because kickoff times were listed as TBD. Other clubs are pending import. Confirm schedule changes with the official sources before matchday.",
+  "notice": "Only fixtures verified from official club schedules are included. Charlotte FC has a complete 14-match schedule. Columbus Crew has 13 fixtures with confirmed kickoff times; the March 6 away match at Toronto FC is omitted pending an official kickoff time. Portland Timbers' April 11 away match at San Diego FC and D.C. United's March 7 away match at CF Montréal are also omitted because kickoff times were listed as TBD. Other clubs are pending import. Confirm schedule changes with official sources before matchday.",
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
@@ -59,6 +59,14 @@
     {
       "club": "FC Cincinnati",
       "url": "https://www.fccincinnati.com/news/fc-cincinnati-s-2027-mls-sprint-season-schedule-announced"
+    },
+    {
+      "club": "Charlotte FC",
+      "url": "https://www.charlottefootballclub.com/news/breaking-down-charlotte-fc-s-2027-sprint-season-schedule"
+    },
+    {
+      "club": "Columbus Crew",
+      "url": "https://www.columbuscrew.com/news/columbus-crew-announce-2027-mls-sprint-season-schedule"
     }
   ],
   "team_coverage": {
@@ -73,7 +81,8 @@
       "New England Revolution",
       "New York City FC",
       "Orlando City SC",
-      "FC Cincinnati"
+      "FC Cincinnati",
+      "Charlotte FC"
     ],
     "partial_schedule": {
       "Portland Timbers": {
@@ -83,6 +92,10 @@
       "D.C. United": {
         "confirmed_fixtures": 13,
         "excluded_tbd_fixture": "2027-03-07 away at CF Montréal; kickoff time TBD"
+      },
+      "Columbus Crew": {
+        "confirmed_fixtures": 13,
+        "excluded_tbd_fixture": "2027-03-06 away at Toronto FC; official kickoff time not confirmed in club schedule article"
       }
     }
   },
@@ -150,6 +163,14 @@
       "time": "03:00",
       "home": "D.C. United",
       "away": "Red Bull New York"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-22",
+      "time": "05:00",
+      "home": "Charlotte FC",
+      "away": "CF Montréal"
     },
     {
       "source": "mls",
@@ -236,14 +257,6 @@
       "competition": "MLS",
       "date": "2027-03-04",
       "time": "09:00",
-      "home": "Orlando City SC",
-      "away": "Toronto FC"
-    },
-    {
-      "source": "mls",
-      "competition": "MLS",
-      "date": "2027-03-04",
-      "time": "09:00",
       "home": "Charlotte FC",
       "away": "FC Cincinnati"
     },
@@ -262,6 +275,14 @@
       "time": "09:00",
       "home": "New York City FC",
       "away": "Inter Miami CF"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-04",
+      "time": "09:00",
+      "home": "Orlando City SC",
+      "away": "Toronto FC"
     },
     {
       "source": "mls",
@@ -524,6 +545,14 @@
       "competition": "MLS",
       "date": "2027-03-28",
       "time": "08:00",
+      "home": "Columbus Crew",
+      "away": "CF Montréal"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-28",
+      "time": "08:00",
       "home": "New York City FC",
       "away": "D.C. United"
     },
@@ -628,6 +657,14 @@
       "competition": "MLS",
       "date": "2027-04-04",
       "time": "08:00",
+      "home": "Charlotte FC",
+      "away": "Red Bull New York"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-04",
+      "time": "08:00",
       "home": "D.C. United",
       "away": "Orlando City SC"
     },
@@ -686,6 +723,14 @@
       "time": "08:00",
       "home": "Orlando City SC",
       "away": "Philadelphia Union"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-08",
+      "time": "08:00",
+      "home": "Toronto FC",
+      "away": "Charlotte FC"
     },
     {
       "source": "mls",
@@ -806,6 +851,14 @@
       "time": "08:00",
       "home": "Charlotte FC",
       "away": "Nashville SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-18",
+      "time": "08:00",
+      "home": "Columbus Crew",
+      "away": "Red Bull New York"
     },
     {
       "source": "mls",
@@ -998,6 +1051,14 @@
       "time": "04:00",
       "home": "D.C. United",
       "away": "Atlanta United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "06:00",
+      "home": "Columbus Crew",
+      "away": "Charlotte FC"
     },
     {
       "source": "mls",
