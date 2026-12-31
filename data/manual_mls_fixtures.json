@@ -1,0 +1,566 @@
+{
+  "season": "2027 MLS Sprint Season",
+  "verified_at": "2026-12-31",
+  "timezone": "Asia/Tokyo",
+  "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
+  "notice": "Only fixtures verified from the five official club schedules listed below are included. Portland Timbers' April 11 away match at San Diego FC is omitted because kickoff time was listed as TBD. Other clubs are pending import. Confirm schedule changes with the official sources before matchday.",
+  "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
+  "sources": [
+    {
+      "club": "Austin FC",
+      "url": "https://www.austinfc.com/news/austin-fc-announces-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Inter Miami CF",
+      "url": "https://www.intermiamicf.com/news/inter-miami-cf-s-2027-mls-sprint-season-schedule-unveiled"
+    },
+    {
+      "club": "Atlanta United",
+      "url": "https://www.atlutd.com/news/atlanta-united-reveals-14-match-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Nashville SC",
+      "url": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Portland Timbers",
+      "url": "https://www.timbers.com/news/timbers-unveil-2027-mls-sprint-season-schedule"
+    }
+  ],
+  "team_coverage": {
+    "complete_14_match_schedules": [
+      "Austin FC",
+      "Inter Miami CF",
+      "Atlanta United",
+      "Nashville SC"
+    ],
+    "partial_schedule": {
+      "Portland Timbers": {
+        "confirmed_fixtures": 13,
+        "excluded_tbd_fixture": "2027-04-11 away at San Diego FC"
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-20",
+      "time": "10:00",
+      "home": "Inter Miami CF",
+      "away": "FC Cincinnati"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-21",
+      "time": "05:00",
+      "home": "Nashville SC",
+      "away": "New York City FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-21",
+      "time": "07:00",
+      "home": "Portland Timbers",
+      "away": "San Jose Earthquakes"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-21",
+      "time": "09:00",
+      "home": "Atlanta United",
+      "away": "Toronto FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-21",
+      "time": "10:00",
+      "home": "Austin FC",
+      "away": "FC Dallas"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-28",
+      "time": "04:00",
+      "home": "Red Bull New York",
+      "away": "Nashville SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-28",
+      "time": "06:00",
+      "home": "St. Louis CITY SC",
+      "away": "Austin FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-28",
+      "time": "08:00",
+      "home": "Atlanta United",
+      "away": "Inter Miami CF"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-28",
+      "time": "10:00",
+      "home": "FC Dallas",
+      "away": "Portland Timbers"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-04",
+      "time": "09:00",
+      "home": "New York City FC",
+      "away": "Inter Miami CF"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-04",
+      "time": "10:00",
+      "home": "Austin FC",
+      "away": "Colorado Rapids"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-04",
+      "time": "10:00",
+      "home": "Nashville SC",
+      "away": "New England Revolution"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-04",
+      "time": "12:00",
+      "home": "Portland Timbers",
+      "away": "St. Louis CITY SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-07",
+      "time": "08:00",
+      "home": "Inter Miami CF",
+      "away": "Nashville SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-07",
+      "time": "10:00",
+      "home": "Austin FC",
+      "away": "Seattle Sounders FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-08",
+      "time": "04:00",
+      "home": "Red Bull New York",
+      "away": "Atlanta United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-14",
+      "time": "09:00",
+      "home": "Inter Miami CF",
+      "away": "Red Bull New York"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-14",
+      "time": "10:00",
+      "home": "Nashville SC",
+      "away": "Atlanta United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-14",
+      "time": "12:00",
+      "home": "Portland Timbers",
+      "away": "Austin FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-18",
+      "time": "08:00",
+      "home": "Columbus Crew",
+      "away": "Atlanta United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-21",
+      "time": "04:00",
+      "home": "Chicago Fire FC",
+      "away": "Inter Miami CF"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-21",
+      "time": "08:00",
+      "home": "Atlanta United",
+      "away": "Charlotte FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-21",
+      "time": "08:00",
+      "home": "FC Cincinnati",
+      "away": "Nashville SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-21",
+      "time": "11:00",
+      "home": "LA Galaxy",
+      "away": "Portland Timbers"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-21",
+      "time": "11:00",
+      "home": "San Diego FC",
+      "away": "Austin FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-28",
+      "time": "06:00",
+      "home": "New England Revolution",
+      "away": "Inter Miami CF"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-28",
+      "time": "08:00",
+      "home": "Orlando City SC",
+      "away": "Nashville SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-28",
+      "time": "09:00",
+      "home": "Austin FC",
+      "away": "LAFC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-28",
+      "time": "09:00",
+      "home": "Chicago Fire FC",
+      "away": "Atlanta United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-28",
+      "time": "11:00",
+      "home": "Portland Timbers",
+      "away": "Houston Dynamo FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-01",
+      "time": "08:00",
+      "home": "Atlanta United",
+      "away": "New York City FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-01",
+      "time": "09:00",
+      "home": "Inter Miami CF",
+      "away": "D.C. United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-01",
+      "time": "09:00",
+      "home": "Nashville SC",
+      "away": "Columbus Crew"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-04",
+      "time": "04:00",
+      "home": "CF Montréal",
+      "away": "Atlanta United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-04",
+      "time": "09:00",
+      "home": "Houston Dynamo FC",
+      "away": "Austin FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-04",
+      "time": "09:00",
+      "home": "Nashville SC",
+      "away": "Toronto FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-04",
+      "time": "11:00",
+      "home": "Seattle Sounders FC",
+      "away": "Portland Timbers"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-08",
+      "time": "09:00",
+      "home": "Austin FC",
+      "away": "San Jose Earthquakes"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-08",
+      "time": "09:00",
+      "home": "Minnesota United FC",
+      "away": "Portland Timbers"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-11",
+      "time": "08:00",
+      "home": "Atlanta United",
+      "away": "Orlando City SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-11",
+      "time": "08:00",
+      "home": "Inter Miami CF",
+      "away": "Charlotte FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-11",
+      "time": "11:00",
+      "home": "Vancouver Whitecaps FC",
+      "away": "Austin FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-18",
+      "time": "04:00",
+      "home": "Atlanta United",
+      "away": "FC Cincinnati"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-18",
+      "time": "06:00",
+      "home": "Orlando City SC",
+      "away": "Inter Miami CF"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-18",
+      "time": "08:00",
+      "home": "Charlotte FC",
+      "away": "Nashville SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-18",
+      "time": "09:00",
+      "home": "Austin FC",
+      "away": "Sporting Kansas City"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-18",
+      "time": "11:00",
+      "home": "Portland Timbers",
+      "away": "Vancouver Whitecaps FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-22",
+      "time": "08:00",
+      "home": "CF Montréal",
+      "away": "Nashville SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-22",
+      "time": "08:00",
+      "home": "Columbus Crew",
+      "away": "Inter Miami CF"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-22",
+      "time": "08:00",
+      "home": "New England Revolution",
+      "away": "Atlanta United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-22",
+      "time": "11:00",
+      "home": "Portland Timbers",
+      "away": "Colorado Rapids"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
+      "time": "08:00",
+      "home": "Inter Miami CF",
+      "away": "Philadelphia Union"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
+      "time": "09:00",
+      "home": "Minnesota United FC",
+      "away": "Austin FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
+      "time": "09:00",
+      "home": "Nashville SC",
+      "away": "D.C. United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
+      "time": "10:00",
+      "home": "Real Salt Lake",
+      "away": "Portland Timbers"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "04:00",
+      "home": "D.C. United",
+      "away": "Atlanta United"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "08:00",
+      "home": "Philadelphia Union",
+      "away": "Nashville SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "09:00",
+      "home": "Austin FC",
+      "away": "Real Salt Lake"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "09:00",
+      "home": "Inter Miami CF",
+      "away": "CF Montréal"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "09:00",
+      "home": "Sporting Kansas City",
+      "away": "Portland Timbers"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "06:00",
+      "home": "Atlanta United",
+      "away": "Philadelphia Union"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "06:00",
+      "home": "Nashville SC",
+      "away": "Chicago Fire FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "06:00",
+      "home": "Toronto FC",
+      "away": "Inter Miami CF"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "09:00",
+      "home": "LA Galaxy",
+      "away": "Austin FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "09:00",
+      "home": "Portland Timbers",
+      "away": "LAFC"
+    }
+  ]
+}
