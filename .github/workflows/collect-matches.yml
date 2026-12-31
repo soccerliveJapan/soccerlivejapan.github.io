@@ -7,6 +7,7 @@ on:
       - "scripts/**"
       - "config/**"
       - "data/manual_jleague_fixtures.json"
+      - "data/manual_mls_fixtures.json"
       - ".github/workflows/collect-matches.yml"
   schedule:
     - cron: "17 */6 * * *"
