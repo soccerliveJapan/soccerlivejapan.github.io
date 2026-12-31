@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2026-12-31T17:15:33+09:00",
-  "collected_at_jst": "2026-12-31T17:15:33+09:00",
+  "updated_at_jst": "2026-12-31T18:24:00+09:00",
+  "collected_at_jst": "2026-12-31T18:24:00+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
@@ -238,7 +238,7 @@
       "id": "mls",
       "status": "link_only",
       "records": 0,
-      "message": "2027 Sprint Season dates and format announced: opening weekend 2027-02-19 to 2027-02-21, regular season through 2027-05-08, 14 conference matches per club (7 home, 7 away). Full opponent-by-opponent fixture list and kickoff times have not yet been released; do not create speculative fixtures. Recheck the official schedule and add independently structured factual fixtures after publication."
+      "message": "Official 2027 Sprint Season club schedules are published for all 30 clubs. Automated collection remains disabled; independently compile factual fixtures from the official club schedule pages and normalize confirmed kickoff times to JST."
     },
     {
       "id": "brasileirao",
