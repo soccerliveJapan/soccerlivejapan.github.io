@@ -254,7 +254,7 @@ def main():
                     previous = by_source.get(source["id"], [])
                     reason = "No confirmed final result in source" if stale_days is None else f"Latest confirmed result is {stale_days} days old"
                     report["sources"].append({
-                        "id": source["id"], "status": "stale",
+                        "id": source["id"], "competition": source.get("competition", source["id"]), "status": "stale",
                         "records": len(previous), "incoming_records": len(records),
                         **metadata, "message": f"{reason}; existing records retained and pages will not be refreshed from this source."
                     })
@@ -268,7 +268,7 @@ def main():
                 message = "Official page structured data parsed"
             changed = True
             report["sources"].append({
-                "id": source["id"], "status": "updated",
+                "id": source["id"], "competition": source.get("competition", source["id"]), "status": "updated",
                 "records": len(by_source[source["id"]]), **metadata, "message": message
             })
             print(f'[OK] {source["id"]}: {len(by_source[source["id"]])} records')
