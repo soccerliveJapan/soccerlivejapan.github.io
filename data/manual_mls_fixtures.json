@@ -51,6 +51,14 @@
       "club": "New York City FC",
       "url": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-2027-mls-sprint-season-schedule",
       "schedule_image": "https://images.mlssoccer.com/image/private/t_editorial_landscape_8_desktop_mobile/f_auto/mls-nyc/n5fsiekufuvjosdjoz77.jpg"
+    },
+    {
+      "club": "Orlando City SC",
+      "url": "https://www.orlandocitysc.com/news/orlando-city-announces-2027-mls-sprint-season-schedule-presented-by-orlando-health"
+    },
+    {
+      "club": "FC Cincinnati",
+      "url": "https://www.fccincinnati.com/news/fc-cincinnati-s-2027-mls-sprint-season-schedule-announced"
     }
   ],
   "team_coverage": {
@@ -63,7 +71,9 @@
       "Philadelphia Union",
       "Chicago Fire FC",
       "New England Revolution",
-      "New York City FC"
+      "New York City FC",
+      "Orlando City SC",
+      "FC Cincinnati"
     ],
     "partial_schedule": {
       "Portland Timbers": {
@@ -225,6 +235,22 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-04",
+      "time": "08:00",
+      "home": "Orlando City SC",
+      "away": "Toronto FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-04",
+      "time": "09:00",
+      "home": "Charlotte FC",
+      "away": "FC Cincinnati"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-04",
       "time": "09:00",
       "home": "D.C. United",
       "away": "Chicago Fire FC"
@@ -281,6 +307,14 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-07",
+      "time": "06:00",
+      "home": "FC Cincinnati",
+      "away": "Orlando City SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-07",
       "time": "08:00",
       "home": "Inter Miami CF",
       "away": "Nashville SC"
@@ -316,6 +350,14 @@
       "time": "05:00",
       "home": "Charlotte FC",
       "away": "Chicago Fire FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-14",
+      "time": "05:00",
+      "home": "Orlando City SC",
+      "away": "Columbus Crew"
     },
     {
       "source": "mls",
@@ -433,6 +475,14 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-21",
+      "time": "08:00",
+      "home": "Red Bull New York",
+      "away": "Orlando City SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-21",
       "time": "11:00",
       "home": "LA Galaxy",
       "away": "Portland Timbers"
@@ -492,6 +542,14 @@
       "time": "08:00",
       "home": "Philadelphia Union",
       "away": "Charlotte FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-28",
+      "time": "08:00",
+      "home": "Red Bull New York",
+      "away": "FC Cincinnati"
     },
     {
       "source": "mls",
@@ -818,6 +876,14 @@
       "competition": "MLS",
       "date": "2027-04-22",
       "time": "08:00",
+      "home": "FC Cincinnati",
+      "away": "Toronto FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-22",
+      "time": "08:00",
       "home": "New England Revolution",
       "away": "Atlanta United"
     },
@@ -858,8 +924,24 @@
       "competition": "MLS",
       "date": "2027-04-25",
       "time": "04:00",
+      "home": "CF Montréal",
+      "away": "Orlando City SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
+      "time": "04:00",
       "home": "Toronto FC",
       "away": "New England Revolution"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
+      "time": "06:00",
+      "home": "FC Cincinnati",
+      "away": "Columbus Crew"
     },
     {
       "source": "mls",
@@ -988,6 +1070,22 @@
       "time": "06:00",
       "home": "Atlanta United",
       "away": "Philadelphia Union"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "06:00",
+      "home": "CF Montréal",
+      "away": "FC Cincinnati"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "06:00",
+      "home": "Charlotte FC",
+      "away": "Orlando City SC"
     },
     {
       "source": "mls",
