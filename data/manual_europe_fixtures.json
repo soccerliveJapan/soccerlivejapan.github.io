@@ -1,0 +1,344 @@
+{
+  "season": "2026/27",
+  "verified_at": "2026-12-31",
+  "timezone": "Asia/Tokyo",
+  "method": "independent_factual_compilation",
+  "notice": "Confirmed dates, kickoff times and pairings independently structured from official public league schedules. All stored kickoff times are JST. Only confirmed kickoff times are included; unconfirmed fixtures are omitted. Schedules may change; check official league information before matchday.",
+  "sources": {
+    "manual-laliga": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports",
+    "manual-serie-a": "https://www.legaseriea.it/serie-a/news/le-designazioni-della-17a-giornata",
+    "manual-primeira-liga": "https://www.ligaportugal.pt/noticias/29177/calendario-definido-ate-a-18-a-jornada",
+    "manual-bundesliga": "https://products.bundesliga.com/fixtures"
+  },
+  "fixtures": [
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "home": "Rayo Vallecano",
+      "away": "Atlético de Madrid"
+    },
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-02",
+      "time": "23:15",
+      "home": "Levante UD",
+      "away": "Valencia CF"
+    },
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-03",
+      "time": "01:30",
+      "home": "Real Sociedad",
+      "away": "CA Osasuna"
+    },
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-03",
+      "time": "04:00",
+      "home": "RCD Espanyol de Barcelona",
+      "away": "FC Barcelona"
+    },
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-03",
+      "time": "21:00",
+      "home": "Villarreal CF",
+      "away": "Sevilla FC"
+    },
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-03",
+      "time": "23:15",
+      "home": "Real Madrid",
+      "away": "Getafe CF"
+    },
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-04",
+      "time": "01:30",
+      "home": "Málaga CF",
+      "away": "Elche CF"
+    },
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-04",
+      "time": "01:30",
+      "home": "R. Racing Club",
+      "away": "Athletic Club"
+    },
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-04",
+      "time": "04:00",
+      "home": "Celta",
+      "away": "RC Deportivo"
+    },
+    {
+      "source": "manual-laliga",
+      "date": "2027-01-05",
+      "time": "04:00",
+      "home": "Real Betis",
+      "away": "Deportivo Alavés"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-02",
+      "time": "20:30",
+      "home": "Cagliari",
+      "away": "Genoa"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-02",
+      "time": "23:00",
+      "home": "Fiorentina",
+      "away": "Lazio"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-02",
+      "time": "23:00",
+      "home": "Torino",
+      "away": "Venezia"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-03",
+      "time": "02:00",
+      "home": "Roma",
+      "away": "Frosinone"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-03",
+      "time": "04:45",
+      "home": "Monza",
+      "away": "Milan"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-03",
+      "time": "20:30",
+      "home": "Inter",
+      "away": "Sassuolo"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-03",
+      "time": "23:00",
+      "home": "Como",
+      "away": "Lecce"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-03",
+      "time": "23:00",
+      "home": "Udinese",
+      "away": "Atalanta"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-04",
+      "time": "02:00",
+      "home": "Parma",
+      "away": "Napoli"
+    },
+    {
+      "source": "manual-serie-a",
+      "date": "2027-01-04",
+      "time": "04:45",
+      "home": "Bologna",
+      "away": "Juventus"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-03",
+      "time": "05:30",
+      "home": "Sporting CP",
+      "away": "Santa Clara"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-11",
+      "time": "00:30",
+      "home": "FC Alverca",
+      "away": "Marítimo M."
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-11",
+      "time": "00:30",
+      "home": "CD Nacional",
+      "away": "Gil Vicente FC"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-11",
+      "time": "03:00",
+      "home": "Académico",
+      "away": "Casa Pia AC"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-11",
+      "time": "03:00",
+      "home": "FC Arouca",
+      "away": "SL Benfica"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-11",
+      "time": "03:00",
+      "home": "Rio Ave",
+      "away": "Moreirense FC"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-11",
+      "time": "05:30",
+      "home": "SC Braga",
+      "away": "FC Porto"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-12",
+      "time": "03:45",
+      "home": "FC Famalicão",
+      "away": "Vitória SC"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-12",
+      "time": "05:15",
+      "home": "Estrela Amadora",
+      "away": "Estoril Praia"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-16",
+      "time": "05:15",
+      "home": "FC Alverca",
+      "away": "FC Porto"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-17",
+      "time": "00:30",
+      "home": "CD Nacional",
+      "away": "Santa Clara"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-17",
+      "time": "03:00",
+      "home": "SC Braga",
+      "away": "Moreirense FC"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-17",
+      "time": "05:30",
+      "home": "Sporting CP",
+      "away": "Estrela Amadora"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-18",
+      "time": "00:30",
+      "home": "Casa Pia AC",
+      "away": "Marítimo M."
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-18",
+      "time": "03:00",
+      "home": "Académico",
+      "away": "SL Benfica"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-18",
+      "time": "05:30",
+      "home": "Rio Ave FC",
+      "away": "Gil Vicente FC"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-19",
+      "time": "03:45",
+      "home": "FC Famalicão",
+      "away": "Estoril Praia"
+    },
+    {
+      "source": "manual-primeira-liga",
+      "date": "2027-01-19",
+      "time": "05:45",
+      "home": "FC Arouca",
+      "away": "Vitória SC"
+    },
+    {
+      "source": "manual-bundesliga",
+      "date": "2027-01-09",
+      "time": "04:30",
+      "home": "Borussia Dortmund",
+      "away": "1. FSV Mainz 05"
+    },
+    {
+      "source": "manual-bundesliga",
+      "date": "2027-01-09",
+      "time": "23:30",
+      "home": "VfB Stuttgart",
+      "away": "FC Augsburg"
+    },
+    {
+      "source": "manual-bundesliga",
+      "date": "2027-01-09",
+      "time": "23:30",
+      "home": "TSG Hoffenheim",
+      "away": "SV Elversberg"
+    },
+    {
+      "source": "manual-bundesliga",
+      "date": "2027-01-09",
+      "time": "23:30",
+      "home": "Eintracht Frankfurt",
+      "away": "FC Schalke 04"
+    },
+    {
+      "source": "manual-bundesliga",
+      "date": "2027-01-09",
+      "time": "23:30",
+      "home": "1. FC Köln",
+      "away": "Sport-Club Freiburg"
+    },
+    {
+      "source": "manual-bundesliga",
+      "date": "2027-01-09",
+      "time": "23:30",
+      "home": "SC Paderborn 07",
+      "away": "RB Leipzig"
+    },
+    {
+      "source": "manual-bundesliga",
+      "date": "2027-01-10",
+      "time": "02:30",
+      "home": "Borussia Mönchengladbach",
+      "away": "FC Bayern München"
+    },
+    {
+      "source": "manual-bundesliga",
+      "date": "2027-01-10",
+      "time": "23:30",
+      "home": "SV Werder Bremen",
+      "away": "1. FC Union Berlin"
+    },
+    {
+      "source": "manual-bundesliga",
+      "date": "2027-01-11",
+      "time": "01:30",
+      "home": "Hamburger SV",
+      "away": "Bayer 04 Leverkusen"
+    }
+  ]
+}

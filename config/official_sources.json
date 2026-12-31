@@ -288,6 +288,58 @@
       "enabled": false,
       "collection_mode": "link_only",
       "note": "Automated collection is disabled until redistribution permission or an explicit open-data license is verified."
+    },
+    {
+      "id": "manual-laliga",
+      "name": "ラ・リーガ",
+      "competition": "ラ・リーガ",
+      "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports",
+      "official_url": "https://www.laliga.com/en-GB/laliga-easports/calendar",
+      "source_document_url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports",
+      "data_source": "Official LALIGA published schedule; independently structured factual fixture fields",
+      "note": "Manually maintained confirmed January 2027 matchday 18 fixtures; kickoff times converted from CET to JST.",
+      "enabled": true,
+      "collection_mode": "manual_fixtures",
+      "fixture_file": "data/manual_europe_fixtures.json"
+    },
+    {
+      "id": "manual-serie-a",
+      "name": "セリエA",
+      "competition": "セリエA",
+      "url": "https://www.legaseriea.it/serie-a/news/le-designazioni-della-17a-giornata",
+      "official_url": "https://www.legaseriea.it/serie-a/calendario-risultati",
+      "source_document_url": "https://www.legaseriea.it/serie-a/news/le-designazioni-della-17a-giornata",
+      "data_source": "Lega Serie A official published schedule; independently structured factual fixture fields",
+      "note": "Manually maintained confirmed January 2027 matchday 17 fixtures; kickoff times converted from CET to JST.",
+      "enabled": true,
+      "collection_mode": "manual_fixtures",
+      "fixture_file": "data/manual_europe_fixtures.json"
+    },
+    {
+      "id": "manual-primeira-liga",
+      "name": "プリメイラ・リーガ",
+      "competition": "プリメイラ・リーガ",
+      "url": "https://www.ligaportugal.pt/noticias/29177/calendario-definido-ate-a-18-a-jornada",
+      "official_url": "https://www.ligaportugal.pt/competicao/",
+      "source_document_url": "https://www.ligaportugal.pt/noticias/29177/calendario-definido-ate-a-18-a-jornada",
+      "data_source": "Liga Portugal official published schedule; independently structured factual fixture fields",
+      "note": "Manually maintained confirmed matchday 17 and 18 fixtures; kickoff times converted from Portugal local time to JST.",
+      "enabled": true,
+      "collection_mode": "manual_fixtures",
+      "fixture_file": "data/manual_europe_fixtures.json"
+    },
+    {
+      "id": "manual-bundesliga",
+      "name": "ブンデスリーガ",
+      "competition": "ブンデスリーガ",
+      "url": "https://products.bundesliga.com/fixtures",
+      "official_url": "https://www.bundesliga.com/en/bundesliga/matchday",
+      "source_document_url": "https://products.bundesliga.com/fixtures",
+      "data_source": "DFL/Bundesliga official published fixture list; independently structured factual fixture fields",
+      "note": "Manually maintained confirmed Matchday 15 fixtures; kickoff times converted from CET to JST.",
+      "enabled": true,
+      "collection_mode": "manual_fixtures",
+      "fixture_file": "data/manual_europe_fixtures.json"
     }
   ]
 }
