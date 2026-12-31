@@ -196,7 +196,9 @@
       "note": "OpenFootball declares the repository data public domain/CC0. The current file revision is dated 2026-10-06; collection remains subject to the 30-day freshness gate. Missing kickoff times are omitted.",
       "data_source": "OpenFootball Europe Football.TXT",
       "license": "CC0-1.0",
-      "timezone": "Europe/Istanbul"
+      "timezone": "Europe/Istanbul",
+      "source_revision": "0bf83f88e8feb22904c5f9d93c6407574c1347e0",
+      "source_revision_at": "2026-10-06T10:55:58Z"
     },
     {
       "id": "scottish-premiership",
@@ -209,7 +211,9 @@
       "note": "OpenFootball declares the repository data public domain/CC0. The current file revision is dated 2026-10-01; collection remains subject to the 30-day freshness gate. Missing kickoff times are omitted.",
       "data_source": "OpenFootball Europe Football.TXT",
       "license": "CC0-1.0",
-      "timezone": "Europe/London"
+      "timezone": "Europe/London",
+      "source_revision": "6461b7b60a8d515bd60dd9323ca67c271b011ad3",
+      "source_revision_at": "2026-10-01T15:06:12Z"
     },
     {
       "id": "mls",
