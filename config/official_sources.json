@@ -250,19 +250,20 @@
       "name": "MLS",
       "competition": "MLS",
       "url": "https://www.mlssoccer.com/schedule/",
-      "official_url": "https://www.mlssoccer.com/schedule/",
+      "official_url": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
       "enabled": false,
-      "collection_mode": "link_only",
-      "note": "2027 Sprint Season dates and format announced: opening weekend 2027-02-19 to 2027-02-21, regular season through 2027-05-08, 14 conference matches per club (7 home, 7 away). Full opponent-by-opponent fixture list and kickoff times have not yet been released; do not create speculative fixtures. Recheck the official schedule and add independently structured factual fixtures after publication.",
+      "collection_mode": "manual_schedule_pending_import",
+      "note": "Official 2027 Sprint Season club schedules are published for all 30 clubs. Automated collection remains disabled; independently compile factual fixtures from the official club schedule pages and normalize confirmed kickoff times to JST.",
       "schedule_announcement_url": "https://www.mlssoccer.com/news/major-league-soccer-announces-2027-sprint-season-schedule",
       "schedule_status": {
-        "season": "2027 Sprint Season",
-        "opening_window": "2027-02-19/2027-02-21",
-        "regular_season_end": "2027-05-08",
+        "season": "2027 MLS Sprint Season",
+        "publication": "full_club_schedules_published",
+        "club_count": 30,
         "matches_per_club": 14,
         "home_matches_per_club": 7,
         "away_matches_per_club": 7,
-        "full_fixture_list": "not_yet_published"
+        "schedule_url": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
+        "note": "All 30 club schedules have been published on the official MLS page. Import fixture facts independently after verifying club-by-club dates, kickoff times and home/away teams; do not mark the season schedule as unpublished."
       }
     },
     {
