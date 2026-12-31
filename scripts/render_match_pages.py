@@ -254,7 +254,9 @@ def main():
     stale_sources = [
         source.get("competition") or source.get("id", "")
         for source in sources
-        if isinstance(source, dict) and source.get("status") == "stale"
+        if isinstance(source, dict)
+        and source.get("status") == "stale"
+        and source.get("records", 0) > 0
     ]
     changed = replace_marked_section(matches_path, render_section(fixtures, "fixtures", updated_at, stale_sources))
     changed = replace_marked_section(results_path, render_section(results, "results", updated_at, stale_sources)) or changed
