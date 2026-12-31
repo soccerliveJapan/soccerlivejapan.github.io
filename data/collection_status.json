@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2026-12-31T18:39:01+09:00",
-  "collected_at_jst": "2026-12-31T18:39:01+09:00",
+  "updated_at_jst": "2026-12-31T19:12:49+09:00",
+  "collected_at_jst": "2026-12-31T19:12:49+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
@@ -238,10 +238,10 @@
       "id": "mls",
       "competition": "MLS",
       "status": "updated",
-      "records": 87,
+      "records": 106,
       "verified_at": "2026-12-31",
       "source_document_url": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
-      "records_count": 87,
+      "records_count": 106,
       "skipped_count": 0,
       "upcoming_45d_count": 0,
       "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
