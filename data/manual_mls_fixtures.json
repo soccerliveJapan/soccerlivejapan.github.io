@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
-  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC, D.C. United's March 7 away match at CF Montréal, and CF Montréal's March 7 match vs D.C. United remain excluded because kickoff times are TBD. St. Louis CITY SC and San Diego FC schedules have been reconciled against official club schedule graphics. All kickoff times are converted to Japan Standard Time (JST); confirm official schedule changes before matchday.",
+  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC, San Diego FC's April 11 match vs Portland Timbers, D.C. United's March 7 away match at CF Montréal, and CF Montréal's March 7 match vs D.C. United remain excluded because kickoff times are TBD. St. Louis CITY SC and San Diego FC schedules have been reconciled against official club schedule graphics. All kickoff times are converted to Japan Standard Time (JST); confirm official schedule changes before matchday.",
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
@@ -139,8 +139,7 @@
       "LA Galaxy",
       "Minnesota United FC",
       "Sporting Kansas City",
-      "St. Louis CITY SC",
-      "San Diego FC"
+      "St. Louis CITY SC"
     ],
     "partial_schedule": {
       "Portland Timbers": {
@@ -154,6 +153,10 @@
       "CF Montréal": {
         "confirmed_fixtures": 13,
         "excluded_tbd_fixture": "2027-03-07 vs D.C. United at Inter Miami CF Stadium; kickoff TBD"
+      },
+      "San Diego FC": {
+        "confirmed_fixtures": 13,
+        "excluded_tbd_fixture": "2027-04-11 vs Portland Timbers; kickoff TBD"
       }
     }
   },
