@@ -251,9 +251,9 @@
       "competition": "MLS",
       "url": "https://www.mlssoccer.com/schedule/",
       "official_url": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
-      "enabled": false,
-      "collection_mode": "manual_schedule_pending_import",
-      "note": "Official 2027 Sprint Season club schedules are published for all 30 clubs. Automated collection remains disabled; independently compile factual fixtures from the official club schedule pages and normalize confirmed kickoff times to JST.",
+      "enabled": true,
+      "collection_mode": "manual_fixtures",
+      "note": "Import independently structured fixture facts only from verified official club schedules. All kickoffs stored in JST; unconfirmed times excluded.",
       "schedule_announcement_url": "https://www.mlssoccer.com/news/major-league-soccer-announces-2027-sprint-season-schedule",
       "schedule_status": {
         "season": "2027 MLS Sprint Season",
@@ -264,7 +264,10 @@
         "away_matches_per_club": 7,
         "schedule_url": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
         "note": "All 30 club schedules have been published on the official MLS page. Import fixture facts independently after verifying club-by-club dates, kickoff times and home/away teams; do not mark the season schedule as unpublished."
-      }
+      },
+      "fixture_file": "data/manual_mls_fixtures.json",
+      "data_source": "Official MLS club schedule announcements; fixture facts independently structured by Soccer Live Japan",
+      "source_document_url": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled"
     },
     {
       "id": "brasileirao",
