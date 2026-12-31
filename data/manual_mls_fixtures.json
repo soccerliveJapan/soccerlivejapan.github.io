@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
-  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC and D.C. United's March 7 away match at CF Montréal are omitted because kickoff times are TBD. CF Montréal's March 7 match vs D.C. United is also omitted because kickoff is TBD. Western Conference schedules for San Jose Earthquakes and LAFC have now been reconciled against official club announcements; confirm schedule changes with official sources before matchday.",
+  "notice": "Only fixtures verified from official club schedules are included. Kickoff times that remain unconfirmed are omitted. Portland Timbers' April 11 away match at San Diego FC, D.C. United's March 7 away match at CF Montréal, and CF Montréal's March 7 match vs D.C. United remain excluded because kickoff times are TBD. FC Dallas, Houston Dynamo FC and LA Galaxy schedules have been reconciled against official club schedule tables. All displayed kickoff times are converted to Japan Standard Time (JST); confirm official schedule changes before matchday.",
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
@@ -85,6 +85,18 @@
     {
       "club": "LAFC",
       "url": "https://www.lafc.com/news/lafc-announces-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "FC Dallas",
+      "url": "https://www.fcdallas.com/news/fc-dallas-announces-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "Houston Dynamo FC",
+      "url": "https://www.houstondynamofc.com/news/houston-dynamo-fc-announce-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "LA Galaxy",
+      "url": "https://www.lagalaxy.com/news/la-galaxy-release-2027-sprint-season-schedule"
     }
   ],
   "team_coverage": {
@@ -105,7 +117,10 @@
       "Columbus Crew",
       "Red Bull New York",
       "San Jose Earthquakes",
-      "LAFC"
+      "LAFC",
+      "FC Dallas",
+      "Houston Dynamo FC",
+      "LA Galaxy"
     ],
     "partial_schedule": {
       "Portland Timbers": {
@@ -178,6 +193,22 @@
       "time": "10:00",
       "home": "Austin FC",
       "away": "FC Dallas"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-21",
+      "time": "10:00",
+      "home": "Houston Dynamo FC",
+      "away": "Sporting Kansas City"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-21",
+      "time": "12:00",
+      "home": "LA Galaxy",
+      "away": "St. Louis CITY SC"
     },
     {
       "source": "mls",
@@ -264,6 +295,14 @@
       "competition": "MLS",
       "date": "2027-02-28",
       "time": "06:00",
+      "home": "Colorado Rapids",
+      "away": "LA Galaxy"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-28",
+      "time": "06:00",
       "home": "St. Louis CITY SC",
       "away": "Austin FC"
     },
@@ -344,6 +383,22 @@
       "competition": "MLS",
       "date": "2027-03-04",
       "time": "10:00",
+      "home": "FC Dallas",
+      "away": "LA Galaxy"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-04",
+      "time": "10:00",
+      "home": "Houston Dynamo FC",
+      "away": "Vancouver Whitecaps FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-04",
+      "time": "10:00",
       "home": "Nashville SC",
       "away": "New England Revolution"
     },
@@ -407,6 +462,14 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-07",
+      "time": "10:00",
+      "home": "St. Louis CITY SC",
+      "away": "Houston Dynamo FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-07",
       "time": "12:00",
       "home": "LA Galaxy",
       "away": "San Jose Earthquakes"
@@ -418,6 +481,14 @@
       "time": "12:00",
       "home": "LAFC",
       "away": "Vancouver Whitecaps FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-07",
+      "time": "12:00",
+      "home": "San Diego FC",
+      "away": "FC Dallas"
     },
     {
       "source": "mls",
@@ -442,6 +513,14 @@
       "time": "03:00",
       "home": "Minnesota United FC",
       "away": "LAFC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-14",
+      "time": "04:00",
+      "home": "Houston Dynamo FC",
+      "away": "LA Galaxy"
     },
     {
       "source": "mls",
@@ -498,6 +577,14 @@
       "time": "09:00",
       "home": "Seattle Sounders FC",
       "away": "Sporting Kansas City"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-14",
+      "time": "10:00",
+      "home": "FC Dallas",
+      "away": "Colorado Rapids"
     },
     {
       "source": "mls",
@@ -623,6 +710,14 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-03-21",
+      "time": "10:00",
+      "home": "Real Salt Lake",
+      "away": "FC Dallas"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-21",
       "time": "11:00",
       "home": "LA Galaxy",
       "away": "Portland Timbers"
@@ -650,6 +745,14 @@
       "time": "05:00",
       "home": "New England Revolution",
       "away": "CF Montréal"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-28",
+      "time": "04:00",
+      "home": "Sporting Kansas City",
+      "away": "LA Galaxy"
     },
     {
       "source": "mls",
@@ -722,6 +825,14 @@
       "time": "09:00",
       "home": "Colorado Rapids",
       "away": "Seattle Sounders FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-03-28",
+      "time": "09:00",
+      "home": "FC Dallas",
+      "away": "Vancouver Whitecaps FC"
     },
     {
       "source": "mls",
@@ -824,8 +935,8 @@
       "competition": "MLS",
       "date": "2027-04-04",
       "time": "11:00",
-      "home": "LAFC",
-      "away": "FC Dallas"
+      "home": "LA Galaxy",
+      "away": "Minnesota United FC"
     },
     {
       "source": "mls",
@@ -842,6 +953,14 @@
       "time": "11:00",
       "home": "Seattle Sounders FC",
       "away": "Portland Timbers"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-04",
+      "time": "13:00",
+      "home": "LAFC",
+      "away": "FC Dallas"
     },
     {
       "source": "mls",
@@ -890,6 +1009,22 @@
       "time": "09:00",
       "home": "Minnesota United FC",
       "away": "Portland Timbers"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-08",
+      "time": "10:00",
+      "home": "Colorado Rapids",
+      "away": "Houston Dynamo FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-08",
+      "time": "10:00",
+      "home": "Real Salt Lake",
+      "away": "LA Galaxy"
     },
     {
       "source": "mls",
@@ -1055,14 +1190,6 @@
       "source": "mls",
       "competition": "MLS",
       "date": "2027-04-18",
-      "time": "09:00",
-      "home": "Seattle Sounders FC",
-      "away": "FC Dallas"
-    },
-    {
-      "source": "mls",
-      "competition": "MLS",
-      "date": "2027-04-18",
       "time": "11:00",
       "home": "Portland Timbers",
       "away": "Vancouver Whitecaps FC"
@@ -1074,6 +1201,14 @@
       "time": "11:00",
       "home": "San Jose Earthquakes",
       "away": "San Diego FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-18",
+      "time": "13:00",
+      "home": "Seattle Sounders FC",
+      "away": "FC Dallas"
     },
     {
       "source": "mls",
@@ -1138,6 +1273,22 @@
       "time": "09:00",
       "home": "Chicago Fire FC",
       "away": "New York City FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-22",
+      "time": "09:00",
+      "home": "Houston Dynamo FC",
+      "away": "San Diego FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-22",
+      "time": "09:00",
+      "home": "Sporting Kansas City",
+      "away": "FC Dallas"
     },
     {
       "source": "mls",
@@ -1224,6 +1375,14 @@
       "competition": "MLS",
       "date": "2027-04-25",
       "time": "09:00",
+      "home": "FC Dallas",
+      "away": "Houston Dynamo FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
+      "time": "09:00",
       "home": "Minnesota United FC",
       "away": "Austin FC"
     },
@@ -1250,6 +1409,14 @@
       "time": "11:00",
       "home": "San Jose Earthquakes",
       "away": "LAFC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-25",
+      "time": "11:00",
+      "home": "Vancouver Whitecaps FC",
+      "away": "LA Galaxy"
     },
     {
       "source": "mls",
@@ -1320,6 +1487,22 @@
       "competition": "MLS",
       "date": "2027-05-02",
       "time": "09:00",
+      "home": "FC Dallas",
+      "away": "St. Louis CITY SC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "09:00",
+      "home": "Houston Dynamo FC",
+      "away": "Minnesota United FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "09:00",
       "home": "Inter Miami CF",
       "away": "CF Montréal"
     },
@@ -1338,6 +1521,14 @@
       "time": "11:00",
       "home": "LAFC",
       "away": "Colorado Rapids"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-02",
+      "time": "11:00",
+      "home": "San Diego FC",
+      "away": "LA Galaxy"
     },
     {
       "source": "mls",
@@ -1408,8 +1599,24 @@
       "competition": "MLS",
       "date": "2027-05-09",
       "time": "09:00",
+      "home": "Minnesota United FC",
+      "away": "FC Dallas"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "09:00",
       "home": "Portland Timbers",
       "away": "LAFC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-05-09",
+      "time": "09:00",
+      "home": "Real Salt Lake",
+      "away": "Houston Dynamo FC"
     },
     {
       "source": "mls",
