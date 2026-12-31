@@ -3,7 +3,7 @@
   "verified_at": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "method": "Independently structured date, kickoff, home and away facts from official club schedule announcements; local kickoffs converted with IANA time zones; repeated fixtures deduplicated.",
-  "notice": "Only fixtures verified from official club schedules are included. Charlotte FC has a complete 14-match schedule. Columbus Crew has 13 fixtures with confirmed kickoff times; the March 6 away match at Toronto FC is omitted pending an official kickoff time. Portland Timbers' April 11 away match at San Diego FC and D.C. United's March 7 away match at CF Montréal are also omitted because kickoff times were listed as TBD. Other clubs are pending import. Confirm schedule changes with official sources before matchday.",
+  "notice": "Only fixtures verified from official club schedules are included. CF Montréal has 13 fixtures with confirmed kickoff times; its March 7 match vs D.C. United is omitted because kickoff is TBD. Toronto FC schedule graphic confirms 14 matches, but fixture-by-fixture reconciliation is pending. Portland Timbers' April 11 away match at San Diego FC and D.C. United's March 7 away match at CF Montréal are omitted because kickoff times are TBD. Confirm schedule changes with official sources before matchday.",
   "official_announcement": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
   "sources": [
     {
@@ -67,6 +67,16 @@
     {
       "club": "Columbus Crew",
       "url": "https://www.columbuscrew.com/news/columbus-crew-announce-2027-mls-sprint-season-schedule"
+    },
+    {
+      "club": "CF Montréal",
+      "url": "https://en.cfmontreal.com/news/cf-montreal-unveils-its-2027-mls-sprint-season-schedule",
+      "schedule_image": "https://images.mlssoccer.com/image/private/t_editorial_landscape_8_desktop_mobile/f_png/mls-mtl/u5b4ueolcz8rgofcqkgb.png"
+    },
+    {
+      "club": "Toronto FC",
+      "url": "https://www.torontofc.ca/news/toronto-fc-announce-2027-mls-sprint-season-schedule",
+      "schedule_image": "https://images.mlssoccer.com/image/private/t_editorial_landscape_8_desktop_mobile/f_auto/mls-tor/nplzmyoajyhct0krhgh9.jpg"
     }
   ],
   "team_coverage": {
@@ -96,6 +106,14 @@
       "Columbus Crew": {
         "confirmed_fixtures": 13,
         "excluded_tbd_fixture": "2027-03-06 away at Toronto FC; official kickoff time not confirmed in club schedule article"
+      },
+      "CF Montréal": {
+        "confirmed_fixtures": 13,
+        "excluded_tbd_fixture": "2027-03-07 home/neutral venue vs D.C. United; kickoff time TBD"
+      },
+      "Toronto FC": {
+        "confirmed_fixtures": 11,
+        "pending_verification": "Official club schedule graphic shows 14 matches; remaining fixture mapping and kickoff details need cross-check before import."
       }
     }
   },
@@ -219,6 +237,14 @@
       "time": "05:00",
       "home": "FC Cincinnati",
       "away": "New York City FC"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-02-28",
+      "time": "05:00",
+      "home": "Toronto FC",
+      "away": "CF Montréal"
     },
     {
       "source": "mls",
@@ -723,6 +749,14 @@
       "time": "08:00",
       "home": "Orlando City SC",
       "away": "Philadelphia Union"
+    },
+    {
+      "source": "mls",
+      "competition": "MLS",
+      "date": "2027-04-08",
+      "time": "08:00",
+      "home": "Red Bull New York",
+      "away": "CF Montréal"
     },
     {
       "source": "mls",
