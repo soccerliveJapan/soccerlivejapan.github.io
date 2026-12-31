@@ -133,7 +133,7 @@ def render_rows(records, kind):
     return "".join(chunks)
 
 
-def render_section(records, kind, updated_at):
+def render_section(records, kind, updated_at, stale_sources=None):
     if kind == "fixtures":
         title = "今後14日間の確認済み試合日程"
         intro = "以下は公開データで確認できた今後14日間の予定です。キックオフ時刻は日本時間（JST）。変更の可能性があるため、観戦前に大会公式情報もご確認ください。"
@@ -147,13 +147,23 @@ def render_section(records, kind, updated_at):
         ident = "prerendered-results"
     update_note = ""
     if updated_at:
-        update_note = f'<p class="panel-footnote">データ更新：{html.escape(updated_at)}（日本時間）</p>'
+        update_note = f'<p class="panel-footnote">収集確認日時：{html.escape(updated_at)}（日本時間。各試合の開催・結果を個別に再確認した日時ではありません）</p>'
+    stale_sources = stale_sources or []
+    stale_note = ""
+    if stale_sources:
+        names = "、".join(html.escape(name) for name in stale_sources)
+        stale_note = (
+            '<p class="panel-footnote" role="status">'
+            f'データ更新の遅れを検出したリーグ：{names}。'
+            '該当リーグは古いデータを最新情報として扱わず、前回の保存内容を維持しています。'
+            '最新の日程・結果は各大会の公式情報をご確認ください。</p>'
+        )
     body = render_rows(records, kind) if records else f'<p>{empty}</p>'
     return (
         f'<section class="info-card prerendered-match-data" id="{ident}" '
         f'aria-labelledby="{ident}-title">'
         f'<h2 id="{ident}-title">{title}</h2><p>{intro}</p>'
-        f'{update_note}{body}</section>'
+        f'{update_note}{stale_note}{body}</section>'
     )
 
 
@@ -236,9 +246,14 @@ def main():
         reverse=True,
     )[:RESULT_LIMIT]
 
-    updated_at = payload.get("updated_at_jst", "") if isinstance(payload, dict) else ""
-    changed = replace_marked_section(matches_path, render_section(fixtures, "fixtures", updated_at))
-    changed = replace_marked_section(results_path, render_section(results, "results", updated_at)) or changed
+    updated_at = status_payload.get("collected_at_jst") or status_payload.get("updated_at_jst", "")
+    stale_sources = [
+        source.get("id", "")
+        for source in sources
+        if isinstance(source, dict) and source.get("status") == "stale"
+    ]
+    changed = replace_marked_section(matches_path, render_section(fixtures, "fixtures", updated_at, stale_sources))
+    changed = replace_marked_section(results_path, render_section(results, "results", updated_at, stale_sources)) or changed
     changed = update_sitemap(now.date().isoformat()) or changed
 
     print(
