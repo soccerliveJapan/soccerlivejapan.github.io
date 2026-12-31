@@ -321,6 +321,56 @@ def fetch_openfootball_text(source, now):
     }
     return records, skipped, metadata
 
+def load_manual_fixtures(source, now):
+    """Load independently structured factual fixture fields maintained in the repository."""
+    fixture_path = ROOT / source["fixture_file"]
+    payload = read_json(fixture_path, {})
+    if not isinstance(payload, dict) or not isinstance(payload.get("fixtures"), list):
+        raise RuntimeError("Manual fixture file is invalid; existing records retained")
+    records = []
+    skipped = 0
+    for fixture in payload["fixtures"]:
+        try:
+            if fixture.get("source") != source["id"]:
+                continue
+            date_text = str(fixture["date"])
+            time_text = str(fixture["time"])
+            home = str(fixture["home"]).strip()
+            away = str(fixture["away"]).strip()
+            local_dt = datetime.fromisoformat(f"{date_text}T{time_text}").replace(tzinfo=JST)
+            if local_dt.astimezone(timezone.utc) <= now:
+                continue
+            if not home or not away or len(home) > 90 or len(away) > 90:
+                skipped += 1
+                continue
+            records.append({
+                "id": f'{source["id"]}:{date_text}:{time_text}:{home}:{away}',
+                "source": source["id"],
+                "competition": source["competition"],
+                "home": home,
+                "away": away,
+                "kickoff_jst": local_dt.isoformat(timespec="minutes"),
+                "status": "scheduled",
+                "official_url": source["official_url"],
+                "data_provider": source["data_source"],
+                "data_source_url": source["source_document_url"],
+                "source_fetched_at_jst": datetime.now(JST).isoformat(timespec="seconds"),
+            })
+        except (KeyError, TypeError, ValueError):
+            skipped += 1
+    if not records:
+        raise RuntimeError("No future confirmed manual fixtures found; existing records retained")
+    return records, skipped, {
+        "verified_at": payload.get("verified_at"),
+        "source_document_url": source["source_document_url"],
+        "records_count": len(records),
+        "skipped_count": skipped,
+        "upcoming_45d_count": sum(
+            1 for item in records
+            if (datetime.fromisoformat(item["kickoff_jst"]).date() - now.astimezone(JST).date()).days <= 45
+        ),
+    }
+
 def merge_openfootball_records(previous, incoming):
     """Replace the current schedule, but never discard previously confirmed final results."""
     finals = {}
@@ -364,7 +414,11 @@ def main():
             time.sleep(1)
             metadata = {}
             collection_mode = source.get("collection_mode")
-            if collection_mode == "openfootball_json":
+            if collection_mode == "manual_fixtures":
+                records, skipped, metadata = load_manual_fixtures(source, now)
+                by_source[source["id"]] = merge_openfootball_records(by_source.get(source["id"], []), records)
+                message = "Confirmed future fixture fields loaded from the independently maintained schedule file"
+            elif collection_mode == "openfootball_json":
                 records, skipped, metadata = fetch_openfootball(source, now)
             elif collection_mode == "openfootball_txt":
                 records, skipped, metadata = fetch_openfootball_text(source, now)
