@@ -201,7 +201,7 @@ def replace_marked_section(path: Path, section: str):
 def update_sitemap(today):
     path = ROOT / "sitemap.xml"
     content = path.read_text(encoding="utf-8")
-    for page in ("matches.html", "results.html"):
+    for page in ("matches.html", "results.html", "j1.html", "j2.html", "j3.html"):
         url = f"https://soccerlivejapan.github.io/{page}"
         pattern = re.compile(r"(<url>\s*<loc>" + re.escape(url) + r"</loc>)([\s\S]*?)(</url>)")
         match = pattern.search(content)
