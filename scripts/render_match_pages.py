@@ -167,6 +167,22 @@ def render_section(records, kind, updated_at, stale_sources=None):
     )
 
 
+def render_league_fixtures(records, competition, official_url):
+    title = f"{competition} 2026/27シーズン 確定済み試合日程"
+    intro = (
+        "公開された大会日程から、開催日・キックオフ時刻・対戦カードを独自に整理した予定です。"
+        "時刻は日本時間（JST）。日程変更や未確定の試合は公式発表をご確認ください。"
+    )
+    body = render_rows(records, "fixtures") if records else "<p>現在掲載できる確定済みの今後の試合日程はありません。</p>"
+    return (
+        '<section class="info-card prerendered-match-data league-fixture-data" '
+        f'aria-label="{html.escape(title, quote=True)}">'
+        f'<h2>{html.escape(title)}</h2><p>{intro}</p>'
+        f'{body}<p class="panel-footnote"><a href="{html.escape(official_url, quote=True)}" '
+        'target="_blank" rel="noopener noreferrer">大会公式の日程・変更情報 ↗</a></p></section>'
+    )
+
+
 def replace_marked_section(path: Path, section: str):
     content = path.read_text(encoding="utf-8")
     if START not in content or END not in content:
@@ -261,6 +277,36 @@ def main():
         and source.get("records", 0) > 0
     ]
     changed = replace_marked_section(matches_path, render_section(fixtures, "fixtures", updated_at, stale_sources))
+    league_pages = {
+        "j1.html": ("J1リーグ", "j1-2027", "https://www.jleague.jp/news/article/35576/"),
+        "j2.html": ("J2リーグ", "j2-2027", "https://www.jleague.jp/news/article/35576/"),
+        "j3.html": ("J3リーグ", "j3-2027", "https://www.jleague.jp/news/article/35576/"),
+    }
+    for page_name, (competition, source_id, official_url) in league_pages.items():
+        page_path = ROOT / page_name
+        source_records = [
+            item for item in valid
+            if item["status"] == "scheduled"
+            and item.get("id", "").startswith(source_id + ":")
+            and item["kickoff"] > now
+        ]
+        marker_start = "<!-- PRERENDERED_LEAGUE_FIXTURES_START -->"
+        marker_end = "<!-- PRERENDERED_LEAGUE_FIXTURES_END -->"
+        page_content = page_path.read_text(encoding="utf-8")
+        if marker_start not in page_content or marker_end not in page_content:
+            raise RuntimeError(f"Missing league fixture markers in {page_name}")
+        page_section = marker_start + render_league_fixtures(
+            sorted(source_records, key=lambda item: item["kickoff"]), competition, official_url
+        ) + marker_end
+        page_updated, page_count = re.subn(
+            re.escape(marker_start) + r"[\\s\\S]*?" + re.escape(marker_end),
+            lambda _: page_section, page_content, count=1
+        )
+        if page_count != 1:
+            raise RuntimeError(f"Could not update league fixtures in {page_name}")
+        if page_updated != page_content:
+            page_path.write_text(page_updated, encoding="utf-8")
+            changed = True
     changed = replace_marked_section(results_path, render_section(results, "results", updated_at, stale_sources)) or changed
     changed = update_sitemap(now.date().isoformat()) or changed
 
