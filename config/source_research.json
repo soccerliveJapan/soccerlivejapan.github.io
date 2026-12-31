@@ -1,0 +1,61 @@
+{
+  "reviewed_at_jst": "2026-12-31",
+  "policy": "APIなし。明示的な公開ライセンスが確認できるデータのみ検討し、最新性を確認できないデータは自動採用しない。",
+  "candidates": [
+    {
+      "name": "OpenFootball football.json",
+      "url": "https://github.com/openfootball/football.json",
+      "license": "CC0-1.0",
+      "coverage": "欧州主要リーグ等。既存7リーグで利用中。",
+      "finding": "最新シーズンJSONは毎日生成されると案内されるが、元のFootball.TXTに日次更新保証はない。2026-27対象7ファイルの最新試合結果は2026-09-20/21で、2026-12-31時点で101〜102日経過。",
+      "decision": "利用継続。ただし30日を超えて確定結果が更新されない場合はstale扱いにし、既存データを保持。"
+    },
+    {
+      "name": "OpenFootball Europe Football.TXT - Scotland Premiership",
+      "url": "https://raw.githubusercontent.com/openfootball/europe/master/scotland/2026-27_sco1.txt",
+      "license": "CC0-1.0",
+      "source_revision": "6461b7b60a8d515bd60dd9323ca67c271b011ad3",
+      "source_revision_at": "2026-10-01T15:06:12Z",
+      "coverage": "2026/27 スコティッシュ・プレミアシップ。予定・結果を含むテキスト形式。",
+      "decision": "수집기 지원 추가. 현재 원본 최신 확정 결과가 30일 기준을 초과하면 자동 반영하지 않고 공식 일정 링크를 유지."
+    },
+    {
+      "name": "OpenFootball Europe Football.TXT - Turkey Süper Lig",
+      "url": "https://raw.githubusercontent.com/openfootball/europe/master/turkey/2026-27_tr1.txt",
+      "license": "CC0-1.0",
+      "source_revision": "0bf83f88e8feb22904c5f9d93c6407574c1347e0",
+      "source_revision_at": "2026-10-06T10:55:58Z",
+      "coverage": "2026/27 튀르키예 쉬페르리그. 예정·결과를 포함하는 텍스트 형식.",
+      "decision": "수집기 지원 추가. 현재 원본 최신 확정 결과가 30일 기준을 초과하면 자동 반영하지 않고 공식 일정 링크를 유지."
+    },
+    {
+      "name": "OpenFootball World",
+      "url": "https://github.com/openfootball/world",
+      "license": "CC0-1.0",
+      "coverage": "MLS 및 일본 J리그 포함. 현재 확인된 MLS/J1 파일은 2025 시즌까지.",
+      "decision": "2026 시즌 일정·결과를 제공하는 최신 파일을 확인하지 못해 현행 경기 데이터 자동 수집에는 사용하지 않음."
+    },
+    {
+      "name": "Football Results Dataset",
+      "url": "https://github.com/ddevetak/football-results-dataset",
+      "license": "CC-BY-4.0",
+      "coverage": "92개 리그, 2023~2026의 완료 경기 결과. 현재 진행 중 시즌 일정 제공 목적은 아님.",
+      "decision": "역사적 결과 보강 후보. 현재 일정·결과 피드에는 미도입. 도입 시 출처표시와 원본 라이선스 문구 포함 필요."
+    },
+    {
+      "name": "Open-Matchday",
+      "url": "https://github.com/L1nu-X/open-matchday",
+      "license": "명시된 데이터 라이선스 확인 불가",
+      "coverage": "2026/27 다수 리그의 정리된 경기 데이터. 여러 제3자 출처(ESPN, Soccerway 등)를 혼합.",
+      "decision": "라이선스 및 원본별 재배포 권한을 확인할 수 없어 사용하지 않음."
+    }
+  ],
+  "implementation": {
+    "new_parser": "scripts/collect_matches.py supports openfootball_txt",
+    "new_enabled_sources": [
+      "scottish-premiership",
+      "turkiye-super-lig"
+    ],
+    "safety": "30일 freshness gate 유지. 확정 결과가 오래된 원본은 저장 데이터 덮어쓰지 않음. 킥오프 시간이 없는 행은 생략하고 추정 시간 생성 금지."
+  }
+}
