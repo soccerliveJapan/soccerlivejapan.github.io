@@ -14,18 +14,48 @@
     "automated_collection_requires_written_permission_or_explicit_open_data_license": true,
     "dataset_source": "OpenFootball football.json + OpenFootball Europe Football.TXT",
     "dataset_license": "CC0-1.0",
-    "dataset_provenance_note": "OpenFootball declares its football.json and Football.TXT datasets and scripts public domain/CC0. Source files are volunteer-maintained with no update guarantee; freshness gates and retention rules apply. Third-party provenance and accuracy are not independently guaranteed."
+    "dataset_provenance_note": "OpenFootball declares its football.json and Football.TXT datasets and scripts public domain/CC0. Source files are volunteer-maintained with no update guarantee; freshness gates and retention rules apply. Third-party provenance and accuracy are not independently guaranteed.",
+    "jleague_collection": "Independent factual fixture compilation; no API and no page-template reproduction. Only confirmed date/time/home/away fields are entered. Recheck official notices for changes."
   },
   "sources": [
     {
-      "id": "jleague",
-      "name": "Jリーグ",
-      "competition": "Jリーグ",
+      "id": "j1-2027",
+      "name": "J1リーグ",
+      "competition": "J1リーグ",
       "url": "https://www.jleague.jp/news/article/35576/",
       "official_url": "https://www.jleague.jp/news/article/35576/",
-      "enabled": false,
-      "collection_mode": "link_only",
-      "note": "The 2026/27 J1, J2 and J3 2027 match details were officially announced on 2026-12-11. Keep the official schedule announcement linked. Automated extraction and republication remain disabled until reuse permission or an explicit open-data license is verified."
+      "enabled": true,
+      "collection_mode": "manual_fixtures",
+      "fixture_file": "data/manual_jleague_fixtures.json",
+      "source_document_url": "https://www.jleague.jp/img/pdf/2026_1211_j1.pdf",
+      "data_source": "J.League official published fixture facts; independently structured by Soccer Live Japan",
+      "note": "Manually maintained factual fixture fields from the official 2026/27 schedule announcement. Confirmed date and kickoff only; ambiguous fixtures are omitted pending confirmation."
+    },
+    {
+      "id": "j2-2027",
+      "name": "J2リーグ",
+      "competition": "J2リーグ",
+      "url": "https://www.jleague.jp/news/article/35576/",
+      "official_url": "https://www.jleague.jp/news/article/35576/",
+      "enabled": true,
+      "collection_mode": "manual_fixtures",
+      "fixture_file": "data/manual_jleague_fixtures.json",
+      "source_document_url": "https://www.jleague.jp/img/pdf/2026_1211_j2.pdf",
+      "data_source": "J.League official published fixture facts; independently structured by Soccer Live Japan",
+      "note": "Manually maintained factual fixture fields from the official 2026/27 schedule announcement. Confirmed date and kickoff only; ambiguous fixtures are omitted pending confirmation."
+    },
+    {
+      "id": "j3-2027",
+      "name": "J3リーグ",
+      "competition": "J3リーグ",
+      "url": "https://www.jleague.jp/news/article/35576/",
+      "official_url": "https://www.jleague.jp/news/article/35576/",
+      "enabled": true,
+      "collection_mode": "manual_fixtures",
+      "fixture_file": "data/manual_jleague_fixtures.json",
+      "source_document_url": "https://www.jleague.jp/img/pdf/2026_1211_j3.pdf",
+      "data_source": "J.League official published fixture facts; independently structured by Soccer Live Japan",
+      "note": "Manually maintained factual fixture fields from the official 2026/27 schedule announcement. Confirmed date and kickoff only; ambiguous fixtures are omitted pending confirmation."
     },
     {
       "id": "premier-league",
