@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2026-12-31T16:57:12+09:00",
-  "collected_at_jst": "2026-12-31T16:57:12+09:00",
+  "updated_at_jst": "2026-12-31T16:57:52+09:00",
+  "collected_at_jst": "2026-12-31T16:57:52+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "A successful HTTP/JSON parse is not proof of current data. OpenFootball sources with no confirmed final result in the last 30 days are marked stale.",
   "sources": [
@@ -48,6 +48,7 @@
     },
     {
       "id": "openfootball-premier-league",
+      "competition": "プレミアリーグ",
       "status": "stale",
       "records": 245,
       "incoming_records": 245,
@@ -61,6 +62,7 @@
     },
     {
       "id": "openfootball-bundesliga",
+      "competition": "ブンデスリーガ",
       "status": "stale",
       "records": 42,
       "incoming_records": 42,
@@ -74,6 +76,7 @@
     },
     {
       "id": "openfootball-laliga",
+      "competition": "ラ・リーガ",
       "status": "stale",
       "records": 64,
       "incoming_records": 64,
@@ -87,6 +90,7 @@
     },
     {
       "id": "openfootball-serie-a",
+      "competition": "セリエA",
       "status": "stale",
       "records": 50,
       "incoming_records": 50,
@@ -100,6 +104,7 @@
     },
     {
       "id": "openfootball-ligue-1",
+      "competition": "リーグ・アン",
       "status": "stale",
       "records": 46,
       "incoming_records": 46,
@@ -113,6 +118,7 @@
     },
     {
       "id": "openfootball-eredivisie",
+      "competition": "エールディヴィジ",
       "status": "stale",
       "records": 116,
       "incoming_records": 116,
@@ -126,6 +132,7 @@
     },
     {
       "id": "openfootball-primeira-liga",
+      "competition": "プリメイラ・リーガ",
       "status": "stale",
       "records": 58,
       "incoming_records": 58,
