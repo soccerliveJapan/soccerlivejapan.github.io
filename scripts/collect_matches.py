@@ -126,6 +126,7 @@ def fetch_openfootball(source, now):
     with urlopen(req, timeout=30) as response:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status}")
+        source_last_modified = response.headers.get("Last-Modified")
         payload = json.loads(response.read(12_000_000).decode("utf-8"))
     matches = payload.get("matches")
     if not isinstance(matches, list) or not matches:
@@ -182,7 +183,38 @@ def fetch_openfootball(source, now):
             skipped += 1
     if not records:
         raise RuntimeError("No valid upcoming fixtures or confirmed FT results; existing records retained")
-    return records, skipped
+    dates = [item["kickoff_jst"][:10] for item in records]
+    finished_dates = [item["kickoff_jst"][:10] for item in records if item["status"] == "finished"]
+    today_jst = now.astimezone(JST).date()
+    upcoming_45d = sum(
+        1 for item in records
+        if item["status"] == "scheduled"
+        and today_jst <= datetime.fromisoformat(item["kickoff_jst"]).date()
+        <= today_jst + __import__("datetime").timedelta(days=45)
+    )
+    metadata = {
+        "source_last_modified": source_last_modified,
+        "dataset_latest_match_date": max(dates) if dates else None,
+        "dataset_latest_finished_date": max(finished_dates) if finished_dates else None,
+        "upcoming_45d_count": upcoming_45d,
+        "records_count": len(records),
+        "skipped_count": skipped,
+    }
+    return records, skipped, metadata
+
+def merge_openfootball_records(previous, incoming):
+    """Replace the current schedule, but never discard previously confirmed final results."""
+    finals = {}
+    for item in previous + incoming:
+        if isinstance(item, dict) and item.get("status") == "finished":
+            key = item.get("id")
+            if key:
+                finals[key] = item
+    scheduled = {
+        item["id"]: item for item in incoming
+        if isinstance(item, dict) and item.get("status") == "scheduled" and item.get("id")
+    }
+    return list(finals.values()) + list(scheduled.values())
 
 def main():
     config = read_json(CONFIG, {})
@@ -195,7 +227,14 @@ def main():
         if isinstance(item, dict) and item.get("source"):
             by_source.setdefault(item["source"], []).append(item)
     now = datetime.now(timezone.utc)
-    report = {"updated_at_jst": datetime.now(JST).isoformat(timespec="seconds"), "timezone": "Asia/Tokyo", "sources": []}
+    collected_at = datetime.now(JST).isoformat(timespec="seconds")
+    report = {
+        "updated_at_jst": collected_at,
+        "collected_at_jst": collected_at,
+        "timezone": "Asia/Tokyo",
+        "freshness_policy": "A successful HTTP/JSON parse is not proof of current data. OpenFootball sources with no confirmed final result in the last 30 days are marked stale.",
+        "sources": [],
+    }
     changed = False
     for source in config.get("sources", []):
         if not source.get("enabled", True):
@@ -204,16 +243,35 @@ def main():
             continue
         try:
             time.sleep(1)
+            metadata = {}
             if source.get("collection_mode") == "openfootball_json":
-                records, skipped = fetch_openfootball(source, now)
-                message = f"OpenFootball JSON parsed; {skipped} live/ambiguous/invalid entries omitted"
+                records, skipped, metadata = fetch_openfootball(source, now)
+                latest_finished = metadata.get("dataset_latest_finished_date")
+                stale_days = None
+                if latest_finished:
+                    stale_days = (now.astimezone(JST).date() - datetime.fromisoformat(latest_finished).date()).days
+                if stale_days is None or stale_days > 30:
+                    previous = by_source.get(source["id"], [])
+                    reason = "No confirmed final result in source" if stale_days is None else f"Latest confirmed result is {stale_days} days old"
+                    report["sources"].append({
+                        "id": source["id"], "status": "stale",
+                        "records": len(previous), "incoming_records": len(records),
+                        **metadata, "message": f"{reason}; existing records retained and pages will not be refreshed from this source."
+                    })
+                    print(f'[STALE] {source["id"]}: {reason}')
+                    continue
+                by_source[source["id"]] = merge_openfootball_records(by_source.get(source["id"], []), records)
+                message = f"Fresh dataset parsed; {skipped} ambiguous/invalid entries omitted; prior confirmed results preserved"
             else:
                 records = fetch_official_html(source)
+                by_source[source["id"]] = records
                 message = "Official page structured data parsed"
-            by_source[source["id"]] = records
             changed = True
-            report["sources"].append({"id": source["id"], "status": "updated", "records": len(records), "message": message})
-            print(f'[OK] {source["id"]}: {len(records)} records')
+            report["sources"].append({
+                "id": source["id"], "status": "updated",
+                "records": len(by_source[source["id"]]), **metadata, "message": message
+            })
+            print(f'[OK] {source["id"]}: {len(by_source[source["id"]])} records')
         except Exception as exc:
             report["sources"].append({"id": source["id"], "status": "retained", "records": len(by_source.get(source["id"], [])), "message": str(exc)[:240]})
             print(f'[KEEP] {source["id"]}: {exc}')
@@ -225,7 +283,8 @@ def main():
         write_json(DATA, {"timezone": "Asia/Tokyo", "matches": []})
     write_json(STATUS, report)
     updated = sum(1 for item in report["sources"] if item["status"] == "updated")
-    print(f"Collection complete: {updated}/{len(report['sources'])} sources updated; {len(merged)} total records.")
+    stale = sum(1 for item in report["sources"] if item["status"] == "stale")
+    print(f"Collection complete: {updated} updated, {stale} stale, {len(merged)} total records.")
     return 0
 
 if __name__ == "__main__":
