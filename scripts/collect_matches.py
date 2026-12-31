@@ -194,6 +194,8 @@ def fetch_openfootball(source, now):
     )
     metadata = {
         "source_last_modified": source_last_modified,
+        "source_revision": source.get("source_revision"),
+        "source_revision_at": source.get("source_revision_at"),
         "dataset_latest_match_date": max(dates) if dates else None,
         "dataset_latest_finished_date": max(finished_dates) if finished_dates else None,
         "upcoming_45d_count": upcoming_45d,
