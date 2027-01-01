@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2027-01-01T22:00:24+09:00",
-  "collected_at_jst": "2027-01-01T22:00:24+09:00",
+  "updated_at_jst": "2027-01-02T03:55:36+09:00",
+  "collected_at_jst": "2027-01-02T03:55:36+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
@@ -92,7 +92,7 @@
       "upcoming_45d_count": 70,
       "records_count": 245,
       "skipped_count": 135,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 102 days old."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 103 days old."
     },
     {
       "id": "openfootball-bundesliga",
@@ -110,7 +110,7 @@
       "upcoming_45d_count": 0,
       "records_count": 42,
       "skipped_count": 264,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 102 days old."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 103 days old."
     },
     {
       "id": "openfootball-laliga",
@@ -127,7 +127,7 @@
       "upcoming_45d_count": 0,
       "records_count": 64,
       "skipped_count": 316,
-      "message": "Latest confirmed result is 102 days old; existing records retained because no future fixtures were available."
+      "message": "Latest confirmed result is 103 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "openfootball-serie-a",
@@ -144,7 +144,7 @@
       "upcoming_45d_count": 0,
       "records_count": 50,
       "skipped_count": 330,
-      "message": "Latest confirmed result is 102 days old; existing records retained because no future fixtures were available."
+      "message": "Latest confirmed result is 103 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "openfootball-ligue-1",
@@ -162,7 +162,7 @@
       "upcoming_45d_count": 2,
       "records_count": 46,
       "skipped_count": 260,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 102 days old."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 103 days old."
     },
     {
       "id": "openfootball-eredivisie",
@@ -180,7 +180,7 @@
       "upcoming_45d_count": 36,
       "records_count": 116,
       "skipped_count": 190,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 103 days old."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 104 days old."
     },
     {
       "id": "openfootball-primeira-liga",
@@ -197,7 +197,7 @@
       "upcoming_45d_count": 0,
       "records_count": 58,
       "skipped_count": 248,
-      "message": "Latest confirmed result is 102 days old; existing records retained because no future fixtures were available."
+      "message": "Latest confirmed result is 103 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "turkiye-super-lig",
@@ -214,7 +214,7 @@
       "upcoming_45d_count": 0,
       "records_count": 26,
       "skipped_count": 12,
-      "message": "Latest confirmed result is 115 days old; existing records retained because no future fixtures were available."
+      "message": "Latest confirmed result is 116 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "scottish-premiership",
@@ -232,7 +232,7 @@
       "upcoming_45d_count": 11,
       "records_count": 43,
       "skipped_count": 36,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 103 days old."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 104 days old."
     },
     {
       "id": "mls",
