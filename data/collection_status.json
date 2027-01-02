@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2027-01-02T21:55:29+09:00",
-  "collected_at_jst": "2027-01-02T21:55:29+09:00",
+  "updated_at_jst": "2027-01-03T03:52:39+09:00",
+  "collected_at_jst": "2027-01-03T03:52:39+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
@@ -81,18 +81,18 @@
       "competition": "プレミアリーグ",
       "status": "schedule_updated",
       "results_stale": true,
-      "records": 243,
-      "incoming_records": 243,
-      "incoming_schedule_records": 198,
+      "records": 237,
+      "incoming_records": 237,
+      "incoming_schedule_records": 192,
       "source_last_modified": null,
       "source_revision": null,
       "source_revision_at": null,
       "dataset_latest_match_date": "2027-05-31",
       "dataset_latest_finished_date": "2026-09-21",
-      "upcoming_45d_count": 68,
-      "records_count": 243,
-      "skipped_count": 137,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 103 days old."
+      "upcoming_45d_count": 62,
+      "records_count": 237,
+      "skipped_count": 143,
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 104 days old."
     },
     {
       "id": "openfootball-bundesliga",
@@ -110,7 +110,7 @@
       "upcoming_45d_count": 0,
       "records_count": 42,
       "skipped_count": 264,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 103 days old."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 104 days old."
     },
     {
       "id": "openfootball-laliga",
@@ -127,7 +127,7 @@
       "upcoming_45d_count": 0,
       "records_count": 64,
       "skipped_count": 316,
-      "message": "Latest confirmed result is 103 days old; existing records retained because no future fixtures were available."
+      "message": "Latest confirmed result is 104 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "openfootball-serie-a",
@@ -144,7 +144,7 @@
       "upcoming_45d_count": 0,
       "records_count": 50,
       "skipped_count": 330,
-      "message": "Latest confirmed result is 103 days old; existing records retained because no future fixtures were available."
+      "message": "Latest confirmed result is 104 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "openfootball-ligue-1",
@@ -162,7 +162,7 @@
       "upcoming_45d_count": 2,
       "records_count": 46,
       "skipped_count": 260,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 103 days old."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 104 days old."
     },
     {
       "id": "openfootball-eredivisie",
@@ -180,7 +180,7 @@
       "upcoming_45d_count": 36,
       "records_count": 116,
       "skipped_count": 190,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 104 days old."
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 105 days old."
     },
     {
       "id": "openfootball-primeira-liga",
@@ -197,7 +197,7 @@
       "upcoming_45d_count": 0,
       "records_count": 58,
       "skipped_count": 248,
-      "message": "Latest confirmed result is 103 days old; existing records retained because no future fixtures were available."
+      "message": "Latest confirmed result is 104 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "turkiye-super-lig",
@@ -214,25 +214,25 @@
       "upcoming_45d_count": 0,
       "records_count": 26,
       "skipped_count": 12,
-      "message": "Latest confirmed result is 116 days old; existing records retained because no future fixtures were available."
+      "message": "Latest confirmed result is 117 days old; existing records retained because no future fixtures were available."
     },
     {
       "id": "scottish-premiership",
       "competition": "スコティッシュ・プレミアシップ",
       "status": "schedule_updated",
       "results_stale": true,
-      "records": 16,
-      "incoming_records": 42,
-      "incoming_schedule_records": 16,
+      "records": 15,
+      "incoming_records": 41,
+      "incoming_schedule_records": 15,
       "source_last_modified": null,
       "source_revision": "6461b7b60a8d515bd60dd9323ca67c271b011ad3",
       "source_revision_at": "2026-10-01T15:06:12Z",
       "dataset_latest_match_date": "2027-04-10",
       "dataset_latest_finished_date": "2026-09-20",
-      "upcoming_45d_count": 10,
-      "records_count": 42,
-      "skipped_count": 37,
-      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 104 days old."
+      "upcoming_45d_count": 9,
+      "records_count": 41,
+      "skipped_count": 38,
+      "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 105 days old."
     },
     {
       "id": "mls",
@@ -262,24 +262,24 @@
       "id": "manual-laliga",
       "competition": "ラ・リーガ",
       "status": "updated",
-      "records": 9,
+      "records": 7,
       "verified_at": "2026-12-31",
       "source_document_url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports",
-      "records_count": 9,
+      "records_count": 7,
       "skipped_count": 0,
-      "upcoming_45d_count": 9,
+      "upcoming_45d_count": 7,
       "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
     },
     {
       "id": "manual-serie-a",
       "competition": "セリエA",
       "status": "updated",
-      "records": 9,
+      "records": 6,
       "verified_at": "2026-12-31",
       "source_document_url": "https://www.legaseriea.it/serie-a/news/le-designazioni-della-17a-giornata",
-      "records_count": 9,
+      "records_count": 6,
       "skipped_count": 0,
-      "upcoming_45d_count": 9,
+      "upcoming_45d_count": 6,
       "message": "Confirmed future fixture fields loaded from the independently maintained schedule file"
     },
     {
