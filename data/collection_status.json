@@ -1,6 +1,6 @@
 {
-  "updated_at_jst": "2027-01-02T03:55:36+09:00",
-  "collected_at_jst": "2027-01-02T03:55:36+09:00",
+  "updated_at_jst": "2027-01-02T10:06:10+09:00",
+  "collected_at_jst": "2027-01-02T10:06:10+09:00",
   "timezone": "Asia/Tokyo",
   "freshness_policy": "Fixture freshness and final-result freshness are evaluated independently. Future fixtures may be refreshed from a valid feed even when its latest final result is older than 30 days; prior confirmed results are retained until the results feed is fresh.",
   "sources": [
@@ -81,17 +81,17 @@
       "competition": "プレミアリーグ",
       "status": "schedule_updated",
       "results_stale": true,
-      "records": 245,
-      "incoming_records": 245,
-      "incoming_schedule_records": 200,
+      "records": 244,
+      "incoming_records": 244,
+      "incoming_schedule_records": 199,
       "source_last_modified": null,
       "source_revision": null,
       "source_revision_at": null,
       "dataset_latest_match_date": "2027-05-31",
       "dataset_latest_finished_date": "2026-09-21",
-      "upcoming_45d_count": 70,
-      "records_count": 245,
-      "skipped_count": 135,
+      "upcoming_45d_count": 69,
+      "records_count": 244,
+      "skipped_count": 136,
       "message": "Upcoming fixtures refreshed; previous confirmed results retained because latest confirmed result is 103 days old."
     },
     {
